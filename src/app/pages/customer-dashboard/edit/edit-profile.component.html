@@ -1,0 +1,79 @@
+<div class="dashboard_profile_info">
+    <div class="dashboard_profile_info_edit">
+        <h2>Редактировать профиль <a routerLink="/profile">Отмена</a></h2>
+
+        <form class="info_edit_form booking_info_form" (ngSubmit)="onSubmit()" *ngIf="customerProfile">
+            <div class="row">
+                <div class="col-xl-6">
+                    <input
+                            type="text"
+                            placeholder="Имя"
+                            [(ngModel)]="customerProfile.firstName"
+                            name="firstName"
+                    />
+                </div>
+
+                <div class="col-xl-6">
+                    <input
+                            type="text"
+                            placeholder="Фамилия"
+                            [(ngModel)]="customerProfile.lastName"
+                            name="lastName"
+                    />
+                </div>
+
+                <div class="col-xl-6">
+                    <input
+                            type="number"
+                            placeholder="Номер телефона"
+                            [(ngModel)]="customerProfile.phone"
+                            name="phone"
+                    />
+                </div>
+
+                <div class="col-xl-6">
+                    <select
+                            [(ngModel)]="selectedRegion"
+                            (ngModelChange)="onRegionChange($event)"
+                            name="region"
+                    >
+                        <option value="">Выберите область</option>
+                        <option *ngFor="let region of regions" [value]="region.key">
+                            {{ region.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-xl-6">
+                    <select
+                            [(ngModel)]="selectedCity"
+                            [disabled]="!selectedRegion"
+                            name="city"
+                            (ngModelChange)="onCityChange($event)"
+                    >
+                        <option value="">
+                            {{ selectedRegion ? 'Выберите город' : 'Сначала выберите область' }}
+                        </option>
+                        <option *ngFor="let city of cities" [value]="city">
+                            {{ city }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-xl-12">
+          <textarea
+                  rows="6"
+                  placeholder="Введите адрес"
+                  [(ngModel)]="customerProfile.address"
+                  name="address"
+          ></textarea>
+
+                    <button type="submit" class="common_btn">
+                        Сохранить профиль
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

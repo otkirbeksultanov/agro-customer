@@ -1,0 +1,96 @@
+<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
+    <div class="breadcrumb_overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_text wow fadeInUp">
+                        <h1>Коризна</h1>
+                        <ul>
+                            <li><a [routerLink]="['/']"><i class="fal fa-home-lg"></i> Главная</a></li>
+                            <li><a [routerLink]="['/cart']">Корзина</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cart_view pt_100 xs_pt_80">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInLeft">
+                <div class="cart_table_area">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th class="images">Фото</th>
+                                <th class="name">Название товара</th>
+                                <th class="price">Цена</th>
+                                <th class="qty">Количество</th>
+                                <th class="total">Итог</th>
+                                <th class="delete">Удалить</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let item of cart?.items"
+                                [ngClass]="{'out-of-stock-item': item.outOfStock}">
+                                <td class="images">
+                                    <img src="{{ item?.productImage }}" alt="cart" class="img-fluid w-100">
+                                </td>
+                                <td class="name">
+                                    <a class="title" [routerLink]="['/products/' + item?.productSlug]">
+                                        {{ item?.productTitle }}
+                                    </a>
+                                </td>
+                                <td class="price">
+                                    <p>{{ item?.priceAtAddition }} ₸</p>
+                                </td>
+                                <td class="qty">
+                                    <div class="button_area">
+                                        <button (click)="changeQuantity(item, -1)" [disabled]="item.outOfStock">-</button>
+                                        <input type="text" [value]="item.quantity" readonly>
+                                        <button (click)="changeQuantity(item, 1)" [disabled]="item.outOfStock">+</button>
+                                    </div>
+                                </td>
+                                <td class="total">
+                                    <span>{{ item?.subtotal }} ₸</span>
+                                </td>
+                                <td class="delete">
+                                    <a style="cursor:pointer;" class="del" (click)="removeItemFromCart(item.productId)">
+                                        <i class="fal fa-times-circle"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-8">
+                <div class="cart_sidebar" id="sticky_sidebar">
+                    <h3>Товары в корзине ({{ cartCount || 0 }})</h3>
+                    <div class="cart_sidebar_info">
+                        <h4>Subtotal : <span>$250.00</span></h4>
+                        <p>Delivery : <span>$53.00</span></p>
+                        <p>Discount : <span>$12.00</span></p>
+                        <h5>Итог : <span>{{ cart?.totalPrice }} ₸</span></h5>
+                        <a class="common_btn" style="cursor:pointer;" [routerLink]="['/checkout']">Оформить заказ <i class="fas fa-long-arrow-right"></i><span></span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<app-modal #stockWarningModal [width]="'500px'" [height]="'250px'">
+    <div class="modal-body">
+        <div style="display: flex; justify-content: center; flex-direction: column; align-items: center; height: 100%; width: 60%; margin: 0 auto; text-align: center; gap: 14px">
+            <h3>Внимание!</h3>
+            <p>Количество некоторых товаров в корзине изменилось.</p>
+            <a class="common_btn" (click)="stockWarningModal.close()" style="cursor:pointer;">Понятно <span></span></a>
+        </div>
+    </div>
+</app-modal>

@@ -1,0 +1,225 @@
+import {Component, OnInit} from '@angular/core';
+import {FormBuilder, FormGroup, FormsModule, Validators} from "@angular/forms";
+import {CartService} from "../../core/services/cart.service";
+import {CustomerService} from "../../core/services/customer.service";
+import {PaymentMethod} from "../../models/PaymentMethod";
+import {RouterLink} from "@angular/router";
+import {UnitLabelPipe} from "../../shared/pipe/unit-label.pipe";
+import {NgForOf, NgIf} from "@angular/common";
+import {AddressSelectorComponent} from "../../shared/address-selector/address-selector.component";
+import {AddressDto} from "../../models/AddressDto";
+import {OrderService} from "../../core/services/order.service";
+
+@Component({
+  selector: 'app-checkout',
+  templateUrl: './checkout.component.html',
+  imports: [
+    RouterLink,
+    UnitLabelPipe,
+    FormsModule,
+    NgForOf,
+    AddressSelectorComponent,
+    NgIf
+  ],
+  styleUrls: ['./checkout.component.css']
+})
+export class CheckoutComponent implements OnInit {
+
+  selectedCategory: string | null = null;
+
+
+  paymentCategories = [
+    { key: 'BANKS', label: 'Банки', icon: 'assets/images/bank.png' },
+    { key: 'CARDS', label: 'Карты', icon: 'assets/images/credit-card.png' },
+    { key: 'WALLETS', label: 'Кошельки', icon: 'assets/images/ewallet.png' },
+    { key: 'CASH', label: 'Наличные', icon: 'assets/images/cash.png' }
+  ];
+
+  paymentMethods = {
+    BANKS: [
+      { key: 'KASPI', label: 'Kaspi', icon: 'assets/images/kaspi.png' },
+      { key: 'FREEDOM', label: 'Freedom', icon: 'assets/images/freedom.png' },
+    ],
+    CARDS: [
+      { key: 'CREDIT_CARD', label: 'Кредитная карта', icon: 'assets/images/credit-card.png' },
+      { key: 'DEBIT_CARD', label: 'Дебетовая карта', icon: 'assets/images/debit-card.png' },
+    ],
+    WALLETS: [
+      { key: 'APPLE_PAY', label: 'Apple Pay', icon: 'assets/images/apple-pay.png' },
+      { key: 'GOOGLE_PAY', label: 'Google Pay', icon: 'assets/images/google-pay.png' },
+    ],
+    CASH: [
+      { key: 'CASH_ON_DELIVERY', label: 'Наличными', icon: 'assets/images/cash.png' },
+    ],
+  };
+
+  cart: any;
+  customerProfile: any;
+  checkoutForm!: FormGroup;
+
+  card = {
+    number: '',
+    expiry: '',
+    cvv: '',
+    name: '',
+    invalid: false
+  };
+
+  selectedAddress: any;
+
+  constructor(
+      private cartService: CartService,
+      private orderService: OrderService,
+      private customerService: CustomerService,
+      private fb: FormBuilder
+  ) {}
+
+  ngOnInit(): void {
+    this.checkoutForm = this.fb.group({
+      addressId: ['', Validators.required],
+      comment: [''],
+      paymentMethod: [PaymentMethod.CASH_ON_DELIVERY, Validators.required]
+    });
+
+    this.loadInitial();
+  }
+
+  loadInitial() {
+    this.customerService.getProfile().subscribe(res => {
+      this.customerProfile = res;
+    });
+
+    this.cartService.getMyCart().subscribe(res => {
+      this.cart = res;
+    });
+  }
+
+  onAddressChosen(addr: AddressDto) {
+    this.selectedAddress = addr.street;
+    this.checkoutForm.patchValue({
+      addressId: addr.id
+    });
+  }
+
+  selectCategory(categoryKey: string) {
+    this.selectedCategory = categoryKey;
+    const methods = this.getMethodsByCategory(categoryKey);
+
+    if (methods.length === 1) {
+      this.selectPayment(methods[0].key);
+    }
+  }
+
+  getMethodsByCategory(categoryKey: string) {
+    return this.paymentMethods[categoryKey as keyof typeof this.paymentMethods] || [];
+  }
+
+  selectPayment(methodKey: string) {
+    this.checkoutForm.patchValue({ paymentMethod: methodKey });
+  }
+
+  formatCardNumber(event: any) {
+    let el = event.target;
+    let pos = el.selectionStart;
+
+    let num = this.card.number.replace(/\D/g, '').substring(0,16);
+
+    let parts: string[] = [];
+    for (let i = 0; i < num.length; i += 4) {
+      parts.push(num.substring(i, i + 4));
+    }
+
+    this.card.number = parts.join(' ');
+
+    let diff = this.card.number.length - num.length;
+    el.selectionStart = el.selectionEnd = pos + diff;
+  }
+
+  formatExpiry(event: any) {
+    let el = event.target;
+    let pos = el.selectionStart;
+
+    let val = this.card.expiry.replace(/\D/g,'').substring(0,4);
+
+    if (val.length > 2) {
+      this.card.expiry = val.substring(0,2) + '/' + val.substring(2);
+    } else {
+      this.card.expiry = val;
+    }
+
+    if (val.length === 3 && pos === 2) pos++;
+    el.selectionStart = el.selectionEnd = pos;
+  }
+
+  validateCardNumber(cardNumber: string): boolean {
+    const num = cardNumber.replace(/\s/g, '');
+
+    const visa = /^4\d{15}$/.test(num);
+    const mc = /^(5[1-5]\d{14}|2(2[2-9]\d{12}|[3-6]\d{13}|7[01]\d{12}|720\d{12}))$/.test(num);
+
+    if (!visa && !mc) return false;
+
+    let sum = 0;
+    let doubleDigit = false;
+    for (let i = num.length - 1; i >= 0; i--) {
+      let digit = parseInt(num[i], 10);
+      if (doubleDigit) {
+        digit *= 2;
+        if (digit > 9) digit -= 9;
+      }
+      sum += digit;
+      doubleDigit = !doubleDigit;
+    }
+    return sum % 10 === 0;
+  }
+
+  validateCardInline() {
+    const digitsOnly = this.card.number.replace(/\D/g, '');
+    if (digitsOnly.length === 16) {
+      this.card.invalid = !this.validateCardNumber(digitsOnly);
+    } else {
+      this.card.invalid = false;
+    }
+  }
+
+  allowOnlyDigits(event: KeyboardEvent) {
+    const allowedKeys = ['Backspace','Delete','ArrowLeft','ArrowRight','Tab'];
+    if (allowedKeys.includes(event.key)) return;
+    if (!/^\d$/.test(event.key)) {
+      event.preventDefault();
+    }
+  }
+
+  submitOrder() {
+    if (!this.checkoutForm.valid) {
+      alert('Выберите адрес и способ оплаты');
+      return;
+    }
+
+    const pm = this.checkoutForm.value.paymentMethod;
+    if ((pm === 'CREDIT_CARD' || pm === 'DEBIT_CARD') && this.card.invalid) {
+      alert('Введите корректные данные карты');
+      return;
+    }
+
+    const payload = {
+      addressId: this.checkoutForm.value.addressId,
+      comment: this.checkoutForm.value.comment,
+      paymentMethod: this.checkoutForm.value.paymentMethod
+    };
+
+    this.orderService.createOrder(payload).subscribe({
+      next: (res) => {
+        console.log('Заказ создан', res);
+        alert('Заказ успешно создан!');
+
+        this.cartService.refreshCartCount();
+        this.cartService.refreshCart();
+      },
+      error: (err) => {
+        console.error(err);
+        alert('Ошибка при создании заказа');
+      }
+    });
+  }
+}

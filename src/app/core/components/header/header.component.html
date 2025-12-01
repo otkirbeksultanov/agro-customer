@@ -1,0 +1,32 @@
+<header>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-3">
+        <div class="header_logo_area">
+          <a [routerLink]="['/']" class="header_logo">
+            <img src="assets/images/logo.png" alt="Freshmat" draggable="false" class="img-fluid w-100">
+          </a>
+          <div class="mobile_menu_icon d-block d-lg-none" data-bs-toggle="offcanvas"
+               data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+            <span class="mobile_menu_icon"><i class="far fa-stream menu_icon_bar"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <form action="sign_in.html#">
+          <input type="text" placeholder="Найдите свой продукт...">
+          <button type="submit"><i class="far fa-search"></i></button>
+        </form>
+      </div>
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="header_support">
+          <span class="icon"><i class="fal fa-headset"></i></span>
+          <h3>
+            55 0562-256
+            <span>24/7 Центр Поддержки</span>
+          </h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

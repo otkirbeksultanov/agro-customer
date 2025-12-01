@@ -1,0 +1,140 @@
+.payment-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Верхние категории */
+.payment-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-start;
+}
+
+.payment-category {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #fff;
+    transition: all 0.25s ease;
+    opacity: 0.8;
+
+    &:hover {
+        border-color: #28a745;
+        opacity: 1;
+    }
+
+    &.selected {
+        border-color: #28a745;
+        background-color: #f0fff4;
+        opacity: 1;
+    }
+
+    .category-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 6px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+}
+
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+    animation: fadeIn 0.3s ease;
+}
+
+.payment-option {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #fff;
+    transition: all 0.25s ease;
+
+    &:hover {
+        border-color: #28a745;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+
+    &.selected {
+        border-color: #28a745;
+        background-color: #f0fff4;
+    }
+
+    .payment-icon {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 6px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-form-container {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-row {
+    display: flex;
+    gap: 12px;
+}
+
+.card-input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-input-group label {
+    font-size: 0.875rem;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.card-input-group input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.card-input-group input:focus {
+    border-color: #28a745;
+    outline: none;
+}
+
+.card-input-group input::placeholder {
+    color: #aaa;
+}

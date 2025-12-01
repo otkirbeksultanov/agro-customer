@@ -1,0 +1,21 @@
+<div class="exzoom-container">
+    <div class="exzoom-main">
+        <img
+                [src]="images[currentIndex]"
+                alt="product"
+                class="main-image"
+                (mouseenter)="stopAutoPlay()"
+                (mouseleave)="startAutoPlay()"
+        />
+    </div>
+
+    <div class="exzoom-thumbs">
+        <img
+                *ngFor="let img of images; let i = index"
+                [src]="img"
+                [class.active]="i === currentIndex"
+                (click)="selectImage(i)"
+                alt="thumbnail"
+        />
+    </div>
+</div>

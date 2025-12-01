@@ -1,0 +1,20 @@
+<div class="promo-bar-container">
+  <div class="promo-text">
+    {{ promoText }}
+  </div>
+
+  <div class="promo-time" *ngIf="endDate">
+    <span class="promo-time-text">До конца распродажи:</span>
+
+    <div class="countdown">
+      <span class="countdown-timer">{{ pad(days) }}</span>
+      <span class="countdown-text">дней</span>
+      <span class="countdown-timer">{{ pad(hours) }}</span>
+      <span class="countdown-text">часов</span>
+      <span class="countdown-timer">{{ pad(minutes) }}</span>
+      <span class="countdown-text">минут</span>
+      <span class="countdown-timer">{{ pad(seconds) }}</span>
+      <span class="countdown-text">сек.</span>
+    </div>
+  </div>
+</div>

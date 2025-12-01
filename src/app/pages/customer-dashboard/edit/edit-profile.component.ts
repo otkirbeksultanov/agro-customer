@@ -1,0 +1,166 @@
+import { AfterViewInit, Component, NgZone, OnInit } from '@angular/core';
+import { AuthService } from '../../../core/services/auth.service';
+import { Router, RouterLink } from '@angular/router';
+import { KeycloakProfile } from 'keycloak-js';
+import { FormsModule } from '@angular/forms';
+import {Location, NgForOf, NgIf} from '@angular/common';
+import { CustomerService } from '../../../core/services/customer.service';
+
+declare var $: any;
+
+@Component({
+    selector: 'app-edit-profile',
+    imports: [RouterLink, FormsModule, NgForOf, NgIf],
+    templateUrl: './edit-profile.component.html',
+    styleUrl: './edit-profile.component.scss',
+})
+export class EditProfileComponent implements OnInit, AfterViewInit {
+    regions = [
+        { name: 'Алматинская область', key: 'almaty' },
+        { name: 'г. Астана', key: 'astana' },
+        { name: 'г. Шымкент', key: 'shymkent' },
+        { name: 'Карагандинская область', key: 'karaganda' },
+        { name: 'Костанайская область', key: 'kostanay' },
+        { name: 'Актюбинская область', key: 'aktobe' },
+        { name: 'Атырауская область', key: 'atyrau' },
+        { name: 'Мангистауская область', key: 'mangystau' },
+        { name: 'Павлодарская область', key: 'pavlodar' },
+        { name: 'Восточно-Казахстанская область', key: 'east' },
+        { name: 'Северо-Казахстанская область', key: 'north' },
+        { name: 'Туркестанская область', key: 'south' },
+        { name: 'Жамбылская область', key: 'zhambyl' },
+        { name: 'Западно-Казахстанская область', key: 'west' },
+    ];
+
+    citiesByRegion: { [key: string]: string[] } = {
+        almaty: ['Алматы', 'Талдыкорган', 'Капшагай'],
+        astana: ['Астана'],
+        shymkent: ['Шымкент'],
+        karaganda: ['Караганда', 'Темиртау', 'Балхаш'],
+        kostanay: ['Костанай', 'Рудный', 'Аркалык'],
+        aktobe: ['Актобе'],
+        atyrau: ['Атырау'],
+        mangystau: ['Актау', 'Жанаозен'],
+        pavlodar: ['Павлодар', 'Экибастуз'],
+        east: ['Усть-Каменогорск', 'Семей'],
+        north: ['Петропавловск'],
+        south: ['Туркестан', 'Кентау'],
+        zhambyl: ['Тараз'],
+        west: ['Уральск', 'Аксай'],
+    };
+
+    selectedRegion: string = '';
+    selectedCity: string = '';
+
+    userProfile: KeycloakProfile | null = null;
+    userRoles: any;
+    customerProfile: any;
+    message: any;
+
+    constructor(
+        private authService: AuthService,
+        private router: Router,
+        private zone: NgZone,
+        private customerService: CustomerService,
+        private location: Location
+    ) {}
+
+    async ngOnInit() {
+        this.userProfile = await this.authService.getUserProfile();
+        this.userRoles = await this.authService.getUserRoles();
+        this.loadCustomerProfile();
+
+        const state = this.location.getState() as { redirectReason?: string };
+
+        switch (state?.redirectReason) {
+            case 'order_incomplete':
+                this.message = 'Пожалуйста, заполните профиль, чтобы оформить заказ';
+                break;
+            case 'cart_checkout':
+                this.message = 'Заполните данные для оформления покупки';
+                break;
+            default:
+                this.message = '';
+        }
+
+        console.log(this.message);
+    }
+
+    async onLogout() {
+        await this.authService.logout();
+    }
+
+    loadCustomerProfile() {
+        this.customerService.getProfile().subscribe({
+            next: (data) => {
+                if (data) {
+                    this.customerProfile = data;
+                    this.selectedRegion = data.province || '';
+                    this.selectedCity = data.town || '';
+                } else {
+                    console.warn('Профиль пуст');
+                    this.customerProfile = {};
+                }
+            },
+            error: (err) => {
+                console.error('Ошибка при загрузке профиля:', err);
+            }
+        });
+    }
+
+    onRegionChange(regionKey: string) {
+        this.selectedRegion = regionKey;
+        this.selectedCity = '';
+        this.customerProfile.province = regionKey;
+        this.customerProfile.town = '';
+    }
+
+    onCityChange(city: string) {
+        this.selectedCity = city;
+        this.customerProfile.town = city;
+    }
+
+    ngAfterViewInit() {
+        setTimeout(() => {
+            const selects = $('.select_2').select2();
+
+            selects.on('change', (event: any) => {
+                this.zone.run(() => {
+                    const selectName = event.target.name;
+
+                    if (selectName === 'region') {
+                        this.selectedRegion = event.target.value;
+                        this.selectedCity = '';
+                    } else if (selectName === 'city') {
+                        this.selectedCity = event.target.value;
+                    }
+                });
+            });
+        });
+    }
+
+    get cities(): string[] {
+        return this.selectedRegion ? this.citiesByRegion[this.selectedRegion] : [];
+    }
+
+    onSubmit() {
+        const selectedRegionObj = this.regions.find(r => r.key === this.selectedRegion);
+
+        const payload = {
+            ...this.customerProfile,
+            province: selectedRegionObj ? selectedRegionObj.name : '',
+            town: this.selectedCity,
+        };
+
+        this.customerService.updateProfile(payload).subscribe({
+            next: (updatedProfile) => {
+                this.customerProfile = updatedProfile;
+                this.router.navigate(['/profile']);
+            },
+            error: (err) => {
+                console.error('Ошибка при обновлении профиля', err);
+                alert('Ошибка при обновлении профиля!');
+            },
+        });
+    }
+}

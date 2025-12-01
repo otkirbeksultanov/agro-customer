@@ -1,0 +1,53 @@
+<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
+    <div class="breadcrumb_overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_text wow fadeInUp">
+                        <h1>Личная Информация</h1>
+                        <ul>
+                            <li><a href="dashboard.html#"><i class="fal fa-home-lg"></i> Главная</a></li>
+                            <li><a href="dashboard.html#">Профиль</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard pt_100 xs_pt_80">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 wow fadeInLeft">
+                <div class="dashboard_sidebar">
+                    <div class="dashboard_sidebar_user">
+                        <div class="img">
+                            <img src="assets/images/dashboard_user_img.png" alt="dashboard" class="img-fluid w-100">
+                            <label for="profile_photo"><i class="far fa-camera"></i></label>
+                            <input type="file" id="profile_photo" hidden>
+                        </div>
+                        <h3>{{ userProfile?.firstName + ' ' + userProfile?.lastName }}</h3>
+                        <p>{{ userProfile?.email }}</p>
+                    </div>
+                    <div class="dashboard_sidebar_menu">
+                        <ul>
+                            <li><a class="active" href="dashboard.html"><i class="fas fa-user"></i> Личная информация</a></li>
+                            <li><a href="dashboard_order.html"><i class="fas fa-shopping-basket"></i> Заказы</a></li>
+                            <li><a href="dashboard_review.html"><i class="fas fa-star"></i> Отзывы</a></li>
+                            <li><a href="dashboard_wishlist.html"><i class="fas fa-heart"></i> Список желаний</a></li>
+                            <li><a href="dashboard_change_password.html"><i class="fas fa-key"></i> Изменить пароль</a></li>
+                            <li (click)="onLogout()"><a href="dashboard.html#" data-bs-toggle="modal" data-bs-target="#exampleModal"><i
+                                    class="fas fa-sign-out-alt"></i> Выйти</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-8 wow fadeInRight">
+                <div class="dashboard_content">
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

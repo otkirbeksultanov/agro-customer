@@ -1,0 +1,63 @@
+.single_review_date span{
+    font-size: 14px;
+}
+
+.single_review_images {
+    margin-top: 20px;
+    height: 70px;
+    display: flex;
+    align-content: center;
+    gap: 8px;
+
+    img {
+        width: 60px !important;
+        height: 100%;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+}
+
+
+.review-image:hover {
+    transform: scale(1.05);
+}
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.image-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.image-modal-content {
+    background-color: #fff;
+    max-width: 800px;
+    max-height: 800px;
+    z-index: 1001;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.2s ease;
+
+    img {
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

@@ -1,0 +1,463 @@
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
+import {ProductService} from "../../../core/services/product.service";
+import {ProductListResponse} from "../../../models/ProductResponse";
+import {CurrencyPipe, NgForOf, NgIf} from "@angular/common";
+import {PageResponse} from "../../../models/PageResponse";
+import {FormsModule} from "@angular/forms";
+import {CategoryService} from "../../../core/services/category.service";
+import {FavoriteService} from "../../../core/services/favorite.service";
+import {AuthService} from "../../../core/services/auth.service";
+import {ModalComponent} from "../../../shared/modal/modal.component";
+import {UnitType} from "../../../models/UnitType";
+import {ReviewService} from "../../../core/services/review.service";
+import {KeycloakService} from "keycloak-angular";
+import {CartService} from "../../../core/services/cart.service";
+
+@Component({
+  selector: 'app-main',
+  imports: [
+    RouterLink,
+    NgForOf,
+    FormsModule,
+    NgIf,
+    ModalComponent,
+    CurrencyPipe
+  ],
+  templateUrl: './main.component.html',
+  styleUrl: './main.component.css'
+})
+export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
+  @ViewChild('cartModal') cartModal!: ModalComponent;
+  authorized: any;
+
+  products: ProductListResponse[] = [];
+  selectedCategoryIds: number[] = [];
+  pageNumber = 0;
+  pageSize = 6;
+  totalElements = 0;
+  totalPages = 0;
+  categories: any[] = [];
+  treeCategories: any[] = [];
+  favorites: number[] = [];
+  selectedCartProduct: any;
+  alreadyInCart: any;
+  quantity = 1;
+  totalPrice = 0;
+
+  searchTerm: string = '';
+  filteredTreeCategories: any[] = [];
+
+  priceMin: number = 0;
+  priceMax: number = 0;
+  searchQuery: string = '';
+  selectedSort = '';
+
+  filters: any = {};
+
+  unitLabels: Record<any, string> = {
+    [UnitType.PCS]: 'шт',
+    [UnitType.KG]: 'кг',
+    [UnitType.TON]: 'тонн',
+    [UnitType.LITER]: 'литр',
+    [UnitType.BOX]: 'коробка',
+    [UnitType.PACK]: 'упаковка'
+  };
+
+  constructor(private el: ElementRef,
+              private productService: ProductService,
+              private categoryService: CategoryService,
+              private favoriteService: FavoriteService,
+              private ratingService: ReviewService,
+              private cartService: CartService,
+              private route: ActivatedRoute,
+              private keycloak: KeycloakService) {
+  }
+
+  ngOnInit(): void {
+    this.loadCategories();
+
+    this.route.queryParams.subscribe(params => {
+      const categoryId = +params['categoryId'];
+      if (categoryId) {
+        const category = this.findCategoryById(this.treeCategories, categoryId);
+        if (category) {
+          const allIds = this.getAllCategoryIds(category);
+          this.selectedCategoryIds = allIds;
+          this.expandSelectedCategories(this.treeCategories);
+          this.applyCategoryFilter();
+        }
+      }
+    });
+
+    this.loadProducts();
+  }
+
+  ngAfterViewInit(): void {
+    this.initNiceSelect();
+  }
+
+  private initNiceSelect() {
+    const selects = $(this.el.nativeElement).find('.select_js');
+    (selects as any).niceSelect('destroy');
+    (selects as any).niceSelect();
+
+    selects.off('change').on('change', (event: any) => {
+      const value = event.target.value;
+      this.onSortChangeValue(value);
+    });
+  }
+
+  getStars(rating: number): ('full' | 'half' | 'empty')[] {
+    const stars: ('full' | 'half' | 'empty')[] = [];
+    for (let i = 1; i <= 5; i++) {
+      if (rating >= i) {
+        stars.push('full');
+      } else if (rating >= i - 0.5) {
+        stars.push('half');
+      } else {
+        stars.push('empty');
+      }
+    }
+    return stars;
+  }
+
+  ngOnDestroy(): void {
+    const selects = $(this.el.nativeElement).find('.select_js');
+    (selects as any).niceSelect('destroy');
+  }
+
+  loadCategories() {
+    this.categoryService.getCategoryList().subscribe((data) => {
+      this.categories = data;
+      this.treeCategories = this.buildCategoryTree(data);
+      this.filteredTreeCategories = this.treeCategories;
+    });
+  }
+
+  buildCategoryTree(categories: any[]): any[] {
+    const map = new Map<number, any>();
+    const roots: any[] = [];
+
+    categories.forEach(cat => {
+      cat.children = [];
+      cat.expanded = false;
+      map.set(cat.id, cat);
+    });
+
+    categories.forEach(cat => {
+      if (cat.parentId) {
+        const parent = map.get(cat.parentId);
+        if (parent) parent.children.push(cat);
+      } else {
+        roots.push(cat);
+      }
+    });
+
+    return roots;
+  }
+
+  toggleCategory(category: any, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    category.expanded = !category.expanded;
+  }
+
+  loadFavorites(): void {
+    this.favoriteService.getFavorites().subscribe({
+      next: (favorites) => {
+        this.favorites = favorites.map(f => f.product.id);
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  isFavorite(productId: number): boolean {
+    return this.favorites.includes(productId);
+  }
+
+  toggleFavorite(event: Event, id: number): void {
+    event.preventDefault();
+
+    this.favoriteService.toggleFavorite(id)
+        .subscribe({
+          next: (res: any) => {
+            this.isFavorite = res.isFavorite;
+          },
+          error: (err) => console.error(err)
+        });
+  }
+
+  onCategorySearch(): void {
+    const term = this.searchTerm.toLowerCase().trim();
+    if (!term) {
+      this.filteredTreeCategories = this.treeCategories;
+      this.collapseAll(this.treeCategories);
+      return;
+    }
+
+    this.filteredTreeCategories = this.filterTree(this.treeCategories, term);
+  }
+
+  filterTree(categories: any[], term: string): any[] {
+    return categories
+        .map(cat => {
+          const match = cat.name.toLowerCase().includes(term);
+          const filteredChildren = this.filterTree(cat.children, term);
+
+          if (match || filteredChildren.length) {
+            return {
+              ...cat,
+              expanded: true,
+              children: filteredChildren
+            };
+          }
+          return null;
+        })
+        .filter(cat => cat !== null);
+  }
+
+  collapseAll(categories: any[]) {
+    for (const cat of categories) {
+      cat.expanded = false;
+      if (cat.children) this.collapseAll(cat.children);
+    }
+  }
+
+  loadProducts(): void {
+    this.productService
+        .getProducts(this.pageNumber, this.pageSize, this.filters)
+        .subscribe((res: PageResponse<ProductListResponse>) => {
+          this.products = res.content;
+          this.pageNumber = res.number;
+          this.pageSize = res.size;
+          this.totalElements = res.totalElements;
+          this.totalPages = res.totalPages;
+
+          if(this.authorized) {
+            this.loadFavorites();
+          }
+
+          setTimeout(() => this.initNiceSelect());
+        });
+  }
+
+  applyPriceFilter(): void {
+    if (this.priceMin) this.filters.minPrice = this.priceMin;
+    else delete this.filters.minPrice;
+
+    if (this.priceMax) this.filters.maxPrice = this.priceMax;
+    else delete this.filters.maxPrice;
+
+    this.pageNumber = 0;
+    this.loadProducts();
+  }
+
+  onSearch(event: Event): void {
+    event.preventDefault();
+
+    if (this.searchQuery.trim()) this.filters.search = this.searchQuery.trim();
+    else delete this.filters.search;
+
+    this.pageNumber = 0;
+    this.loadProducts();
+  }
+
+  onPageChange(event: { pageIndex: number; pageSize: number }) {
+    this.pageNumber = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.loadProducts();
+  }
+
+  onSortChangeValue(value: string): void {
+    switch (value) {
+      case 'priceAsc':
+        this.filters.sortBy = 'price';
+        this.filters.sortOrder = 'asc';
+        break;
+      case 'priceDesc':
+        this.filters.sortBy = 'price';
+        this.filters.sortOrder = 'desc';
+        break;
+      case 'ratingDesc':
+        this.filters.sortBy = 'rating';
+        this.filters.sortOrder = 'desc';
+        break;
+      case 'salesDesc':
+        this.filters.sortBy = 'orders';
+        this.filters.sortOrder = 'desc';
+        break;
+      default:
+        delete this.filters.sortBy;
+        delete this.filters.sortOrder;
+    }
+
+    this.pageNumber = 0;
+    this.loadProducts();
+  }
+
+  onSortChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.onSortChangeValue(value);
+  }
+
+  private cleanFilters() {
+    Object.keys(this.filters).forEach((key) => {
+      const value = this.filters[key];
+      if (value === '' || value === null || value === undefined) {
+        delete this.filters[key];
+      }
+    });
+  }
+
+  get shownText(): string {
+    if (!this.products || this.products.length === 0) return 'Показаны 0–0 из 0 результатов';
+
+    const pageNum = this.pageNumber ?? 0;
+    const size = this.pageSize ?? 0;
+    const start = pageNum * size + 1;
+    const end = start + this.products.length - 1;
+
+    return `Показаны ${start}–${end} из ${this.totalElements} результатов`;
+  }
+
+  isCategorySelected(id: number): boolean {
+    return this.selectedCategoryIds.includes(id);
+  }
+
+  getAllCategoryIds(category: any): number[] {
+    const ids = [category.id];
+    if (category.children && category.children.length > 0) {
+      for (const child of category.children) {
+        ids.push(...this.getAllCategoryIds(child));
+      }
+    }
+    return ids;
+  }
+
+  onCategoryClick(category: any, event: Event): void {
+    event.stopPropagation();
+
+    const allIds = this.getAllCategoryIds(category);
+
+    const alreadySelected = allIds.every(id => this.selectedCategoryIds.includes(id));
+
+    if (alreadySelected) {
+      this.selectedCategoryIds = this.selectedCategoryIds.filter(id => !allIds.includes(id));
+    } else {
+      this.selectedCategoryIds.push(...allIds.filter(id => !this.selectedCategoryIds.includes(id)));
+    }
+
+    this.applyCategoryFilter();
+  }
+
+
+  applyCategoryFilter(): void {
+    if (this.selectedCategoryIds.length > 0) {
+      this.filters.categoryIds = [...this.selectedCategoryIds];
+    } else {
+      delete this.filters.categoryIds;
+    }
+
+    this.pageNumber = 0;
+    this.loadProducts();
+  }
+
+  openCartModal(product: any) {
+    this.selectedCartProduct = product;
+    this.calculateTotal();
+    this.ratingService.getProductRatingCount(product.id).subscribe({
+      next: (count: number) => {
+        this.selectedCartProduct.ratingCount = count;
+      },
+        error: (err) => {
+          console.error(err);
+        }
+    });
+
+    console.log(this.selectedCartProduct)
+    this.cartModal.open();
+  }
+
+  addToCart() {
+    if (!this.authorized) {
+      this.keycloak.login();
+      return;
+    }
+
+    if (this.alreadyInCart) {
+      console.log('Товар уже в корзине');
+      return;
+    }
+
+    this.cartService.addProductToCart(this.selectedCartProduct.id, this.quantity).subscribe({
+      next: (response) => {
+        console.log('Добавлено в корзину:', response);
+        this.alreadyInCart = true;
+        this.cartService.refreshCartCount();
+        this.cartService.refreshCart();
+      },
+      error: (err) => {
+        console.error('Ошибка при добавлении в корзину', err);
+      }
+    });
+  }
+
+  increase() {
+    if (this.quantity < this.selectedCartProduct.stockQuantity) {
+      this.quantity++;
+    } else {
+      alert(`❗ Нельзя заказать больше, чем ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+    }
+    this.calculateTotal();
+  }
+
+  decrease() {
+    if (this.quantity > 1) {
+      this.quantity--;
+    }
+    this.calculateTotal();
+  }
+
+  onQuantityChange(value: number) {
+    if (value < 1) {
+      this.quantity = 1;
+    } else if (value > this.selectedCartProduct.stockQuantity) {
+      this.quantity = this.selectedCartProduct.stockQuantity;
+      alert(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+    } else {
+      this.quantity = value;
+    }
+
+    this.calculateTotal();
+  }
+
+  calculateTotal() {
+    const price = this.selectedCartProduct.finalPrice && this.selectedCartProduct.finalPrice !== this.selectedCartProduct.price
+        ? this.selectedCartProduct.finalPrice
+        : this.selectedCartProduct.price;
+
+    this.totalPrice = price * this.quantity;
+  }
+
+  findCategoryById(categories: any[], id: number): any | null {
+    for (const cat of categories) {
+      if (cat.id === id) return cat;
+      if (cat.children?.length) {
+        const found = this.findCategoryById(cat.children, id);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  expandSelectedCategories(categories: any[]) {
+    for (const cat of categories) {
+      if (this.selectedCategoryIds.includes(cat.id)) {
+        cat.expanded = true;
+        if (cat.children) this.expandSelectedCategories(cat.children);
+      }
+    }
+  }
+}

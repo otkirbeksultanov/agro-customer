@@ -1,0 +1,29 @@
+<h2 class="dashboard_title">Все заказы</h2>
+<div class="dashboard_order">
+    <div class="table-responsive">
+        <table>
+            <tbody>
+            <tr>
+                <th>Заказ</th>
+                <th>Дата</th>
+                <th>Цена</th>
+                <th>Статус</th>
+                <th>Действие</th>
+            </tr>
+            <tr *ngFor="let order of orders">
+                <td>#{{ order?.id }}</td>
+                <td>{{ order?.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+                <td>{{ order?.totalAmount }} ₸</td>
+                <td>
+                  <span [ngClass]="(order?.status | orderStatus).class">
+                    {{ (order?.status | orderStatus).text }}
+                  </span>
+                </td>
+                <td><a [routerLink]="['/profile/orders/' + 1]">
+                    Просмотр деталей
+                </a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<h2 class="dashboard_title">Список желаний</h2>
+<div class="dashboard_wishlist">
+    <div class="row">
+        <div class="col-xl-4 col-sm-6 wow fadeInUp" *ngFor="let product of products">
+            <div class="single_product">
+                <div class="single_product_img">
+                    <img src="{{ product?.mainImage }}" alt="Product" class="img_fluid w-100">
+                    <ul>
+                        <li><a [routerLink]="['/products', product.slug]"><i class="far fa-eye"></i></a></li>
+                        <li><a href="dashboard_wishlist.html#"><i class="far fa-heart"></i></a></li>
+                    </ul>
+                </div>
+                <div class="single_product_text">
+                    <a class="title" href="shop_details.html">{{ product?.title }}</a>
+                    <p>{{ product?.finalPrice }} ₸<del>{{ product?.price }} ₸</del> </p>
+                    <a class="cart_btn" href="shop_details.html" data-bs-toggle="modal"
+                       data-bs-target="#cart_popup_modal"><i
+                            class="far fa-shopping-basket"></i>В корзину
+                        <span></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

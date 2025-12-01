@@ -1,0 +1,106 @@
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { AddressDto } from '../../models/AddressDto';
+import { AddressService } from '../../core/services/address.service';
+import {AddressMapComponent} from "../address-map/address-map.component";
+import {FormsModule} from "@angular/forms";
+import {NgForOf, NgIf} from "@angular/common";
+
+declare var bootstrap: any;
+
+@Component({
+  selector: 'app-address-selector',
+  templateUrl: './address-selector.component.html',
+  imports: [
+    AddressMapComponent,
+    FormsModule,
+    NgIf,
+    NgForOf
+  ],
+  styleUrls: ['./address-selector.component.css']
+})
+export class AddressSelectorComponent implements OnInit {
+  @Output() addressSelected = new EventEmitter<AddressDto>();
+
+  addresses: AddressDto[] = [];
+  selectedAddressId: number | null = null;
+
+  query: string = '';
+  filteredAddresses: AddressDto[] = [];
+
+  tempAddr: Partial<AddressDto> = {};
+
+  constructor(private addressService: AddressService) {}
+
+  ngOnInit() {
+    this.loadAddresses();
+  }
+
+  loadAddresses() {
+    this.addressService.getMyAddresses().subscribe(res => {
+      this.addresses = res;
+      this.filteredAddresses = [...this.addresses];
+
+      const defaultAddr = this.addresses.find(a => a.default);
+      if (defaultAddr) {
+        this.selectedAddressId = defaultAddr.id;
+        this.addressSelected.emit(defaultAddr);
+      }
+    });
+  }
+
+  filterAddresses() {
+    const q = this.query.toLowerCase().trim();
+    if (!q) {
+      this.filteredAddresses = [...this.addresses];
+    } else {
+      this.filteredAddresses = this.addresses.filter(a => a.street.toLowerCase().includes(q));
+    }
+  }
+
+  selectAddress(addr: AddressDto) {
+    this.selectedAddressId = addr.id;
+    this.addresses.forEach(a => a.default = a.id === addr.id);
+  }
+
+  applySelectedAddress() {
+    const selected = this.addresses.find(a => a.id === this.selectedAddressId);
+    if (!selected) return;
+
+    this.addressService.selectAddress(selected.id).subscribe(() => {
+      this.addressSelected.emit(selected);
+    });
+  }
+
+  onTempAddressSelected(addr: { label: string; latitude: number; longitude: number }) {
+    this.tempAddr = { ...this.tempAddr, ...addr, street: addr.label };
+  }
+
+  saveAddress() {
+    if (!this.tempAddr.street) return;
+
+    const payload = {
+      street: this.tempAddr.street,
+      notes: this.tempAddr.notes || '',
+      latitude: this.tempAddr.latitude,
+      longitude: this.tempAddr.longitude,
+      isDefault: false
+    };
+
+    this.addressService.createAddress(payload).subscribe(() => {
+      this.loadAddresses();
+      this.tempAddr = {};
+
+      const addModalEl = document.getElementById('addAddressModal');
+      const addModal = bootstrap.Modal.getInstance(addModalEl) || new bootstrap.Modal(addModalEl);
+      addModal.hide();
+
+      const selectModalEl = document.getElementById('selectAddressModal');
+      const selectModal = bootstrap.Modal.getInstance(selectModalEl) || new bootstrap.Modal(selectModalEl);
+      selectModal.show();
+    });
+  }
+
+  getMiniMapUrl(lat: number, lng: number) {
+    return `https://static-maps.yandex.ru/1.x/?ll=${lng},${lat}&size=280,140&z=15&l=map&pt=${lng},${lat},pm2rdl`;
+  }
+}

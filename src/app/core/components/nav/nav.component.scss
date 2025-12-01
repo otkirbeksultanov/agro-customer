@@ -1,0 +1,27 @@
+.toggle_menu {
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+
+  &.show_category {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.menu_category_bar {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  i {
+    transition: transform 0.3s;
+  }
+
+  &.rotate_arrow i {
+    transform: rotate(180deg);
+  }
+}

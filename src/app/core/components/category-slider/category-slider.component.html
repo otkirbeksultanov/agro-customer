@@ -1,0 +1,23 @@
+<section class="categories_2 pt_95 xs_pt_75">
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-5">
+        <div class="section_heading heading_left mb_20">
+          <h2>Что Вы Ищете?</h2>
+        </div>
+      </div>
+    </div>
+    <div class="slider_padding">
+      <div class="row category_slider">
+        <div class="col-xl-2" *ngFor="let item of categories">
+          <a href="shop.html" class="category_item">
+            <div class="icon">
+              <img [src]="item.image" alt="category" class="img-fluid w-100">
+            </div>
+            <h4>{{ item.title }}</h4>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

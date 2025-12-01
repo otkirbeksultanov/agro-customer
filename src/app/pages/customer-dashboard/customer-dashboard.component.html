@@ -1,0 +1,95 @@
+<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
+    <div class="breadcrumb_overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_text wow fadeInUp">
+                        <h1>Личная Информация</h1>
+                        <ul>
+                            <li><a href="dashboard.html#"><i class="fal fa-home-lg"></i> Главная</a></li>
+                            <li><a href="dashboard.html#">Профиль</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard pt_100 xs_pt_80">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 wow fadeInLeft">
+                <div class="dashboard_sidebar">
+                    <div class="dashboard_sidebar_user">
+                        <div class="img">
+                        <img
+                                src="{{ customerProfile?.avatarUrl }}"
+                                alt="dashboard"
+                                draggable="false"
+                                class="img-fluid w-100"
+                        />
+
+                        <label (click)="openModal()"><i class="far fa-camera"></i></label>
+                    </div>
+                        <h3>
+                            {{ (customerProfile?.firstName && customerProfile?.lastName)
+                            ? (customerProfile.firstName + ' ' + customerProfile.lastName)
+                            : 'Пользователь' }}
+                        </h3>
+                        <p>{{ userProfile?.email }}</p>
+                    </div>
+                    <div class="dashboard_sidebar_menu">
+                        <ul>
+                            <li><a [routerLink]="['/profile']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-user"></i> Личная информация</a></li>
+                            <li><a [routerLink]="['/profile/orders']" routerLinkActive="active"><i class="fas fa-shopping-basket"></i> Заказы</a></li>
+                            <li><a [routerLink]="['/profile/reviews']" routerLinkActive="active"><i class="fas fa-star"></i> Отзывы</a></li>
+                            <li><a [routerLink]="['/profile/wishlist']" routerLinkActive="active"><i class="fas fa-heart"></i> Список желаний</a></li>
+                            <li><a [routerLink]="['/profile/change-password']" routerLinkActive="active"><i class="fas fa-key"></i> Изменить пароль</a></li>
+                            <li><a (click)="onLogout()" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="fas fa-sign-out-alt"></i> Выйти</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-8 wow fadeInRight">
+                <div class="dashboard_content">
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-modal #cartModal [width]="'500px'" [height]="'500px'">
+    <div class="modal-body">
+        <div class="preview-container">
+            <div class="preview-avatar">
+                <img
+                        [src]="previewImage || customerProfile?.avatarUrl"
+                        alt="avatar"
+                />
+                <button
+                        *ngIf="previewImage"
+                        class="delete-btn"
+                        type="button"
+                        (click)="removeSelectedImage()"
+                >
+                    ✖
+                </button>
+            </div>
+
+            <p class="preview-info">
+                <i>Минимальный размер: 300×300 px<br />Допустимые форматы: JPG, PNG</i>
+            </p>
+
+            <label class="upload-btn">
+                <input type="file" accept="image/*" (change)="onFileSelect($event)" hidden />
+                <span>Выбрать фото</span>
+            </label>
+
+            <div *ngIf="previewImage" class="actions">
+                <button type="button" class="common_btn" (click)="confirmUpload()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+</app-modal>

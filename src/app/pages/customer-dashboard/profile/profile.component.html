@@ -1,0 +1,59 @@
+<div class="d-flex align-items-center justify-content-between">
+    <div>
+        <p class="welcome">Профиль</p>
+        <h2 class="dashboard_title">Добро пожаловать в ваш профиль</h2>
+    </div>
+    <div class="single_product_text" style="padding: 0 !important">
+        <a class="cart_btn"
+                style="margin: 0 !important; cursor:pointer;"
+                (click)="onFarmerAction()">
+            <i class="far fa-shopping-basket"></i>
+            {{ roles?.includes('FARMER') ? 'Фермерский кабинет' : 'Стать фермером' }}
+            <span></span>
+        </a>
+    </div>
+</div>
+
+<div class="dashboard_profile_info">
+
+    <div class="row mt_15">
+        <div class="col-xl-4 col-sm-6 wow fadeInUp">
+            <div class="profile_overview_item">
+                <span><i class="fas fa-shopping-basket"></i></span>
+                <h3>{{ activeOrders }}</h3>
+                <p>Активных заказов</p>
+            </div>
+        </div>
+        <div class="col-xl-4 col-sm-6 wow fadeInUp">
+            <div class="profile_overview_item">
+                <span><i class="fas fa-box-check"></i></span>
+                <h3>{{ deliveredOrders }}</h3>
+                <p>Выполненных заказов</p>
+            </div>
+        </div>
+        <div class="col-xl-4 col-sm-6 wow fadeInUp">
+            <div class="profile_overview_item">
+                <span><i class="fas fa-clipboard-list-check"></i></span>
+                <h3>{{ totalOrders }}</h3>
+                <p>Общий заказ</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard_profile_info_list mt_25 wow fadeInUp">
+        <h2>Персональная информация <a [routerLink]="['edit']">Редактировать</a></h2>
+        <ul>
+            <li><span>ФИО:</span> {{ (customerProfile?.firstName && customerProfile?.lastName)
+                ? (customerProfile.firstName + ' ' + customerProfile.lastName)
+                : 'Не указано' }}</li>
+            <li><span>Email:</span> {{ userProfile?.email }}</li>
+            <li><span>Номер:</span> {{ customerProfile?.phone ?? 'Не указан'}}</li>
+            <li><span>Город:</span> {{ customerProfile?.town ?? 'Не указан' }}</li>
+            <li><span>Область:</span> {{ customerProfile?.province ?? 'Не указан' }}</li>
+            <li *ngIf="defaultAddress">
+                <span>Адрес доставки:</span> {{ defaultAddress.street }}
+            </li>
+        </ul>
+    </div>
+
+</div>

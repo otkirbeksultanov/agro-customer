@@ -1,0 +1,48 @@
+.custom-modal {
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(77, 77, 77, 0.7);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.custom-modal.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal__content {
+    border-radius: 8px;
+    position: relative;
+    background: #fff;
+    padding: 1em 2em;
+    max-width: 90%;
+    max-height: 90%;
+    overflow: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+    transform: scale(1);
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.custom-modal.visible .modal__content {
+    transform: scale(1);
+}
+
+.modal__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #585858;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}

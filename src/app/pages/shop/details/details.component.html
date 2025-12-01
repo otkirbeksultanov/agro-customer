@@ -1,0 +1,462 @@
+<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
+    <div class="breadcrumb_overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_text wow fadeInUp">
+                        <h1>{{ product.title }}</h1>
+                        <ul>
+                            <li><a routerLink="/"><i class="fal fa-home-lg"></i> Главная</a></li>
+                            <li><a [routerLink]="['/products/' + product.slug]">{{ product.title }}</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shop_details pt_100 xs_pt_80">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-4 col-md-8 col-lg-6 wow fadeInLeft">
+                <div class="product_zoom">
+                    <div class="exzoom">
+                        <div class="exzoom_img_box">
+                            <img
+                                    class="exzoom_main_img"
+                                    [src]="selectedImage"
+                                    alt="product"
+                            />
+                        </div>
+
+                        <div class="exzoom_nav">
+                            <div class="exzoom_nav_inner">
+      <span
+              *ngFor="let image of product.images; let i = index"
+              [class.current]="i === selectedIndex"
+              (click)="selectImage(i)"
+      >
+        <img [src]="image" alt="thumbnail" />
+      </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-10 col-lg-6 wow fadeInUp">
+                <div class="product_det_text">
+                    <h2 class="details_title">{{ product.title }}</h2>
+                    <p class="rating">
+                        <ng-container *ngFor="let star of getStars(product.averageRating)">
+                            <i *ngIf="star === 'full'" class="fas fa-star"></i>
+                            <i *ngIf="star === 'half'" class="fas fa-star-half-alt"></i>
+                            <i *ngIf="star === 'empty'" class="far fa-star"></i>
+                        </ng-container>
+                        <span>Отзывы ({{ productRatings.length }})</span>
+                    </p>
+                    <p class="price">
+                        {{ product.finalPrice && product.finalPrice !== product.price ? product.finalPrice : product.price }} ₸
+                        <del *ngIf="product.finalPrice && product.finalPrice !== product.price">
+                            {{ product.price }} ₸
+                        </del>
+                    </p>
+                    <div class="details_short_description">
+                        <h3>Описание</h3>
+                        <p>{{ product.shortDescription }}</p>
+                    </div>
+                    <div class="details_quentity_area">
+                        <p>
+                            <span>Количество</span>
+                            (в {{ unitLabels[product.unit] }}):
+                        </p>
+                        <div class="button_area">
+                            <button type="button" (click)="decrease()">-</button>
+                            <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)" min="1">
+                            <button type="button" (click)="increase()">+</button>
+                        </div>
+                        <h3>= {{ totalPrice | currency:'KZT' }}</h3>
+                    </div>
+                    <div class="details_cart_btn">
+                        <a
+                                style="cursor:pointer;"
+                                class="common_btn"
+                                (click)="addToCart()"
+                                [class.disabled]="alreadyInCart"
+                        >
+                            <i class="far fa-shopping-basket"></i>
+                            {{ alreadyInCart ? 'Уже в корзине' : 'В корзину' }}
+                            <span></span>
+                        </a>
+                        <a
+                                class="love"
+                                href="#"
+                                [class.active]="isFavorite"
+                                (click)="toggleFavorite($event)"
+                        >
+                            <i class="far fa-heart"></i>
+                        </a>
+                    </div>
+                    <ul class="tags">
+                        <li>Категории:</li>
+                        <li *ngFor="let category of product.categories; let last = last">
+                            <a [routerLink]="['/shop', category.id]">{{ category.name }}</a>{{ !last ? ', ' : '' }}
+                        </li>
+                    </ul>
+                    <p class="sku"><span>SKU:</span> {{ product.sku }}</p>
+                    <ul class="share">
+                        <li>Поделиться с друзьями:</li>
+                        <li><a href="shop_details.html#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="shop_details.html#"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="shop_details.html#"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li><a href="shop_details.html#"><i class="fab fa-behance"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-6 d-none d-xl-block wow fadeInRight">
+                <div class="shop_details_banner">
+                    <img src="assets/images/details_banner_img.png" alt="banner" class="img-fluid w-100">
+                    <div class="text">
+                        <h4>Ежедневное предложение</h4>
+                        <h3>Свежие органические продукты со скидкой до 65%</h3>
+                        <a class="common_btn" href="shop_details.html">В Магазин <i
+                                class="fas fa-long-arrow-right"></i>
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt_120 xs_mt_80 wow fadeInUp">
+            <div class="col-12">
+                <div class="shop_det_content_area">
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab"
+                                    data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home"
+                                    aria-selected="true">Описание</button>
+                            <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab"
+                                    data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
+                                    aria-selected="false"> Информация</button>
+                            <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab"
+                                    data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact"
+                                    aria-selected="false">Отзывы</button>
+                        </div>
+                    </nav>
+                    <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="nav-home" role="tabpanel"
+                             aria-labelledby="nav-home-tab" tabindex="0">
+                            <div class="shop_det_description">
+                                <p>
+                                    {{ product.description }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav-profile" role="tabpanel"
+                             aria-labelledby="nav-profile-tab" tabindex="0">
+                            <div class="shop_det_additional_info">
+                                <h3>Характеристики {{ product.title }}</h3>
+                                <div class="table-responsive">
+                                    <table>
+                                        <tbody>
+                                        <tr *ngFor="let item of allCharacteristics">
+                                            <td>{{ item.name }}</td>
+                                            <td>{{ item.value }}{{ item.unit ? ' ' + item.unit : '' }}</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="nav-contact" role="tabpanel"
+                             aria-labelledby="nav-contact-tab" tabindex="0">
+                            <div class="shop_det_review_area">
+                                <div class="row">
+                                    <div class="col-lg-{{ canLeaveReview ? 8 : 12 }}">
+                                        <h2>({{ productRatings.length }}) Отзывы</h2>
+                                        <div class="single_review" *ngFor="let review of productRatings">
+                                            <div class="img">
+                                                <img [src]="review?.customer?.avatarUrl" alt="Reviewer"
+                                                     class="img-fluid w-100">
+                                            </div>
+                                            <div class="text">
+                                                <h4 style="margin: 0 !important; padding: 0 !important; cursor: pointer">{{ review?.customer?.firstName + ' ' + review?.customer?.lastName }}
+                                                    <span class="rating">
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="far fa-star"></i>
+                                                    </span>
+                                                </h4>
+                                                <div class="single_review_date">
+                                                    <span>{{ review?.createdAt | timeAgo }}</span>
+                                                </div>
+
+                                                <p class="mt-2">{{ review?.comment }}</p>
+
+                                                <div class="single_review_images">
+                                                    <img
+                                                            *ngFor="let image of review?.images"
+                                                            [src]="image"
+                                                            (click)="openImageModal(image)"
+                                                            class="review-image"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pagination mt_25" *ngIf="totalPages > 1">
+                                            <ul class="pagination justify-content-end">
+
+                                                <li class="page-item" [class.disabled]="page === 0">
+                                                    <a class="page-link" (click)="changePage(page - 1)" aria-label="Previous">
+                                                        <i class="far fa-angle-double-left"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li class="page-item"
+                                                    *ngFor="let p of [].constructor(totalPages); let i = index"
+                                                    [class.active]="i === page">
+                                                    <a class="page-link" (click)="changePage(i)">{{ i + 1 }}</a>
+                                                </li>
+
+                                                <li class="page-item" [class.disabled]="page === totalPages - 1">
+                                                    <a class="page-link" (click)="changePage(page + 1)" aria-label="Next">
+                                                        <i class="far fa-angle-double-right"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4" *can="'review.create'; canContext: product">
+                                        <div class="review_input_area">
+                                            <h2>Написать отзыв</h2>
+                                            <p>
+                                                Выберите звезду:
+                                                <span class="stars">
+                                                <i
+                                                        *ngFor="let star of [1, 2, 3, 4, 5]"
+                                                        class="fas fa-star"
+                                                        [class.active]="star <= rating"
+                                                        (click)="setRating(star)"
+                                                ></i>
+                                              </span>
+                                            </p>
+
+                                            <form (ngSubmit)="submitReview()" #reviewForm="ngForm">
+                                                <div class="review_input_box">
+                                                    <label for="review_files">Фото и видео</label>
+                                                    <div class="file_upload_wrapper">
+                                                        <input
+                                                                type="file"
+                                                                id="review_files"
+                                                                (change)="onFileSelected($event)"
+                                                                multiple
+                                                                accept="image/*,video/*"
+                                                        />
+                                                        <label class="file_label" for="review_files">Загрузить видео или фото</label>
+                                                    </div>
+
+                                                    <div class="selected_files" *ngIf="selectedFiles.length > 0">
+                                                        <div class="file_item" *ngFor="let file of selectedFiles; let i = index">
+                                                            <span>{{ file.name }}</span>
+                                                            <span class="remove_file" (click)="removeFile(i)">✕</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="review_input_box">
+                                                    <label for="review_text">Напишите отзыв *</label>
+                                                    <textarea id="review_text" rows="5" placeholder="Write your review" [(ngModel)]="reviewText" name="reviewText" required></textarea>
+                                                </div>
+
+                                                <button type="submit" class="common_btn">Отправить отзыв <span></span></button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="image-modal" *ngIf="reviewImage" (click)="closeImageModal()">
+    <div class="image-modal-overlay"></div>
+    <div class="image-modal-content">
+        <img [src]="reviewImage" />
+    </div>
+</div>
+
+<section class="related_product pt_95 xs_pt_75">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 wow fadeInLeft">
+                <div class="section_heading heading_left mb_15">
+                    <h4>Our Blog Post</h4>
+                    <h2>Latest News & Articles</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row related_slider">
+            <div class="col-xl-3 wow fadeInUp">
+                <div class="single_product">
+                    <div class="single_product_img">
+                        <img src="assets/images/product_img_1.jpg" alt="Product" class="img_fluid w-100">
+                        <ul>
+                            <li><a href="shop_details.html#"><i class="far fa-eye"></i></a></li>
+                            <li><a href="shop_details.html#"><i class="far fa-heart"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="single_product_text">
+                        <a class="title" href="shop_details.html">Lemon Meat Bone</a>
+                        <p>$20.00 <del>$25.00</del> </p>
+                        <a class="cart_btn" href="shop_details.html" data-bs-toggle="modal"
+                           data-bs-target="#cart_popup_modal"><i class="far fa-shopping-basket"></i> Add To Cart
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 wow fadeInUp">
+                <div class="single_product">
+                    <div class="single_product_img">
+                        <img src="assets/images/product_img_2.jpg" alt="Product" class="img_fluid w-100">
+                        <ul>
+                            <li><a href="shop_details.html#"><i class="far fa-eye"></i></a></li>
+                            <li><a href="shop_details.html#"><i class="far fa-heart"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="single_product_text">
+                        <a class="title" href="shop_details.html">Fresh Red Seedless</a>
+                        <p>$12.00 <del>$10.00</del> </p>
+                        <a class="cart_btn" href="shop_details.html" data-bs-toggle="modal"
+                           data-bs-target="#cart_popup_modal"><i class="far fa-shopping-basket"></i> Add To Cart
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 wow fadeInUp">
+                <div class="single_product">
+                    <div class="single_product_img">
+                        <img src="assets/images/product_img_3.jpg" alt="Product" class="img_fluid w-100">
+                        <ul>
+                            <li><a href="shop_details.html#"><i class="far fa-eye"></i></a></li>
+                            <li><a href="shop_details.html#"><i class="far fa-heart"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="single_product_text">
+                        <a class="title" href="shop_details.html">Carrot Vegetables</a>
+                        <p>$33.00 <del>$28.00</del> </p>
+                        <a class="cart_btn" href="shop_details.html" data-bs-toggle="modal"
+                           data-bs-target="#cart_popup_modal"><i class="far fa-shopping-basket"></i> Add To Cart
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 wow fadeInUp">
+                <div class="single_product">
+                    <div class="single_product_img">
+                        <img src="assets/images/product_img_4.jpg" alt="Product" class="img_fluid w-100">
+                        <ul>
+                            <li><a href="shop_details.html#"><i class="far fa-eye"></i></a></li>
+                            <li><a href="shop_details.html#"><i class="far fa-heart"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="single_product_text">
+                        <a class="title" href="shop_details.html">Bengal Beef Bone</a>
+                        <p>$12.00 <del>$10.00</del> </p>
+                        <a class="cart_btn" href="shop_details.html" data-bs-toggle="modal"
+                           data-bs-target="#cart_popup_modal"><i class="far fa-shopping-basket"></i> Add To Cart
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 wow fadeInUp">
+                <div class="single_product">
+                    <div class="single_product_img">
+                        <img src="assets/images/product_img_5.jpg" alt="Product" class="img_fluid w-100">
+                        <ul>
+                            <li><a href="shop_details.html#"><i class="far fa-eye"></i></a></li>
+                            <li><a href="shop_details.html#"><i class="far fa-heart"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="single_product_text">
+                        <a class="title" href="shop_details.html">Carrot Vegetables</a>
+                        <p>$45.00 <del>$50.00</del> </p>
+                        <a class="cart_btn" href="shop_details.html" data-bs-toggle="modal"
+                           data-bs-target="#cart_popup_modal"><i class="far fa-shopping-basket"></i> Add To Cart
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="cart_popup_modal">
+    <div class="modal fade" id="cart_popup_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-xl-6">
+                            <div class="cart_popup_modal_img">
+                                <img src="assets/images/home2_product_img_4.jpg" alt="Product img-fluid w-100">
+                            </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="product_det_text">
+                                <h2 class="details_title">Nestle Nescafe Classic Instant</h2>
+                                <p class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>Review (20)</span>
+                                </p>
+                                <p class="price">$10.50 <del>$12.00</del></p>
+                                <div class="details_quentity_area">
+                                    <p>
+                                        <span>Количество</span>
+                                        (в {{ product.unit }}):
+                                    </p>
+                                    <div class="button_area">
+                                        <button type="button" (click)="decrease()">-</button>
+                                        <input type="number" [(ngModel)]="quantity" min="1">
+                                        <button type="button" (click)="increase()">+</button>
+                                    </div>
+                                    <h3>= {{ totalPrice | currency:'KZT' }}</h3>
+                                </div>
+                                <div class="details_cart_btn">
+                                    <a class="common_btn" href="shop_details.html#"><i class="far fa-shopping-basket"></i> Add To
+                                        Cart
+                                        <span></span></a>
+                                    <a class="love" href="shop_details.html#"><i class="far fa-heart"></i></a>
+                                </div>
+                                <p class="category"><span>Category:</span> Coffee</p>
+                                <ul class="tags">
+                                    <li>Tags:</li>
+                                    <li><a href="shop_details.html#">Black Coffee, </a></li>
+                                    <li><a href="shop_details.html#">Popular,</a></li>
+                                    <li><a href="shop_details.html#">Top Sell</a></li>
+                                </ul>
+                                <ul class="share">
+                                    <li>Share with friends:</li>
+                                    <li><a href="shop_details.html#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="shop_details.html#"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="shop_details.html#"><i class="fab fa-linkedin-in"></i></a></li>
+                                    <li><a href="shop_details.html#"><i class="fab fa-behance"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

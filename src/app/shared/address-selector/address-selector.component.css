@@ -1,0 +1,55 @@
+.address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.address-card {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.address-card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.address-card.selected {
+    border-color: #28a745;
+    background-color: #f0fff4;
+}
+
+.map-wrapper {
+    flex-shrink: 0;
+}
+
+.address-map {
+    width: 100px;
+    height: 70px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.address-info {
+    flex-grow: 1;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: hidden;
+}
+
+.address-radio {
+    flex-shrink: 0;
+}
+
+.address-radio input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #28a745;
+    cursor: pointer;
+}

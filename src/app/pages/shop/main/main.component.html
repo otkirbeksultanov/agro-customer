@@ -1,0 +1,257 @@
+<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
+    <div class="breadcrumb_overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_text wow fadeInUp">
+                        <h1>Магазин</h1>
+                        <ul>
+                            <li><a routerLink="/"><i class="fal fa-home-lg"></i> Главная</a></li>
+                            <li><a routerLink="/shop">Магазин</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="shop_page pt_100 xs_pt_80">
+    <div class="container">
+        <div class="shop_page_header_area">
+            <div class="row d-flex align-items-center">
+                <div class="col-xl-3 col-lg-4 wow fadeInUp">
+                    <div class="shop_header_search">
+                        <form (submit)="onSearch($event)">
+                            <input type="text"
+                                   placeholder="Поиск..."
+                                   [(ngModel)]="searchQuery"
+                                   name="search" />
+                            <button type="submit"><i class="far fa-search"></i></button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-9 col-lg-8 wow fadeInUp">
+                    <div class="shop_page_header">
+                        <p>{{ shownText }}</p>
+                        <div class="filter">
+                            <p>Сортирован по: </p>
+                            <select class="select_js" [(ngModel)]="selectedSort" (change)="onSortChange($event)">
+                                <option value="" selected>По умолчанию</option>
+                                <option value="priceAsc">По цене: дешёвые</option>
+                                <option value="priceDesc">По цене: дорогие</option>
+                                <option value="ratingDesc">По рейтингу</option>
+                                <option value="salesDesc">По популярности</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 col-sm-8 col-md-6 order-2 wow fadeInLeft">
+                <div id="sticky_sidebar" class="shop_sidebar">
+                    <div class="shop_sidebar_filter shop_sidebar_item">
+                        <h3>Фильтр по цене</h3>
+
+                        <div class="price_ranger">
+                            <div class="d-flex flex-column align-items-center gap-2 mb-2">
+                                <input type="number"
+                                       [(ngModel)]="priceMin"
+                                       placeholder="Min"
+                                       min="0" />
+
+                                <span>–</span>
+
+                                <input type="number"
+                                       [(ngModel)]="priceMax"
+                                       placeholder="Max"
+                                       min="0" />
+                            </div>
+
+                            <div class="minicart_btn_area">
+                                <button class="common_btn w-100" (click)="applyPriceFilter()">
+                                    Применять
+                                    <span></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shop_sidebar_category shop_sidebar_item">
+                        <h3>Категории</h3>
+
+                        <input
+                                type="text"
+                                class="category-search"
+                                placeholder="Поиск категории..."
+                                [(ngModel)]="searchTerm"
+                                (input)="onCategorySearch()"
+                        />
+
+                        <ul class="category-list" style="margin-top: 10px;">
+                            <ng-container *ngFor="let category of filteredTreeCategories">
+                                <li>
+                                    <div
+                                            class="category-item"
+                                            [class.selected]="isCategorySelected(category.id)"
+                                            (click)="onCategoryClick(category, $event)"
+                                    >
+        <span class="toggle-icon" *ngIf="category.children.length" (click)="toggleCategory(category, $event)">
+          {{ category.expanded ? '−' : '+' }}
+        </span>
+                                        <span class="category-name">{{ category.name }}</span>
+                                    </div>
+
+                                    <ul class="subcategory-list" [class.expanded]="category.expanded">
+                                        <ng-container *ngFor="let sub of category.children">
+                                            <li>
+                                                <div
+                                                        class="category-item"
+                                                        [class.selected]="isCategorySelected(sub.id)"
+                                                        (click)="onCategoryClick(sub, $event)"
+                                                >
+              <span class="toggle-icon" *ngIf="sub.children.length" (click)="toggleCategory(sub, $event)">
+                {{ sub.expanded ? '−' : '+' }}
+              </span>
+                                                    <span class="category-name">{{ sub.name }}</span>
+                                                </div>
+
+                                                <ul class="subcategory-list" [class.expanded]="sub.expanded">
+                                                    <ng-container *ngFor="let child of sub.children">
+                                                        <li>
+                                                            <div
+                                                                    class="category-item child"
+                                                                    [class.selected]="isCategorySelected(child.id)"
+                                                                    (click)="onCategoryClick(child, $event)"
+                                                            >
+                                                                {{ child.name }}
+                                                            </div>
+                                                        </li>
+                                                    </ng-container>
+                                                </ul>
+                                            </li>
+                                        </ng-container>
+                                    </ul>
+                                </li>
+                            </ng-container>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 order-lg-2 col-lg-8 xs_mb_50 shop_mb_margin">
+                <div class="row" *ngIf="products && products.length > 0; else noProducts">
+                    <div *ngFor="let product of products" class="col-xl-4 col-sm-6 wow fadeInUp">
+                        <div class="single_product">
+                            <div class="single_product_img">
+                                <img [src]="product?.mainImage" alt="Product" class="img_fluid w-100">
+                                <ul>
+                                    <li><a [routerLink]="['/products', product.slug]"><i class="far fa-eye"></i></a></li>
+                                    <li style="margin: 0 !important; padding: 0 !important"><a
+                                            class="love"
+                                            href="#"
+                                            [class.active]="isFavorite"
+                                            (click)="toggleFavorite($event, product.id)"
+                                    >
+                                        <i class="far fa-heart"></i>
+                                    </a></li>
+                                </ul>
+                            </div>
+                            <div class="single_product_text">
+                                <a class="title" [routerLink]="['/products', product.slug]">{{ product?.title }}</a>
+                                <p>{{ product?.finalPrice }} ₸<del *ngIf="product?.finalPrice != product?.price">{{ product?.price }} ₸</del> </p>
+                                <a class="cart_btn" style="cursor: pointer" (click)="openCartModal(product);"><i class="far fa-shopping-basket"></i> В корзину
+                                    <span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ng-template #noProducts>
+                    <div class="text-center py-5 wow fadeInUp">
+                        <h4>Товары не найдены.</h4>
+                        <p>Попробуйте изменить фильтры или поиск</p>
+                    </div>
+                </ng-template>
+                <div class="row">
+                    <div class="pagination mt_25 wow fadeInUp">
+                        <ul class="pagination d-flex justify-content-center align-items-center">
+                            <li class="page-item" [class.disabled]="pageNumber === 0">
+                                <a class="page-link" (click)="onPageChange({ pageIndex: pageNumber - 1, pageSize: pageSize })">
+                                    <i class="far fa-angle-double-left"></i>
+                                </a>
+                            </li>
+                            <li *ngFor="let page of [].constructor(totalPages); let i = index" class="page-item" style="padding: 0 !important; margin: 0 !important" [class.active]="i === pageNumber">
+                                <a class="page-link" (click)="onPageChange({ pageIndex: i, pageSize: pageSize })">{{ i + 1 }}</a>
+                            </li>
+                            <li class="page-item" [class.disabled]="pageNumber + 1 >= totalPages" style="padding: 0 !important; margin: 0 !important">
+                                <a class="page-link" (click)="onPageChange({ pageIndex: pageNumber + 1, pageSize: pageSize })">
+                                    <i class="far fa-angle-double-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-modal #cartModal [width]="'800px'" [height]="'450px'">
+    <div class="row align-items-center">
+        <div class="col-xl-6">
+            <div class="cart_popup_modal_img">
+                <img src="{{ this.selectedCartProduct?.mainImage }}" alt="Product img-fluid w-100">
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="product_det_text">
+                <h2 class="details_title">{{ this.selectedCartProduct?.title }}</h2>
+                <p class="rating">
+                    <ng-container *ngFor="let star of getStars(this.selectedCartProduct?.averageRating)">
+                        <i *ngIf="star === 'full'" class="fas fa-star"></i>
+                        <i *ngIf="star === 'half'" class="fas fa-star-half-alt"></i>
+                        <i *ngIf="star === 'empty'" class="far fa-star"></i>
+                    </ng-container>
+                    <span>Отзывы ({{ this.selectedCartProduct?.ratingCount }})</span>
+                </p>
+                <p class="price">
+                    {{ this.selectedCartProduct?.finalPrice && selectedCartProduct?.finalPrice !== selectedCartProduct?.price ? selectedCartProduct?.finalPrice : selectedCartProduct?.price }} ₸
+                    <del *ngIf="selectedCartProduct?.finalPrice && selectedCartProduct?.finalPrice !== selectedCartProduct?.price">
+                        {{ selectedCartProduct?.price }} ₸
+                    </del>
+                </p>
+                <div class="details_quentity_area">
+                    <p>
+                        <span>Количество</span>
+                        (в {{ unitLabels[this.selectedCartProduct?.unit] }}):
+                    </p>
+                    <div class="button_area">
+                        <button type="button" (click)="decrease()">-</button>
+                        <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)" min="1">
+                        <button type="button" (click)="increase()">+</button>
+                    </div>
+                    <h3>= {{ totalPrice | currency:'KZT' }}</h3>
+                </div>
+                <div class="details_cart_btn">
+                    <a
+                            style="cursor:pointer;"
+                            class="common_btn"
+                            (click)="addToCart()"
+                            [class.disabled]="alreadyInCart"
+                    >
+                        <i class="far fa-shopping-basket"></i>
+                        {{ alreadyInCart ? 'Уже в корзине' : 'В корзину' }}
+                        <span></span>
+                    </a>
+                </div>
+                <ul class="tags">
+                    <li>Категории:</li>
+                    <li *ngFor="let category of this.selectedCartProduct?.categories; let last = last">
+                        <a [routerLink]="['/shop', category.id]">{{ category.name }}</a>{{ !last ? ', ' : '' }}
+                    </li>
+                </ul>
+                <p class="sku"><span>SKU:</span> {{ this.selectedCartProduct?.sku }}</p>
+            </div>
+        </div>
+    </div>
+</app-modal>

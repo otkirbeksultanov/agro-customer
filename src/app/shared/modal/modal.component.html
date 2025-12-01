@@ -1,0 +1,10 @@
+<div
+        class="custom-modal"
+        [class.visible]="isOpen"
+        (click)="onBackdropClick($event)"
+>
+    <div class="modal__content" [ngStyle]="{ width, height }">
+        <ng-content></ng-content>
+        <button type="button" class="modal__close" (click)="close()">&times;</button>
+    </div>
+</div>

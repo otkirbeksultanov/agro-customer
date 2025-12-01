@@ -1,0 +1,68 @@
+<h2 class="dashboard_title">Отзывы</h2>
+<div class="dashboard_reviews">
+    <div *ngIf="!reviews || reviews.length === 0" class="no-reviews">
+        Вы еще не оставили отзыв.
+    </div>
+    <div class="single_review" *ngFor="let review of reviews">
+        <div class="img">
+            <img [src]="review?.productDto?.mainImage" alt="Reviewer"
+                 class="img-fluid w-100">
+        </div>
+        <div class="text">
+            <h4 [routerLink]="['/products/' + review?.productDto?.slug]" style="margin: 0 !important; padding: 0 !important; cursor: pointer">{{ review?.productDto?.title }}
+                <span class="rating">
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="far fa-star"></i>
+                                                    </span>
+            </h4>
+            <div class="single_review_date">
+                <span>{{ review?.createdAt | timeAgo }}</span>
+            </div>
+
+            <p class="mt-2">{{ review?.comment }}</p>
+
+            <div class="single_review_images">
+                <img
+                        *ngFor="let image of review?.images"
+                        [src]="image"
+                        (click)="openImageModal(image)"
+                        class="review-image"
+                />
+            </div>
+        </div>
+    </div>
+    <div class="pagination mt_30" *ngIf="pageInfo?.totalPages > 1">
+        <ul class="pagination">
+            <li class="page-item" [class.disabled]="pageInfo.first">
+                <a class="page-link" (click)="goToPage(currentPage - 1)">
+                    <i class="far fa-angle-left"></i>
+                </a>
+            </li>
+
+            <li *ngFor="let p of [].constructor(pageInfo.totalPages); let i = index"
+                class="page-item">
+                <a class="page-link"
+                   [class.active]="i === currentPage"
+                   (click)="goToPage(i)">
+                    {{ i + 1 }}
+                </a>
+            </li>
+
+            <li class="page-item" [class.disabled]="pageInfo.last">
+                <a class="page-link" (click)="goToPage(currentPage + 1)">
+                    <i class="far fa-angle-right"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="image-modal" *ngIf="selectedImage" (click)="closeImageModal()">
+    <div class="image-modal-overlay"></div>
+    <div class="image-modal-content">
+        <img [src]="selectedImage" />
+    </div>
+</div>
