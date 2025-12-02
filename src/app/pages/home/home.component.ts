@@ -1,18 +1,174 @@
-import {Component} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {BannerSliderComponent} from "../../core/components/banner-slider/banner-slider.component";
 import {CategorySliderComponent} from "../../core/components/category-slider/category-slider.component";
 import {PartnersSliderComponent} from "../../core/components/partners-slider/partners-slider.component";
+import {ProductService} from "../../core/services/product.service";
+import {map, Observable} from "rxjs";
+import {AsyncPipe, CurrencyPipe, NgForOf, NgIf} from "@angular/common";
+import {FavoriteService} from "../../core/services/favorite.service";
+import {ReviewService} from "../../core/services/review.service";
+import {RouterLink} from "@angular/router";
+import {ModalComponent} from "../../shared/modal/modal.component";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {UnitType} from "../../models/UnitType";
+import {KeycloakService} from "keycloak-angular";
+import {AuthService} from "../../core/services/auth.service";
+import {CartService} from "../../core/services/cart.service";
 
 @Component({
     selector: 'app-home',
     imports: [
         BannerSliderComponent,
-        CategorySliderComponent,
-        PartnersSliderComponent
+        PartnersSliderComponent,
+        NgForOf,
+        AsyncPipe,
+        NgIf,
+        RouterLink,
+        CurrencyPipe,
+        ModalComponent,
+        ReactiveFormsModule,
+        FormsModule
     ],
     templateUrl: './home.component.html',
     styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-    title = 'Angular Ecommerce Dashboard | TailAdmin';
+    @ViewChild('cartModal') cartModal!: ModalComponent;
+    products$!: Observable<any>;
+    categoriesWithProducts$!: Observable<any[]>;
+    favorites: number[] = [];
+    selectedCartProduct: any;
+    totalPrice = 0;
+    quantity = 1;
+    authenticated: any;
+    alreadyInCart: any;
+
+    unitLabels: Record<any, string> = {
+        [UnitType.PCS]: 'шт',
+        [UnitType.KG]: 'кг',
+        [UnitType.TON]: 'тонн',
+        [UnitType.LITER]: 'литр',
+        [UnitType.BOX]: 'коробка',
+        [UnitType.PACK]: 'упаковка'
+    };
+
+    constructor(productService: ProductService,
+                private keycloak: KeycloakService,
+                private cartService: CartService,
+                private authService: AuthService,
+                private favoriteService: FavoriteService,
+                private ratingService: ReviewService) {
+
+        this.categoriesWithProducts$ = productService.getTopCategoriesWithProducts();
+
+        this.isAuthenticated();
+    }
+
+    async isAuthenticated() {
+        this.authenticated = await this.authService.isAuthenticated();
+    }
+
+    isFavorite(productId: number): boolean {
+        return this.favorites.includes(productId);
+    }
+
+    toggleFavorite(event: Event, id: number): void {
+        event.preventDefault();
+
+        this.favoriteService.toggleFavorite(id)
+            .subscribe({
+                next: (res: any) => {
+                    this.isFavorite = res.isFavorite;
+                },
+                error: (err) => console.error(err)
+            });
+    }
+
+    openCartModal(product: any) {
+        this.selectedCartProduct = product;
+        this.calculateTotal();
+        this.ratingService.getProductRatingCount(product.id).subscribe({
+            next: (count: number) => {
+                this.selectedCartProduct.ratingCount = count;
+            },
+            error: (err) => {
+                console.error(err);
+            }
+        });
+
+        this.cartModal.open();
+    }
+
+    increase() {
+        if (this.quantity < this.selectedCartProduct.stockQuantity) {
+            this.quantity++;
+        } else {
+            alert(`❗ Нельзя заказать больше, чем ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+        }
+        this.calculateTotal();
+    }
+
+    decrease() {
+        if (this.quantity > 1) {
+            this.quantity--;
+        }
+        this.calculateTotal();
+    }
+
+    onQuantityChange(value: number) {
+        if (value < 1) {
+            this.quantity = 1;
+        } else if (value > this.selectedCartProduct.stockQuantity) {
+            this.quantity = this.selectedCartProduct.stockQuantity;
+            alert(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+        } else {
+            this.quantity = value;
+        }
+
+        this.calculateTotal();
+    }
+
+    calculateTotal() {
+        const price = this.selectedCartProduct.finalPrice && this.selectedCartProduct.finalPrice !== this.selectedCartProduct.price
+            ? this.selectedCartProduct.finalPrice
+            : this.selectedCartProduct.price;
+
+        this.totalPrice = price * this.quantity;
+    }
+
+    getStars(rating: number): ('full' | 'half' | 'empty')[] {
+        const stars: ('full' | 'half' | 'empty')[] = [];
+        for (let i = 1; i <= 5; i++) {
+            if (rating >= i) {
+                stars.push('full');
+            } else if (rating >= i - 0.5) {
+                stars.push('half');
+            } else {
+                stars.push('empty');
+            }
+        }
+        return stars;
+    }
+
+    addToCart() {
+        if (!this.authenticated) {
+            this.keycloak.login();
+            return;
+        }
+
+        if (this.alreadyInCart) {
+            return;
+        }
+
+        this.cartService.addProductToCart(this.selectedCartProduct.id, this.quantity).subscribe({
+            next: (response) => {
+                this.alreadyInCart = true;
+                this.cartService.refreshCartCount();
+                this.cartService.refreshCart();
+            },
+            error: (err) => {
+                console.error('Ошибка при добавлении в корзину', err);
+            }
+        });
+    }
 }

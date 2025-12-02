@@ -132,6 +132,19 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
       this.categories = data;
       this.treeCategories = this.buildCategoryTree(data);
       this.filteredTreeCategories = this.treeCategories;
+
+      this.route.queryParams.subscribe(params => {
+        const categoryId = +params['categoryId'];
+        if (categoryId) {
+          const category = this.findCategoryById(this.treeCategories, categoryId);
+          if (category) {
+            const allIds = this.getAllCategoryIds(category);
+            this.selectedCategoryIds = allIds;
+            this.expandSelectedCategories(this.treeCategories);
+            this.applyCategoryFilter();
+          }
+        }
+      });
     });
   }
 

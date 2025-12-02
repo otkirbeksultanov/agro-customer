@@ -46,6 +46,10 @@ export class ProductService {
         );
     }
 
+    getTopCategoriesWithProducts() {
+      return this.api.get<any>('products/top-by-categories');
+    }
+
     getProductBySlug(slug: string) {
       return this.api.get<ProductDetail>(`products/slug/${slug}`);
     }

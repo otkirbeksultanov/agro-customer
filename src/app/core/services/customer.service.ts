@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {BehaviorSubject, Observable, of, shareReplay} from 'rxjs';
 import { tap, switchMap } from 'rxjs/operators';
 import { ApiService } from './api.service';
+import {ChangePasswordRequest} from "../../models/ChangePasswordRequest";
 
 @Injectable({
   providedIn: 'root'
@@ -40,5 +41,9 @@ export class CustomerService {
     return this.api.post('customer/avatar', formData).pipe(
         switchMap(() => this.loadProfile())
     );
+  }
+
+  changePassword(data: ChangePasswordRequest): Observable<any> {
+    return this.api.post(`customer/change-password`, data);
   }
 }

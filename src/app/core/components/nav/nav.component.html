@@ -17,9 +17,7 @@
               <ng-container *ngFor="let category of categoryTree">
                   <li>
                       <a style="cursor:pointer;" (click)="goToCategory(category, $event)">
-        <span>
-          <img src="assets/images/category_list_icon.png" alt="category">
-        </span>
+        <span><img src="assets/images/{{ category.imageUrl }}" alt="category"></span>
                           {{ category.name }}
 
                       </a>

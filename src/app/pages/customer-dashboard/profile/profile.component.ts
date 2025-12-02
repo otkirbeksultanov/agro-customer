@@ -72,7 +72,7 @@ export class ProfileComponent implements OnInit {
 
     onFarmerAction() {
         if (this.roles?.includes('FARMER')) {
-            window.location.href = 'http://localhost:4201';
+            window.open('http://localhost:4201', '_blank');
         } else {
             this.becomeFarmer();
         }
