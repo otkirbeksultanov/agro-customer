@@ -25,7 +25,7 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideZoneChangeDetection({ eventCoalescing: true }),
         provideRouter(routes),
-        provideHttpClient(withInterceptors([authInterceptor, ngrokInterceptor])),
+        provideHttpClient(withInterceptors([authInterceptor])),
         importProvidersFrom(KeycloakAngularModule),
         {
             provide: APP_INITIALIZER,

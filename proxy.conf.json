@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "https://2ab7ff520459.ngrok-free.app",
+    "target": "http://localhost:8620",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
