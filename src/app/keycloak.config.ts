@@ -1,7 +1,7 @@
 import { KeycloakConfig } from 'keycloak-js';
 
 const keycloakConfig: KeycloakConfig = {
-    url: 'http://localhost:8081',
+    url: 'https://aab4fb9e8c22.ngrok-free.app',
     realm: 'farm-market',
     clientId: 'frontend-client',
 };
