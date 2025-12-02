@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-  private readonly API_URL = '/api/v1';
-  private readonly AUTH_URL = '/auth-api/api/v1/auth';
+  private readonly API_URL = environment.API_URL;
+  private readonly AUTH_URL = environment.AUTH_URL;
 
   constructor(private http: HttpClient) {}
 
