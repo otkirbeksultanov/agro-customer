@@ -55,14 +55,14 @@
             <a class="footer_logo" href="index.html">
               <img src="assets/images/footer_logo.png" alt="Freshmat" class="img-fluid w-100">
             </a>
-            <p>Lorem ipsum dolor sit amet, cons ectetur adipiscing elit sed.</p>
+            <p>Freshmat: Свежесть с казахстанских ферм. Гарантированно.</p>
             <span>Эл. почта : <a href="mailto:support@mail.com">support&#64;freshmat.kz</a></span>
             <ul>
               <li><span>Соц. сети :</span></li>
-              <li><a href="sign_in.html#"><i class="fab fa-facebook-f"></i></a></li>
-              <li><a href="sign_in.html#"><i class="fab fa-twitter"></i></a></li>
-              <li><a href="sign_in.html#"><i class="fab fa-google-plus-g"></i></a></li>
-              <li><a href="sign_in.html#"><i class="fab fa-linkedin-in"></i></a></li>
+              <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+              <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+              <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
+              <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
             </ul>
           </div>
         </div>
@@ -70,35 +70,31 @@
           <div class="footer_link">
             <h3>Категории</h3>
             <ul>
-              <li><a href="shop.html">Milk & Dairy</a></li>
-              <li><a href="shop.html">Coffee & Drinks</a></li>
-              <li><a href="shop.html">Fresh & Fruits</a></li>
-              <li><a href="shop.html">Fresh Dessert</a></li>
-              <li><a href="shop.html">Cleaning Essential</a></li>
+              <li *ngFor="let item of categories$ | async"><a href="shop.html">{{ item.name }}</a></li>
             </ul>
           </div>
         </div>
         <div class="col-lg-2 col-sm-6 col-md-4">
           <div class="footer_link">
-            <h3>Quick Links</h3>
+            <h3>Быстрые ссылки</h3>
             <ul>
-              <li><a href="sign_in.html#">Aarong Dairy</a></li>
-              <li><a href="sign_in.html#">Alshifa Natural</a></li>
-              <li><a href="sign_in.html#">Agro Acres</a></li>
-              <li><a href="sign_in.html#">Service</a></li>
-              <li><a href="sign_in.html#">News</a></li>
+              <li><a routerLink="/products">Магазин</a></li>
+              <li><a routerLink="/about">О нас</a></li>
+              <li><a routerLink="/partnership">Стать продавцом</a></li>
+              <li><a href="#">Блог</a></li>
+              <li><a href="#">Акции и скидки</a></li>
             </ul>
           </div>
         </div>
         <div class="col-lg-2 col-sm-6 col-md-4">
           <div class="footer_link">
-            <h3>Our Services</h3>
+            <h3>Наши сервисы</h3>
             <ul>
-              <li><a href="sign_in.html#">Agriculture</a></li>
-              <li><a href="sign_in.html#">Organic Products</a></li>
-              <li><a href="sign_in.html#">Milk Sweet</a></li>
-              <li><a href="sign_in.html#">Delivery Service</a></li>
-              <li><a href="sign_in.html#">Fresh Vegetables</a></li>
+              <li><a href="#">Доставка и логистика</a></li>
+              <li><a href="#">Качества и безопасности</a></li>
+              <li><a href="#">Трекинг Заказов</a></li>
+              <li><a href="#">Центр Поддержки (FAQ)</a></li>
+              <li><a href="#">Верификация продавцов</a></li>
             </ul>
           </div>
         </div>
@@ -110,7 +106,7 @@
               <li><a [routerLink]="['/contacts']">Контакты</a></li>
               <li><a [routerLink]="['/privacy-policy']">Политика о данных</a></li>
               <li><a [routerLink]="['/terms-and-conditions']">Условия использования</a></li>
-              <li><a href="team.html">Team</a></li>
+              <li><a href="team.html">Команда</a></li>
             </ul>
           </div>
         </div>
@@ -122,13 +118,13 @@
             <ul>
               <li>Оплата: </li>
               <li>
-                <img src="assets/images/footer_payment_icon_1.jpg" alt="payment" class="img-fluid w-100">
+                <img src="assets/images/footer_payment_icon_1.jpg" draggable="false" alt="payment" class="img-fluid w-100">
               </li>
               <li>
-                <img src="assets/images/footer_payment_icon_2.jpg" alt="payment" class="img-fluid w-100">
+                <img src="assets/images/footer_payment_icon_2.jpg" draggable="false" alt="payment" class="img-fluid w-100">
               </li>
               <li>
-                <img src="assets/images/footer_payment_icon_3.jpg" alt="payment" class="img-fluid w-100">
+                <img src="assets/images/footer_payment_icon_3.jpg" draggable="false" alt="payment" class="img-fluid w-100">
               </li>
             </ul>
           </div>

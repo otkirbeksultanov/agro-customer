@@ -1,0 +1,33 @@
+/* Контейнер табов */
+.tab_buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+/* Кнопка как таб */
+.tab_buttons button {
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: 2px solid #ff6600;
+  background: transparent;
+  color: #ff6600;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+/* Ховер */
+.tab_buttons button:hover {
+  background: #ff6600;
+  color: #fff;
+}
+
+/* Активная кнопка */
+.tab_buttons button.active {
+  background: #ff6600;
+  color: #fff;
+}

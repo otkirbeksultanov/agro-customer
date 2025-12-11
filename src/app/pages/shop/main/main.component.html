@@ -172,7 +172,7 @@
                         <p>Попробуйте изменить фильтры или поиск</p>
                     </div>
                 </ng-template>
-                <div class="row">
+                <div class="row" *ngIf="totalPages > 1">
                     <div class="pagination mt_25 wow fadeInUp">
                         <ul class="pagination d-flex justify-content-center align-items-center">
                             <li class="page-item" [class.disabled]="pageNumber === 0">

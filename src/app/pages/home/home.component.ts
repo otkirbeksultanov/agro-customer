@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {BannerSliderComponent} from "../../core/components/banner-slider/banner-slider.component";
 import {CategorySliderComponent} from "../../core/components/category-slider/category-slider.component";
 import {PartnersSliderComponent} from "../../core/components/partners-slider/partners-slider.component";
@@ -32,7 +32,7 @@ import {CartService} from "../../core/services/cart.service";
     templateUrl: './home.component.html',
     styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit, OnDestroy {
     @ViewChild('cartModal') cartModal!: ModalComponent;
     products$!: Observable<any>;
     categoriesWithProducts$!: Observable<any[]>;
@@ -42,6 +42,17 @@ export class HomeComponent {
     quantity = 1;
     authenticated: any;
     alreadyInCart: any;
+
+    targetDate = new Date();
+    diff: number = 0;
+    interval: any;
+
+    days = 0;
+    hours = 0;
+    minutes = 0;
+    seconds = 0;
+
+    activeTab = 0;
 
     unitLabels: Record<any, string> = {
         [UnitType.PCS]: 'шт',
@@ -62,6 +73,36 @@ export class HomeComponent {
         this.categoriesWithProducts$ = productService.getTopCategoriesWithProducts();
 
         this.isAuthenticated();
+    }
+
+    ngOnInit() {
+        this.targetDate.setDate(this.targetDate.getDate() + 365);
+
+        this.interval = setInterval(() => {
+            this.updateCountdown();
+        }, 1000);
+
+        this.updateCountdown();
+    }
+
+    updateCountdown() {
+        const now = new Date().getTime();
+        const target = this.targetDate.getTime();
+        this.diff = target - now;
+
+        if (this.diff < 0) {
+            this.diff = 0;
+            clearInterval(this.interval);
+        }
+
+        this.days = Math.floor(this.diff / (1000 * 60 * 60 * 24));
+        this.hours = Math.floor((this.diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        this.minutes = Math.floor((this.diff % (1000 * 60 * 60)) / (1000 * 60));
+        this.seconds = Math.floor((this.diff % (1000 * 60)) / 1000);
+    }
+
+    ngOnDestroy() {
+        clearInterval(this.interval);
     }
 
     async isAuthenticated() {

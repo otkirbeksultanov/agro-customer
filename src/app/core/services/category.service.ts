@@ -13,6 +13,10 @@ export class CategoryService {
     return this.api.get<CategoryListResponse[]>('categories');
   }
 
+  getTopCategories() {
+    return this.api.get('categories/top');
+  }
+
   getCategoryTree() {
     return this.api.get('categories/tree');
   }

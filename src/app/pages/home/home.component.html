@@ -49,41 +49,87 @@
         </div>
       </div>
     </div>
-    <div class="row wow fadeInUp">
-      <div class="col-12">
-        <div class="product_tabs">
-          <div *ngFor="let cat of categoriesWithProducts$ | async" [attr.data-pws-tab]="'tab-' + cat.categoryId"
-               [attr.data-pws-tab-name]="cat.categoryName">
-            <div class="row">
-              <div class="col-xl-3 col-sm-6 col-lg-4" *ngFor="let product of cat.products">
-                <div class="single_product">
-                  <div class="single_product_img">
-                    <img src="{{ product?.mainImage }}" alt="Product" class="img_fluid w-100">
-                    <ul>
-                      <li><a [routerLink]="['/products', product.slug]"><i class="far fa-eye"></i></a></li>
-                        <li style="margin: 0 !important; padding: 0 !important"><a
-                                class="love"
-                                href="#"
-                                [class.active]="isFavorite"
-                                (click)="toggleFavorite($event, product.id)"
-                        >
-                            <i class="far fa-heart"></i>
-                        </a></li>
-                    </ul>
+      <div class="row">
+          <div class="col-12">
+              <div class="product_tabs">
+
+                  <!-- Кнопочные табы -->
+                  <div class="tab_buttons">
+                      <button
+                              *ngFor="let cat of categoriesWithProducts$ | async; let i = index"
+                              (click)="activeTab = i"
+                              [class.active]="activeTab === i">
+                          {{ cat.categoryName }}
+                      </button>
                   </div>
-                  <div class="single_product_text">
-                      <a class="title" [routerLink]="['/products', product.slug]">{{ product?.title }}</a>
-                      <p>{{ product?.finalPrice }} ₸<del *ngIf="product?.finalPrice != product?.price">{{ product?.price }} ₸</del> </p>
-                      <a class="cart_btn" style="cursor: pointer" (click)="openCartModal(product);"><i class="far fa-shopping-basket"></i> В корзину
-                          <span></span></a>
+
+                  <!-- Контент табов -->
+                  <div class="tab_content">
+
+                      <div *ngFor="let cat of categoriesWithProducts$ | async; let i = index"
+                           [hidden]="activeTab !== i">
+
+                          <div class="row">
+                              <div class="col-xl-3 col-sm-6 col-lg-4"
+                                   *ngFor="let product of cat.products">
+
+                                  <!-- твой продукт -->
+                                  <div class="single_product">
+
+                                      <div class="single_product_img">
+                                          <img [src]="product?.mainImage" alt="Product" class="img_fluid w-100">
+
+                                          <ul>
+                                              <li>
+                                                  <a [routerLink]="['/products', product.slug]">
+                                                      <i class="far fa-eye"></i>
+                                                  </a>
+                                              </li>
+
+                                              <li>
+                                                  <a class="love"
+                                                     href="#"
+                                                     [class.active]="isFavorite"
+                                                     (click)="toggleFavorite($event, product.id)">
+                                                      <i class="far fa-heart"></i>
+                                                  </a>
+                                              </li>
+                                          </ul>
+                                      </div>
+
+                                      <div class="single_product_text">
+                                          <a class="title" [routerLink]="['/products', product.slug]">
+                                              {{ product?.title }}
+                                          </a>
+
+                                          <p>
+                                              {{ product?.finalPrice }} ₸
+                                              <del *ngIf="product?.finalPrice != product?.price">
+                                                  {{ product?.price }} ₸
+                                              </del>
+                                          </p>
+
+                                          <a class="cart_btn" style="cursor: pointer"
+                                             (click)="openCartModal(product)">
+                                              <i class="far fa-shopping-basket"></i>
+                                              В корзину
+                                              <span></span>
+                                          </a>
+                                      </div>
+
+                                  </div>
+
+                              </div>
+                          </div>
+
+                      </div>
+
                   </div>
-                </div>
+
               </div>
-            </div>
           </div>
-        </div>
       </div>
-    </div>
+
   </div>
 </section>
 
@@ -162,7 +208,12 @@
           </div>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit,sed do eiusmod incididunt ut labore
             et dolore magna aliqua quis ipsum</p>
-          <div class="simply-countdown simply-countdown-one"></div>
+          <div class="simply-countdown simply-countdown-one">
+              <span>{{ days }} д</span>
+              <span>{{ hours }} ч</span>
+              <span>{{ minutes }} м</span>
+              <span>{{ seconds }} с</span>
+          </div>
           <a class="common_btn" href="shop_details.html">В магазин <span></span></a>
         </div>
       </div>

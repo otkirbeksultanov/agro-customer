@@ -50,19 +50,6 @@ $(window).on('load', function() {
     //===venobox js===
     $('.venobox').venobox();
 
-
-    //=======Simply Countdown======
-    var d = new Date(),
-      countUpDate = new Date();
-    d.setDate(d.getDate() + 365);
-    simplyCountdown('.simply-countdown-one', {
-      year: d.getFullYear(),
-      month: d.getMonth() + 1,
-      day: d.getDate(),
-      enableUtc: true
-    });
-
-
     //=====TESTIMONIAL SLIDER======
     $('.testi_slider').slick({
       slidesToShow: 3,
