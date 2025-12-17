@@ -1,0 +1,63 @@
+<section class="seller-register-step-2 py-5">
+    <div class="container" style="max-width: 700px;">
+
+        <div class="progress mb-4" style="height: 10px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 66.66%;" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+        <header class="text-center mb-2">
+            <h5 class="fw-bold text-dark-green">Стать Продавцом Freshmat: Шаг 2 из 3</h5>
+            <p class="text-muted">Юридические данные, адрес и реквизиты для договора</p>
+        </header>
+
+        <form [formGroup]="form" (ngSubmit)="next()">
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label for="legalStatus" class="form-label fw-bold">Юридический статус</label>
+                    <select formControlName="legalStatus" id="legalStatus" required>
+                        <option [ngValue]="null">Выберите...</option>
+                        <option [ngValue]="legalStatusEnum.IP">ИП (Индивидуальный предприниматель)</option>
+                        <option [ngValue]="legalStatusEnum.KH">КХ (Крестьянское хозяйство)</option>
+                        <option [ngValue]="legalStatusEnum.TOO">ТОО (Товарищество с ограниченной ответственностью)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="iinBin" class="form-label fw-bold">ИИН / БИН</label>
+                    <input formControlName="iinBin" type="text" id="iinBin" placeholder="Введите ИИН или БИН" required maxlength="12">
+                    <div class="form-text">Обязателен для юридической верификации.</div>
+                </div>
+
+                <div class="col-12">
+                    <label for="farmAddress" class="form-label fw-bold">Фактический адрес хозяйства или склада</label>
+                    <input type="text" formControlName="farmAddress" id="farmAddress" placeholder="Улица, дом, город/населенный пункт" required>
+                    <div class="form-text">Этот адрес будет использоваться для организации логистики и сбора товаров.</div>
+                </div>
+
+                <div class="col-12">
+                    <h5 class="fw-bold text-dark-green mb-3">Банковские реквизиты для расчетов</h5>
+                </div>
+                <div class="col-md-6">
+                    <label for="bankName" class="form-label fw-bold">Название банка</label>
+                    <input type="text" formControlName="bankName" id="bankName" placeholder="Например, Kaspi Bank" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="ibanNumber" class="form-label fw-bold">Номер счета карты (IBAN)</label>
+                    <input type="text" formControlName="ibanNumber" id="ibanNumber" placeholder="KZ__________________" required>
+                </div>
+
+            </div>
+
+            <div class="form-footer mt-5 pt-4 border-top">
+                <p class="small text-muted mb-3">Нажимая "Продолжить", вы перейдете к последнему шагу - загрузке подтверждающих документов.</p>
+                <button (click)="back()" type="button" class="common_btn bg-secondary mr_20">← Назад к Шагу 1
+                    <span></span></button>
+                <button type="submit" class="common_btn">
+                    Продолжить: Шаг 3 (Загрузка документов) <i class="fas fa-long-arrow-right"></i>
+                    <span></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

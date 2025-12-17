@@ -8,7 +8,7 @@ export class FarmerService {
   constructor(private api: ApiService) {
   }
 
-  createFarmerProfile() {
-    return this.api.post('customer/create-farmer-profile', {});
+  createFarmerProfile(formData: FormData) {
+    return this.api.post('farmer', formData);
   }
 }

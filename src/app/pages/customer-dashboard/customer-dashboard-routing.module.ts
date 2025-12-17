@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import {ProfileComponent} from "./profile/profile.component";
 import {CustomerDashboardComponent} from "./customer-dashboard.component";
 import {EditProfileComponent} from "./edit/edit-profile.component";
-import {ChooseRoleComponent} from "./choose-role/choose-role.component";
 import {OrdersComponent} from "./orders/orders.component";
 import {ReviewsComponent} from "./reviews/reviews.component";
 import {WishlistComponent} from "./wishlist/wishlist.component";
@@ -22,10 +21,6 @@ const routes: Routes = [
       {
         path: 'edit',
         component: EditProfileComponent
-      },
-      {
-        path: 'choose-role',
-        component: ChooseRoleComponent
       },
       {
         path: 'orders',

@@ -1,0 +1,51 @@
+<section class="seller-register-step-1 py-5">
+    <div class="container" style="max-width: 700px;">
+
+        <div class="progress mb-4" style="height: 10px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 33.33%;" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+        <header class="text-center mb-2">
+            <h5 class="fw-bold text-dark-green">Стать Продавцом Freshmat: Шаг 1 из 3</h5>
+            <p class="text-muted">Идентификация и Контактные данные</p>
+        </header>
+
+        <form [formGroup]="form" (ngSubmit)="next()">
+            <div class="row g-4">
+
+                <div class="col-12">
+                    <label for="officialContactFio" class="form-label fw-bold">ФИО Контактного лица (Официальное)</label>
+                    <input type="text" formControlName="officialContactFio" id="officialContactFio" placeholder="Иванов Иван Иванович" required>
+                    <div class="form-text">Обязательно укажите ФИО главы хозяйства или ИП для официальной коммуникации.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="contactEmail" class="form-label fw-bold">Email (для входа)</label>
+                    <input type="email" class="bg-light" formControlName="contactEmail" id="contactEmail" readonly required>
+                    <div class="form-text">Подтянут из вашего аккаунта.</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="contactPhone" class="form-label fw-bold">Контактный номер телефона</label>
+                    <input type="tel" formControlName="contactPhone" id="contactPhone" placeholder="+7 (___) ___-__-__" value="" required>
+                    <div class="form-text">Используется для уведомлений о заказах.</div>
+                </div>
+
+                <div class="col-12">
+                    <label for="farmName" class="form-label fw-bold">Название Хозяйства / Бренд</label>
+                    <input type="text" formControlName="farmName" id="farmName" placeholder="Например: КХ 'Алма-Ата', Ферма 'Солнце'" required>
+                    <div class="form-text">Название, которое будет отображаться вашим покупателям.</div>
+                </div>
+
+            </div>
+
+            <div class="form-footer mt-5 pt-4 border-top">
+                <p class="small text-muted mb-3">Нажимая "Продолжить", вы перейдете к Шагу 2, где потребуются юридические данные (ИИН/БИН) и реквизиты.</p>
+                <button class="common_btn" style="width: 100%">
+                    Продолжить: Шаг 2 (Юридические данные) <i class="fas fa-long-arrow-right"></i>
+                    <span></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

@@ -7,12 +7,14 @@ import {OrderService} from "../../../core/services/order.service";
 import {FarmerService} from "../../../core/services/farmer.service";
 import {NgIf} from "@angular/common";
 import {AddressDto} from "../../../models/AddressDto";
+import {AddressSelectorComponent} from "../../../shared/address-selector/address-selector.component";
 
 @Component({
     selector: 'app-profile',
     imports: [
         RouterLink,
-        NgIf
+        NgIf,
+        AddressSelectorComponent
     ],
     templateUrl: './profile.component.html',
     styleUrl: './profile.component.scss'
@@ -26,6 +28,8 @@ export class ProfileComponent implements OnInit {
     activeOrders = 0;
     deliveredOrders = 0;
     cancelledOrders = 0;
+
+    selectedAddress: any;
 
     constructor(
         private authService: AuthService,
@@ -79,17 +83,14 @@ export class ProfileComponent implements OnInit {
     }
 
     becomeFarmer() {
-        this.farmerService.createFarmerProfile().subscribe({
-            next: (res) => {
-                console.log(res);
-            },
-            error: (err) => {
-                console.error(err);
-            }
-        })
+        this.router.navigate(['/partnership']);
     }
 
     get defaultAddress(): AddressDto | null {
         return this.customerProfile?.addresses?.find((a: AddressDto) => a.default) || null;
+    }
+
+    onAddressChosen(addr: AddressDto) {
+        this.selectedAddress = addr.street;
     }
 }

@@ -71,18 +71,38 @@ export class AddressSelectorComponent implements OnInit {
     });
   }
 
-  onTempAddressSelected(addr: { label: string; latitude: number; longitude: number }) {
-    this.tempAddr = { ...this.tempAddr, ...addr, street: addr.label };
+  onTempAddressSelected(addr: any) {
+    console.log("ADDR FROM MAP:", addr);
+
+    this.tempAddr = {
+      ...this.tempAddr,
+      street: addr.street,
+      house: addr.house,
+      city: addr.city,
+      district: addr.district,
+      fullAddress: addr.fullAddress,
+      latitude: addr.latitude,
+      longitude: addr.longitude
+    };
   }
 
   saveAddress() {
     if (!this.tempAddr.street) return;
 
     const payload = {
+      fullAddress: this.tempAddr.fullAddress,
+      city: this.tempAddr.city,
+      district: this.tempAddr.district,
       street: this.tempAddr.street,
-      notes: this.tempAddr.notes || '',
+      house: this.tempAddr.house,
       latitude: this.tempAddr.latitude,
       longitude: this.tempAddr.longitude,
+
+      apartment: this.tempAddr.apartment || null,
+      entrance: this.tempAddr.entrance || null,
+      floor: this.tempAddr.floor || null,
+      notes: this.tempAddr.notes || null,
+
       isDefault: false
     };
 

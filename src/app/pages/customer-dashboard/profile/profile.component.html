@@ -56,4 +56,22 @@
         </ul>
     </div>
 
+    <div class="dashboard_profile_info_list mt_10 wow fadeInUp">
+        <h2>Выбранный адрес</h2>
+
+        <div class="d-flex" style="gap: 4px; background: white">
+            <input type="text" placeholder="Адрес доставки"
+                   [value]="selectedAddress || 'Выберите адрес доставки'"
+                   disabled>
+
+            <a class="common_btn" style="margin: 0 !important; padding-left: 40px !important; padding-right: 50px !important"
+               data-bs-toggle="modal"
+               data-bs-target="#selectAddressModal"
+               href="checkout.html#"> Выбрать
+                <span></span></a>
+        </div>
+    </div>
+
 </div>
+
+<app-address-selector (addressSelected)="onAddressChosen($event)"></app-address-selector>

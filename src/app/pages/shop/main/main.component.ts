@@ -71,10 +71,13 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
               private ratingService: ReviewService,
               private cartService: CartService,
               private route: ActivatedRoute,
+              private authService: AuthService,
               private keycloak: KeycloakService) {
   }
 
-  ngOnInit(): void {
+  async ngOnInit() {
+    this.authorized = await this.authService.isAuthenticated();
+
     this.loadCategories();
 
     this.route.queryParams.subscribe(params => {

@@ -50,7 +50,7 @@
 }
 
 .exzoom_nav_inner span.current {
-  background: green;
+  border: 1px solid green;
 }
 
 .exzoom_nav_inner span img {

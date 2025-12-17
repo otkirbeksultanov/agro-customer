@@ -1,0 +1,57 @@
+<section class="seller-register-step-3 py-5">
+    <div class="container" style="max-width: 700px;">
+
+        <div class="progress mb-4" style="height: 10px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+        <header class="text-center mb-2">
+            <h5 class="fw-bold text-dark-green">Стать Продавцом Freshmat: Шаг 3 из 3</h5>
+            <p class="text-muted">Загрузка подтверждающих документов</p>
+        </header>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="row g-4">
+
+                <div class="col-12 alert alert-info" role="alert">
+                    <h5 class="alert-heading fw-bold">Важно!</h5>
+                    <p class="mb-0">Загружайте четкие и читаемые сканы. Без этих документов мы не сможем начать юридическую верификацию вашего хозяйства.</p>
+                </div>
+
+                <div class="col-12">
+                    <label for="regCertificatePath" class="form-label fw-bold">Свидетельство о регистрации (ИП/КХ/ТОО) <span class="text-danger">*</span></label>
+                    <input class="form-control" type="file" id="regCertificatePath" (change)="onFileChange($event, 'regCertificateFile')" required accept=".pdf, .jpg, .jpeg, .png">
+                    <div class="form-text">Подтверждение вашего ИИН/БИН и юридического статуса. (Макс. 5MB)</div>
+                </div>
+
+                <div class="col-12">
+                    <label for="idDocumentPath" class="form-label fw-bold">Удостоверение личности / Паспорт (ФИО главы хозяйства) <span class="text-danger">*</span></label>
+                    <input class="form-control" type="file" id="idDocumentPath" (change)="onFileChange($event, 'idDocumentFile')" required accept=".pdf, .jpg, .jpeg, .png">
+                    <div class="form-text">Для сверки ФИО контактного лица с официальными данными. (Макс. 5MB)</div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="col-12">
+                    <label for="qualityDocsPath" class="form-label fw-bold">Сертификаты качества / Ветеринарные справки (Опционально)</label>
+                    <input class="form-control" type="file" id="qualityDocsPath" (change)="onFileChange($event, 'qualityDocsFiles', true)" accept=".pdf, .jpg, .jpeg, .png" multiple>
+                    <div class="form-text">Загрузите любые документы, подтверждающие органическое происхождение или безопасность продукции.</div>
+                </div>
+
+            </div>
+
+            <div class="form-footer mt-5 pt-4 border-top">
+                <button type="button" (click)="back()" class="common_btn bg-secondary mr_20">← Назад к Шагу 2
+                    <span></span></button>
+                <button type="submit" class="common_btn">
+                    Завершить регистрацию и отправить на проверку
+                    <span></span>
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-4 text-center small text-muted">
+            <p>Ваша заявка будет рассмотрена в течение 2-5 рабочих дней.</p>
+        </div>
+    </div>
+</section>

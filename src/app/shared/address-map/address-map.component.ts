@@ -14,7 +14,22 @@ export class AddressMapComponent implements OnInit, OnDestroy {
   private geocodeTimeout: any = null;
   private waitInterval: any = null;
 
-  @Output() addressSelected = new EventEmitter<{ label: string; latitude: number; longitude: number }>();
+  @Output() addressSelected = new EventEmitter<
+      {
+        fullAddress: string;
+        city: string | null;
+        district: string | null;
+        street: string | null;
+        house: string | null;
+        latitude: number;
+        longitude: number;
+
+        apartment?: string;
+        entrance?: string;
+        floor?: string;
+        notes?: string;
+      }
+  >();
 
   constructor(private zone: NgZone) {}
 
@@ -94,19 +109,57 @@ export class AddressMapComponent implements OnInit, OnDestroy {
     try {
       const res = await ymaps.geocode(center, { kind: 'house', results: 1 });
       const first = res.geoObjects.get(0);
+      console.log(first, 'redsssss')
 
-      const address = first ? first.getAddressLine() : 'Неизвестный адрес';
+      if (!first) {
+        this.zone.run(() => {
+          this.addressLabel = 'Неизвестный адрес';
+          this.addressSelected.emit({
+            fullAddress: 'Неизвестный адрес',
+            city: null,
+            district: null,
+            street: null,
+            house: null,
+            latitude: center[0],
+            longitude: center[1]
+          });
+        });
+        return;
+      }
+
+      const meta = first.properties.get("metaDataProperty.GeocoderMetaData");
+      const components = meta?.Address?.Components ?? [];
+
+      const getComponent = (kinds: string[]) => {
+        for (const kind of kinds) {
+          const comp = components.find((c: any) => c.kind === kind);
+          if (comp) return comp.name;
+        }
+        return null;
+      };
+
+      const city = getComponent(['locality', 'province']);
+      const district = getComponent(['district', 'area', 'subLocality']);
+      const street = getComponent(['street']);
+      const house = getComponent(['house']);
+
+      const address = meta?.text ?? first.getAddressLine();
 
       this.zone.run(() => {
         this.addressLabel = address;
         this.addressSelected.emit({
-          label: address,
+          fullAddress: address,
+          city,
+          district,
+          street,
+          house,
           latitude: center[0],
           longitude: center[1]
         });
       });
+
     } catch (err) {
-      console.error('reverseGeocode error:', err);
+      console.error("reverseGeocode error:", err);
     }
   }
 }
