@@ -1,95 +1,166 @@
-# Free Angular Tailwind Admin Dashboard Template - TailAdmin Angular
+# Agro Customer — Веб-приложение для покупателей
 
-TailAdmin Angular is a **free and open-source admin dashboard template** built with **Angular** and **Tailwind CSS**. It provides developers with everything they need to create a feature-rich, data-driven **back-end, dashboard, or admin panel** for any type of web project.
+Клиентская часть агро-маркетплейса, разработанная на **Angular 20** с использованием **TypeScript** и **Tailwind CSS**. Приложение предоставляет покупателям удобный интерфейс для просмотра и покупки сельскохозяйственной продукции напрямую от фермеров.
 
-![TailAdmin Angular Admin Dashboard](./angular-tailwind.png)
-
-
-With TailAdmin Angular, you’ll get access to a complete set of **dashboard UI components, elements, and ready-to-use pages** to build a modern, high-quality admin panel. Whether it’s for a **complex web application** or a **lightweight project**, TailAdmin Angular is designed to speed up development of any kind of dashboards and admin panels.
-
-TailAdmin leverages the **powerful ecosystem of Angular 20+**, along with **TypeScript** and the utility-first styling of **Tailwind CSS v4**. Combined, they make TailAdmin Angular a perfect foundation to launch your dashboard or admin panel quickly and effectively.
-
-TailAdmin Angular comes with essential UI components and layouts for building **feature-rich, data-driven dashboards** and **admin panels**. TailAdmin Angular is built on:
-
-* **Angular 20+**
-* **TypeScript**
-* **Tailwind CSS v4**
-
-### Quick Links
-
-- ✨ [Visit Website](https://tailadmin.com/)
-- 🚀 [Angular Demo](https://angular-demo.tailadmin.com/)
-- 📄 [Documentation](https://tailadmin.com/docs)
-- ⬇️ [Download](https://tailadmin.com/download)
-- 🖌️ [Figma Design File (Free Edition)](https://www.figma.com/community/file/1463141366275764364)
-- ⚡ [Get PRO Version](https://tailadmin.com/pricing)
 ---
 
-## Feature Comparison
+## О проекте
 
-| Feature | Free Version | Pro Version 🌟 |
-|---------|--------------|----------------|
-| **Dashboards** | 1 Unique Dashboard | 7 Unique Dashboards: Analytics, Ecommerce, Marketing, SaaS, CRM, Stocks, Logistics and more (more coming soon) 📈 |
-| **UI Elements and Components** | 100+ UI elements and components | Included in 500+ components and UI elements |
-| **Design Files** | Basic Figma design files | Complete Figma design system file |
-| **Support** | Community support| Email support |
+**Agro Customer** — это современное веб-приложение для B2C взаимодействия между фермерами и покупателями. Платформа позволяет:
 
-## Installation
+- Просматривать каталог сельскохозяйственной продукции
+- Фильтровать товары по категориям
+- Добавлять товары в корзину и избранное
+- Оформлять заказы с выбором способа оплаты
+- Управлять профилем и адресами доставки
+- Подавать заявки на партнерство (для фермеров)
 
-### Prerequisites
+---
 
-Before you start, make sure you have:
+## Технологический стек
 
-* **Node.js 18.x or later** (Node.js 20.x recommended)
-* **Angular CLI** installed globally:
+| Технология       | Версия  | Описание                    |
+| ---------------- | ------- | --------------------------- |
+| Angular          | 20.0.6  | Основной фреймворк          |
+| TypeScript       | 5.8.3   | Язык программирования       |
+| Tailwind CSS     | 4.1.11  | Стилизация компонентов      |
+| Angular Material | 20.2.8  | UI компоненты               |
+| RxJS             | 7.8.0   | Реактивное программирование |
+| Keycloak         | 26.2.1  | SSO аутентификация          |
+| ApexCharts       | 5.3.2   | Визуализация данных         |
+| Swiper           | 11.2.10 | Карусели и слайдеры         |
+
+---
+
+## Структура проекта
+
+```
+src/app/
+├── core/                    # Ядро приложения
+│   ├── components/          # Переиспользуемые компоненты
+│   ├── guards/              # Route guards (auth, partnership)
+│   ├── interceptors/        # HTTP interceptors
+│   ├── layouts/             # Макеты страниц
+│   └── services/            # Сервисы (API, Cart, Auth и др.)
+├── models/                  # TypeScript модели и DTO
+├── pages/                   # Страницы приложения
+│   ├── home/                # Главная страница
+│   ├── shop/                # Каталог продуктов
+│   ├── cart/                # Корзина
+│   ├── checkout/            # Оформление заказа
+│   ├── customer-dashboard/  # Личный кабинет
+│   ├── partnership/         # Страница партнерства
+│   └── ...                  # Прочие страницы
+├── shared/                  # Общие модули и компоненты
+└── utils/                   # Утилиты
+```
+
+---
+
+## Основные сервисы
+
+| Сервис            | Описание                                                 |
+| ----------------- | -------------------------------------------------------- |
+| `ProductService`  | Работа с каталогом продуктов (поиск, фильтрация, детали) |
+| `CartService`     | Управление корзиной покупок                              |
+| `OrderService`    | Создание и отслеживание заказов                          |
+| `FavoriteService` | Избранные товары                                         |
+| `CustomerService` | Профиль пользователя                                     |
+| `AddressService`  | Управление адресами доставки                             |
+| `CategoryService` | Категории продуктов                                      |
+| `AuthService`     | Аутентификация через Keycloak                            |
+| `ReviewService`   | Отзывы о товарах                                         |
+
+---
+
+## Установка и запуск
+
+### Требования
+
+- Node.js 18.x или выше (рекомендуется 20.x)
+- Angular CLI 20.x
+
+### Установка Angular CLI
 
 ```bash
 npm install -g @angular/cli
 ```
 
----
-
-### Cloning the Repository
-
-Clone the repository:
-
-```bash
-git clone https://github.com/TailAdmin/free-angular-admin-dashboard.git
-```
-
----
-
-### Install Dependencies
+### Установка зависимостей
 
 ```bash
 npm install
-# or
-yarn install
 ```
 
----
-
-### Start Development Server
+### Запуск в режиме разработки
 
 ```bash
 npm start
 ```
 
-Then open:
-👉 `http://localhost:4200`
+Приложение будет доступно по адресу `http://localhost:4200`
+
+### Сборка для production
+
+```bash
+npm run build
+```
 
 ---
 
-## Angualr.js Tailwind Components
+## Конфигурация API
 
-TailAdmin Angular ships with a rich set of **ready-to-use dashboard features**:
+Приложение использует прокси для взаимодействия с backend-сервисами. Настройки находятся в `proxy.conf.json`:
 
-* **Ecommerce Dashboard** with essential elements
-* Modern, accessible **sidebar navigation**
-* **Data visualization** with charts and graphs
-* **User profile management** and a **custom 404 page**
-* **Tables** and **charts** (line, bar, etc.)
-* **Authentication forms** and reusable input components
-* **UI elements**: alerts, dropdowns, modals, buttons, and more
-* Built-in **Dark Mode** 🕶️
-* and many more
+| Путь        | Сервис             | Порт |
+| ----------- | ------------------ | ---- |
+| `/api`      | Backend API (Agro) | 8620 |
+| `/auth-api` | Auth Service       | 8680 |
+
+---
+
+## Docker
+
+Для деплоя приложения используется Docker с Nginx:
+
+```dockerfile
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY . .
+RUN npm install && npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist/ng-agro-customer/browser /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
+```
+
+---
+
+## Маршрутизация
+
+| Путь                  | Доступ         | Описание                    |
+| --------------------- | -------------- | --------------------------- |
+| `/`                   | Публичный      | Главная страница            |
+| `/products`           | Публичный      | Каталог товаров             |
+| `/about`              | Публичный      | О компании                  |
+| `/contacts`           | Публичный      | Контакты                    |
+| `/cart`               | Авторизованный | Корзина                     |
+| `/checkout`           | Авторизованный | Оформление заказа           |
+| `/profile`            | Авторизованный | Личный кабинет              |
+| `/partnership`        | Публичный      | Информация о партнерстве    |
+| `/partnership-form-*` | Авторизованный | Форма заявки на партнерство |
+
+---
+
+## Связанные проекты
+
+- **agro-back** — Backend API на Spring Boot
+- **agro-auth** — Сервис аутентификации
+- **agro-farmer** — Панель управления для фермеров
+
+---
+
+## Лицензия
+
+Проект разработан в рамках дипломной работы.
