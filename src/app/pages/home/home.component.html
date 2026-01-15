@@ -6,33 +6,27 @@
       <div class="col-xl-4 col-md-6">
         <div class="add_banner_item" style="background: url(assets/images/banner_bg_7.jpg);">
           <div class="add_banner_item_text">
-            <h2>Up to 50% off on Special Item</h2>
-            <p>Shop our selection of organic fresh
-              vegetables in a discounted price.
-              50% off</p>
-            <a class="common_btn" href="shop_details.html">В магазин <span></span></a>
+            <h2>Скидки до 50% на товары.</h2>
+            <p>Приобретайте свежие органические овощи по сниженным ценам. Скидка 50%.</p>
+            <a class="common_btn" routerLink="/products">В магазин <span></span></a>
           </div>
         </div>
       </div>
       <div class="col-xl-4 col-md-6">
         <div class="add_banner_item" style="background: url(assets/images/banner_bg_8.jpg);">
           <div class="add_banner_item_text">
-            <h2>Get 10% off on Fruits Item</h2>
-            <p>Shop our selection of organic fresh
-              vegetables in a discounted price.
-              10% off</p>
-            <a class="common_btn" href="shop_details.html">В магазин <span></span></a>
+            <h2>Получите скидку 10% на фрукты.</h2>
+            <p>Приобретайте свежие органические овощи по сниженным ценам. Скидка 10%.</p>
+            <a class="common_btn" routerLink="/products">В магазин <span></span></a>
           </div>
         </div>
       </div>
       <div class="col-xl-4 col-md-6">
         <div class="add_banner_item" style="background: url(assets/images/banner_bg_9.jpg);">
           <div class="add_banner_item_text">
-            <h2>Get 75% Organic Vegetable</h2>
-            <p>Shop our selection of organic fresh
-              vegetables in a discounted price.
-              75% off</p>
-            <a class="common_btn" href="shop_details.html">В магазин <span></span></a>
+            <h2>Органические овощи до 75%</h2>
+            <p>Приобретайте свежие органические овощи по сниженным ценам. Скидка 75%.</p>
+            <a class="common_btn" routerLink="/products">В магазин <span></span></a>
           </div>
         </div>
       </div>
@@ -204,169 +198,295 @@
       <div class="col-xxl-5 col-md-9 col-lg-7 col-xl-6">
         <div class="countdown_text">
           <div class="section_heading heading_left">
-            <h2>Deals Of The Weeks</h2>
+            <h2>Предложения недели</h2>
           </div>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit,sed do eiusmod incididunt ut labore
-            et dolore magna aliqua quis ipsum</p>
+          <p>Свежие продукты, натуральное качество и честные цены напрямую от производителей — без посредников и переплат.</p>
           <div class="simply-countdown simply-countdown-one">
               <span>{{ days }} д</span>
               <span>{{ hours }} ч</span>
               <span>{{ minutes }} м</span>
               <span>{{ seconds }} с</span>
           </div>
-          <a class="common_btn" href="shop_details.html">В магазин <span></span></a>
+          <a class="common_btn" routerLink="/products">В магазин <span></span></a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="special_product_2 pt_100 xs_pt_80">
-  <div class="container">
-    <div class="row">
-      <div class="col-xl-5 m-auto">
-        <div class="section_heading mb_25 wow fadeInUp">
-          <h4>Специальные Продукты</h4>
-          <h2>Топовые брендовые продукты</h2>
-        </div>
-      </div>
-    </div>
+<!--<section class="special_product_2 pt_100 xs_pt_80">-->
+<!--  <div class="container">-->
+<!--    <div class="row">-->
+<!--      <div class="col-xl-5 m-auto">-->
+<!--        <div class="section_heading mb_25 wow fadeInUp">-->
+<!--          <h4>Специальные Продукты</h4>-->
+<!--          <h2>Топовые брендовые продукты</h2>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
 
-    <div class="row">
-      <div class="col-xl-4 col-lg-6">
+<!--    <div class="row">-->
+<!--      <div class="col-xl-4 col-lg-6">-->
+<!--        <div class="row">-->
+<!--          <div class="col-lg-12 col-md-6 wow fadeInLeft">-->
+<!--            <div class="special_product_item">-->
+<!--              <div class="special_product_img">-->
+<!--                <img src="assets/images/special_product_1.jpg" alt="product" class="img-fluid w-100">-->
+<!--                <span class="discount">save 70%</span>-->
+<!--              </div>-->
+<!--              <div class="special_product_text">-->
+<!--                <a class="title" href="shop_details.html">Butter garlic crab</a>-->
+<!--                <span>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star-half-alt"></i>-->
+<!--                                        <i class="far fa-star"></i>-->
+<!--                                    </span>-->
+<!--                <p>$10.00 <del>$12.00</del></p>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-lg-12 col-md-6 wow fadeInLeft">-->
+<!--            <div class="special_product_item">-->
+<!--              <div class="special_product_img">-->
+<!--                <img src="assets/images/special_product_3.jpg" alt="product" class="img-fluid w-100">-->
+<!--                <span class="discount">save 40%</span>-->
+<!--              </div>-->
+<!--              <div class="special_product_text">-->
+<!--                <a class="title" href="shop_details.html">Three Carrot</a>-->
+<!--                <span>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star-half-alt"></i>-->
+<!--                                        <i class="far fa-star"></i>-->
+<!--                                    </span>-->
+<!--                <p>$17.00 <del>$20.00</del></p>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-lg-12 col-md-6 wow fadeInLeft">-->
+<!--            <div class="special_product_item">-->
+<!--              <div class="special_product_img">-->
+<!--                <img src="assets/images/special_product_2.jpg" alt="product" class="img-fluid w-100">-->
+<!--              </div>-->
+<!--              <div class="special_product_text">-->
+<!--                <a class="title" href="shop_details.html">Bengal Meat Bone</a>-->
+<!--                <span>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star-half-alt"></i>-->
+<!--                                        <i class="far fa-star"></i>-->
+<!--                                    </span>-->
+<!--                <p>$13.00 <del>$15.00</del></p>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <div class="col-xl-4 col-lg-6 d-lg-none d-xl-block wow fadeInUp">-->
+<!--        <div class="special_product_banner">-->
+<!--          <img src="assets/images/special_pro_banner_img_4.jpg" alt="special product" class="img-fluid w-100">-->
+<!--          <div class="text">-->
+<!--            <h3>Fresh Fruits Healthy Juice</h3>-->
+<!--            <p>Get 50% Off on Selected Organic Items</p>-->
+<!--            <a class="common_btn" href="shop_details.html">В магазин <i-->
+<!--              class="fas fa-long-arrow-right"></i>-->
+<!--              <span></span></a>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <div class="col-xl-4 col-lg-6">-->
+<!--        <div class="row">-->
+<!--          <div class="col-lg-12 col-md-6 wow fadeInRight">-->
+<!--            <div class="special_product_item">-->
+<!--              <div class="special_product_img">-->
+<!--                <img src="assets/images/special_product_4.jpg" alt="product" class="img-fluid w-100">-->
+<!--                <span class="discount">save 50%</span>-->
+<!--              </div>-->
+<!--              <div class="special_product_text">-->
+<!--                <a class="title" href="shop_details.html">Lemon Meat Bone</a>-->
+<!--                <span>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star-half-alt"></i>-->
+<!--                                        <i class="far fa-star"></i>-->
+<!--                                    </span>-->
+<!--                <p>$29.00 <del>$32.00</del></p>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-lg-12 col-md-6 wow fadeInRight">-->
+<!--            <div class="special_product_item">-->
+<!--              <div class="special_product_img">-->
+<!--                <img src="assets/images/special_product_5.jpg" alt="product" class="img-fluid w-100">-->
+<!--              </div>-->
+<!--              <div class="special_product_text">-->
+<!--                <a class="title" href="shop_details.html">Orange Slice Mix</a>-->
+<!--                <span>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star-half-alt"></i>-->
+<!--                                        <i class="far fa-star"></i>-->
+<!--                                    </span>-->
+<!--                <p>$20.00 <del>$22.00</del></p>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-lg-12 col-md-6 wow fadeInRight">-->
+<!--            <div class="special_product_item">-->
+<!--              <div class="special_product_img">-->
+<!--                <img src="assets/images/special_product_6.jpg" alt="product" class="img-fluid w-100">-->
+<!--                <span class="discount">save 30%</span>-->
+<!--              </div>-->
+<!--              <div class="special_product_text">-->
+<!--                <a class="title" href="shop_details.html">Carrot Vegetables</a>-->
+<!--                <span>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star"></i>-->
+<!--                                        <i class="fas fa-star-half-alt"></i>-->
+<!--                                        <i class="far fa-star"></i>-->
+<!--                                    </span>-->
+<!--                <p>$16.00 <del>$18.00</del></p>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
+
+<section class="best_sell popular_products mt_100 xs_mt_80">
+    <div class="container">
         <div class="row">
-          <div class="col-lg-12 col-md-6 wow fadeInLeft">
-            <div class="special_product_item">
-              <div class="special_product_img">
-                <img src="assets/images/special_product_1.jpg" alt="product" class="img-fluid w-100">
-                <span class="discount">save 70%</span>
-              </div>
-              <div class="special_product_text">
-                <a class="title" href="shop_details.html">Butter garlic crab</a>
-                <span>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star-half-alt"></i>
-                                        <i class="far fa-star"></i>
-                                    </span>
-                <p>$10.00 <del>$12.00</del></p>
-              </div>
+            <div class="col-xl-6">
+                <div class="section_heading heading_left mb_25 wow fadeInLeft">
+                    <h4>Лидеры Продаж</h4>
+                    <h2>Популярные Органические Продукты</h2>
+                </div>
             </div>
-          </div>
-          <div class="col-lg-12 col-md-6 wow fadeInLeft">
-            <div class="special_product_item">
-              <div class="special_product_img">
-                <img src="assets/images/special_product_3.jpg" alt="product" class="img-fluid w-100">
-                <span class="discount">save 40%</span>
-              </div>
-              <div class="special_product_text">
-                <a class="title" href="shop_details.html">Three Carrot</a>
-                <span>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star-half-alt"></i>
-                                        <i class="far fa-star"></i>
-                                    </span>
-                <p>$17.00 <del>$20.00</del></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-12 col-md-6 wow fadeInLeft">
-            <div class="special_product_item">
-              <div class="special_product_img">
-                <img src="assets/images/special_product_2.jpg" alt="product" class="img-fluid w-100">
-              </div>
-              <div class="special_product_text">
-                <a class="title" href="shop_details.html">Bengal Meat Bone</a>
-                <span>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star-half-alt"></i>
-                                        <i class="far fa-star"></i>
-                                    </span>
-                <p>$13.00 <del>$15.00</del></p>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-      <div class="col-xl-4 col-lg-6 d-lg-none d-xl-block wow fadeInUp">
-        <div class="special_product_banner">
-          <img src="assets/images/special_pro_banner_img_4.jpg" alt="special product" class="img-fluid w-100">
-          <div class="text">
-            <h3>Fresh Fruits Healthy Juice</h3>
-            <p>Get 50% Off on Selected Organic Items</p>
-            <a class="common_btn" href="shop_details.html">В магазин <i
-              class="fas fa-long-arrow-right"></i>
-              <span></span></a>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-4 col-lg-6">
         <div class="row">
-          <div class="col-lg-12 col-md-6 wow fadeInRight">
-            <div class="special_product_item">
-              <div class="special_product_img">
-                <img src="assets/images/special_product_4.jpg" alt="product" class="img-fluid w-100">
-                <span class="discount">save 50%</span>
-              </div>
-              <div class="special_product_text">
-                <a class="title" href="shop_details.html">Lemon Meat Bone</a>
-                <span>
+            <div class="col-xl-3 col-md-6 col-lg-4 wow fadeInLeft">
+                <div class="special_product_banner">
+                    <img src="assets/images/special_pro_banner_img_3.jpg" alt="special product" class="img-fluid w-100">
+                    <div class="text">
+                        <h5>Органические продукты питания</h5>
+                        <h3>Свежие продукты со скидкой до 45%</h3>
+                        <a class="common_btn" routerLink="/products">В магазин <i
+                                class="fas fa-long-arrow-right"></i>
+                            <span></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 col-md-6 col-lg-8 wow fadeInUp">
+                <div class="row best_sell_slider">
+                    <div class="col-xl-3 col-sm-6 col-lg-4">
+                        <div class="single_product">
+                            <div class="single_product_img">
+                                <img src="assets/images/product_img_1.jpg" alt="Product" class="img_fluid w-100">
+                                <ul>
+                                    <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
+                                            class="far fa-shopping-basket"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="single_product_text">
+                                    <span class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </span>
+                                <a class="title" href="shop_details.html">Fresh Red Seedless</a>
+                                <p>$12.00 <del>$10.00</del> </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-sm-6 col-lg-4">
+                        <div class="single_product">
+                            <div class="single_product_img">
+                                <img src="assets/images/product_img_2.jpg" alt="Product" class="img_fluid w-100">
+                                <ul>
+                                    <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
+                                            class="far fa-shopping-basket"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="single_product_text">
+                                    <span class="rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </span>
+                                <a class="title" href="shop_details.html">Carrot Vegetables</a>
+                                <p>$33.00 <del>$28.00</del> </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-sm-6 col-lg-4">
+                        <div class="single_product">
+                            <div class="single_product_img">
+                                <img src="assets/images/product_img_3.jpg" alt="Product" class="img_fluid w-100">
+                                <ul>
+                                    <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
+                                            class="far fa-shopping-basket"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="single_product_text">
+                                    <span class="rating">
+                                        <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star-half-alt"></i>
-                                        <i class="far fa-star"></i>
                                     </span>
-                <p>$29.00 <del>$32.00</del></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-12 col-md-6 wow fadeInRight">
-            <div class="special_product_item">
-              <div class="special_product_img">
-                <img src="assets/images/special_product_5.jpg" alt="product" class="img-fluid w-100">
-              </div>
-              <div class="special_product_text">
-                <a class="title" href="shop_details.html">Orange Slice Mix</a>
-                <span>
+                                <a class="title" href="shop_details.html">Bengal Beef Bone</a>
+                                <p>$12.00 <del>$10.00</del> </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-sm-6 col-lg-4">
+                        <div class="single_product">
+                            <div class="single_product_img">
+                                <img src="assets/images/product_img_4.jpg" alt="Product" class="img_fluid w-100">
+                                <ul>
+                                    <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
+                                            class="far fa-shopping-basket"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
+                                    <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="single_product_text">
+                                    <span class="rating">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
-                                        <i class="fas fa-star-half-alt"></i>
-                                        <i class="far fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
                                     </span>
-                <p>$20.00 <del>$22.00</del></p>
-              </div>
+                                <a class="title" href="shop_details.html">Carrot Vegetables</a>
+                                <p>$45.00 <del>$50.00</del> </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="col-lg-12 col-md-6 wow fadeInRight">
-            <div class="special_product_item">
-              <div class="special_product_img">
-                <img src="assets/images/special_product_6.jpg" alt="product" class="img-fluid w-100">
-                <span class="discount">save 30%</span>
-              </div>
-              <div class="special_product_text">
-                <a class="title" href="shop_details.html">Carrot Vegetables</a>
-                <span>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star-half-alt"></i>
-                                        <i class="far fa-star"></i>
-                                    </span>
-                <p>$16.00 <del>$18.00</del></p>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
 </section>
 
 <section class="video mt_100 xs_mt_80 pt_95 xs_pt_75 pb_95 xs_pb_75" style="background: url(assets/images/video_bg.jpg);">
@@ -375,142 +495,15 @@
       <div class="col-12 col-md-10">
         <div class="video_content">
           <div class="text">
-            <h3>50% Off In This Week</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-              incididunt ut labore et dolore magna aliqua.</p>
-            <a class="common_btn" href="shop_details.html">В магазин</a>
+            <h3>Скидка 50% на этой неделе!</h3>
+            <p>Только на этой неделе — скидка до 50% на фермерские продукты от проверенных производителей.
+                Успейте приобрести свежие и натуральные товары по выгодным ценам напрямую от фермеров.</p>
+            <a class="common_btn" routerLink="/products">В магазин</a>
           </div>
           <a class="venobox play_btn" data-autoplay="true" data-vbtype="video"
              href="https://youtu.be/nqye02H_H6I?si=Yq79QYJhfIT_wkC_">
             <i class=" fas fa-play"></i>
           </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="best_sell popular_products mt_100 xs_mt_80">
-  <div class="container">
-    <div class="row">
-      <div class="col-xl-6">
-        <div class="section_heading heading_left mb_25 wow fadeInLeft">
-          <h4>Лидеры Продаж</h4>
-          <h2>Популярные Органические Продукты</h2>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-xl-3 col-md-6 col-lg-4 wow fadeInLeft">
-        <div class="special_product_banner">
-          <img src="assets/images/special_pro_banner_img_3.jpg" alt="special product" class="img-fluid w-100">
-          <div class="text">
-            <h5>Organic Food</h5>
-            <h3>Fresh Foods Up To 45% Off</h3>
-            <a class="common_btn" href="shop_details.html">В магазин <i
-              class="fas fa-long-arrow-right"></i>
-              <span></span></a>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-9 col-md-6 col-lg-8 wow fadeInUp">
-        <div class="row best_sell_slider">
-          <div class="col-xl-3 col-sm-6 col-lg-4">
-            <div class="single_product">
-              <div class="single_product_img">
-                <img src="assets/images/product_img_1.jpg" alt="Product" class="img_fluid w-100">
-                <ul>
-                  <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
-                    class="far fa-shopping-basket"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
-                </ul>
-              </div>
-              <div class="single_product_text">
-                                    <span class="rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </span>
-                <a class="title" href="shop_details.html">Fresh Red Seedless</a>
-                <p>$12.00 <del>$10.00</del> </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-xl-3 col-sm-6 col-lg-4">
-            <div class="single_product">
-              <div class="single_product_img">
-                <img src="assets/images/product_img_2.jpg" alt="Product" class="img_fluid w-100">
-                <ul>
-                  <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
-                    class="far fa-shopping-basket"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
-                </ul>
-              </div>
-              <div class="single_product_text">
-                                    <span class="rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="far fa-star"></i>
-                                    </span>
-                <a class="title" href="shop_details.html">Carrot Vegetables</a>
-                <p>$33.00 <del>$28.00</del> </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-xl-3 col-sm-6 col-lg-4">
-            <div class="single_product">
-              <div class="single_product_img">
-                <img src="assets/images/product_img_3.jpg" alt="Product" class="img_fluid w-100">
-                <ul>
-                  <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
-                    class="far fa-shopping-basket"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
-                </ul>
-              </div>
-              <div class="single_product_text">
-                                    <span class="rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star-half-alt"></i>
-                                    </span>
-                <a class="title" href="shop_details.html">Bengal Beef Bone</a>
-                <p>$12.00 <del>$10.00</del> </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-xl-3 col-sm-6 col-lg-4">
-            <div class="single_product">
-              <div class="single_product_img">
-                <img src="assets/images/product_img_4.jpg" alt="Product" class="img_fluid w-100">
-                <ul>
-                  <li><a href="index_3.html#" data-bs-toggle="modal" data-bs-target="#cart_popup_modal"><i
-                    class="far fa-shopping-basket"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-eye"></i></a></li>
-                  <li><a href="index_3.html#"><i class="far fa-heart"></i></a></li>
-                </ul>
-              </div>
-              <div class="single_product_text">
-                                    <span class="rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </span>
-                <a class="title" href="shop_details.html">Carrot Vegetables</a>
-                <p>$45.00 <del>$50.00</del> </p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>

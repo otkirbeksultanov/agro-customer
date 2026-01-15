@@ -129,7 +129,7 @@
                 <div class="cart_sidebar" id="sticky_sidebar">
                     <h3>Товары в корзине ({{ cart?.items.length }})</h3>
                     <div class="cart_sidebar_info">
-                        <h4>Subtotal : <span>$250.00</span></h4>
+                        <h4>Цена : <span>{{ cart?.totalPrice }} ₸</span></h4>
                         <div>
                             <p *ngFor="let item of cart?.items">{{ item?.productTitle + ' ' + item?.quantity }} {{ item?.unit | unitLabel }} <span>{{ item?.subtotal }} ₸</span></p>
                         </div>

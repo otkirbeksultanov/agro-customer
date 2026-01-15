@@ -13,5 +13,5 @@ import {MainLayoutComponent} from "./core/layouts/main-layout/main-layout.compon
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'Angular Ecommerce Dashboard | TailAdmin';
+  title = 'Freshmat - маркетплейс для фермеров Казахстана';
 }

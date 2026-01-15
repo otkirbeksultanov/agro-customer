@@ -1,8 +1,11 @@
 import {AfterViewInit, Component, OnDestroy} from '@angular/core';
+import {RouterLink} from "@angular/router";
 
 @Component({
     selector: 'app-banner-slider',
-    imports: [],
+    imports: [
+        RouterLink
+    ],
     templateUrl: './banner-slider.component.html',
     styleUrl: './banner-slider.component.scss'
 })
