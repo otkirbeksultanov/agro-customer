@@ -4,12 +4,9 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideZoneChangeDetection } from '@angular/core';
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { APP_INITIALIZER } from '@angular/core';
-
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import keycloakConfig from './keycloak.config';
-import {ngrokInterceptor} from "./core/interceptors/ngrok.interceptor";
-
 export function initializeKeycloak(keycloak: KeycloakService) {
     return () =>
         keycloak.init({
@@ -20,7 +17,6 @@ export function initializeKeycloak(keycloak: KeycloakService) {
             },
         });
 }
-
 export const appConfig: ApplicationConfig = {
     providers: [
         provideZoneChangeDetection({ eventCoalescing: true }),

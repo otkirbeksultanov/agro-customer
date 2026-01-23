@@ -24,4 +24,15 @@ export interface ProductDetail {
     attributes: ProductAttribute[];
     categories: Category[];
     averageRating: number;
+    productFarmer: {
+        id: number;
+        verified: boolean;
+        fullName: string;
+        description: string;
+        avatarUrl: string;
+        contactEmail: string;
+        contactPhone: string;
+        farmAddress: string;
+        farmName: string;
+    };
 }

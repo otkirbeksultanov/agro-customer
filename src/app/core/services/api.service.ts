@@ -8,9 +8,7 @@ import { Observable } from 'rxjs';
 export class ApiService {
   private readonly API_URL = '/api/v1';
   private readonly AUTH_URL = '/auth-api/api/v1/auth';
-
   constructor(private http: HttpClient) {}
-
   private buildUrl(endpoint: string, isAuth = false) {
     return `${isAuth ? this.AUTH_URL : this.API_URL}/${endpoint}`;
   }

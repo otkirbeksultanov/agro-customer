@@ -3,7 +3,7 @@ import {FormBuilder, FormGroup, FormsModule, Validators} from "@angular/forms";
 import {CartService} from "../../core/services/cart.service";
 import {CustomerService} from "../../core/services/customer.service";
 import {PaymentMethod} from "../../models/PaymentMethod";
-import {RouterLink} from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 import {UnitLabelPipe} from "../../shared/pipe/unit-label.pipe";
 import {NgForOf, NgIf} from "@angular/common";
 import {AddressSelectorComponent} from "../../shared/address-selector/address-selector.component";
@@ -71,7 +71,8 @@ export class CheckoutComponent implements OnInit {
       private cartService: CartService,
       private orderService: OrderService,
       private customerService: CustomerService,
-      private fb: FormBuilder
+      private fb: FormBuilder,
+      private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -215,6 +216,8 @@ export class CheckoutComponent implements OnInit {
 
         this.cartService.refreshCartCount();
         this.cartService.refreshCart();
+
+        this.router.navigate(['/profile/orders']);
       },
       error: (err) => {
         console.error(err);
