@@ -19,7 +19,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy build artifacts to nginx public folder
 # Note: Angular 18+ application builder outputs to dist/[project]/browser
-COPY --from=build /app/dist/agro-customer/browser /usr/share/nginx/html
+COPY --from=build /app/dist/ng-agro-customer/browser /usr/share/nginx/html
 
 EXPOSE 80
 
