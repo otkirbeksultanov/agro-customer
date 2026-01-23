@@ -1,7 +1,7 @@
 import { KeycloakConfig } from 'keycloak-js';
 
 const keycloakConfig: KeycloakConfig = {
-    url: 'http://localhost:8081',
+    url: 'https://auth.test.traffic.com.kz',
     realm: 'marketplace',
     clientId: 'frontend-client',
 };
