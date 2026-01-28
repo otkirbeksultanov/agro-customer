@@ -1,4 +1,4 @@
-import { Component, EventEmitter, NgZone, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 
 declare const L: any;
 
@@ -8,11 +8,14 @@ declare const L: any;
   styleUrls: ['./address-map.component.css'],
 })
 export class AddressMapComponent implements OnInit, OnDestroy {
+  @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef;
+  
   map: any;
   addressLabel = 'Определяем адрес...';
   isDragging = false;
   private geocodeTimeout: any = null;
   private waitInterval: any = null;
+  private resizeObserver: any = null;
 
   @Output() addressSelected = new EventEmitter<
       {
@@ -38,6 +41,7 @@ export class AddressMapComponent implements OnInit, OnDestroy {
       if ((window as any).L) {
         clearInterval(this.waitInterval);
         this.initMap();
+        this.setupResizeObserver();
       }
     }, 200);
   }
@@ -45,23 +49,48 @@ export class AddressMapComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     clearInterval(this.waitInterval);
     clearTimeout(this.geocodeTimeout);
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+    }
     if (this.map) {
       this.map.remove();
+    }
+  }
+
+  private setupResizeObserver(): void {
+    if (typeof ResizeObserver !== 'undefined' && this.map) {
+      this.resizeObserver = new ResizeObserver(() => {
+        this.zone.run(() => {
+          if (this.map) {
+            this.map.invalidateSize();
+          }
+        });
+      });
+      this.resizeObserver.observe(this.mapContainer.nativeElement);
     }
   }
 
   private initMap(): void {
     const initialCenter: [number, number] = [43.238949, 76.889709];
 
-    this.map = L.map('leaflet-map', {
+    this.map = L.map(this.mapContainer.nativeElement, {
       center: initialCenter,
       zoom: 16,
       zoomControl: false
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(this.map);
+
+    // Multiple invalidations to catch different stages of modal opening
+    [100, 300, 500, 1000].forEach(delay => {
+      setTimeout(() => {
+        if (this.map) {
+          this.map.invalidateSize();
+        }
+      }, delay);
+    });
 
     this.map.on('movestart', () => {
       this.zone.run(() => {

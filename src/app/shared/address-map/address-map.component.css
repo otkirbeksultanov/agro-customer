@@ -1,13 +1,19 @@
+@import 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+
 .map-wrapper {
     position: relative;
     width: 100%;
     height: 450px;
     border-radius: 10px;
+    z-index: 1;
 }
 
 #leaflet-map {
     width: 100%;
     height: 100%;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    z-index: 1;
 }
 
 .address-overlay {
