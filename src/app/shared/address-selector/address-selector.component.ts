@@ -121,6 +121,9 @@ export class AddressSelectorComponent implements OnInit {
   }
 
   getMiniMapUrl(lat: number, lng: number) {
-    return `https://static-maps.yandex.ru/1.x/?ll=${lng},${lat}&size=280,140&z=15&l=map&pt=${lng},${lat},pm2rdl`;
+    // Yandex Static Maps are blocked in production. 
+    // For a truly free and open static map, consider using a self-hosted OSM static map server or a paid provider like Mapbox.
+    // For now returning a placeholder or using a CSS-based representation in HTML.
+    return `assets/img/map-placeholder.png`;
   }
 }

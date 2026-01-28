@@ -21,8 +21,9 @@
                          [class.selected]="selectedAddressId === addr.id || addr.default"
                          (click)="selectAddress(addr)">
                         <div class="map-wrapper">
-                            <img [src]="getMiniMapUrl(addr.latitude, addr.longitude)"
-                                 alt="map" class="address-map">
+                            <div class="address-placeholder">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
                         </div>
 
                         <div class="address-info">

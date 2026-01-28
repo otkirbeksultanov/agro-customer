@@ -1,6 +1,6 @@
 import { Component, EventEmitter, NgZone, OnDestroy, OnInit, Output } from '@angular/core';
 
-declare const ymaps: any;
+declare const L: any;
 
 @Component({
   selector: 'app-address-map',
@@ -35,9 +35,9 @@ export class AddressMapComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.waitInterval = setInterval(() => {
-      if ((window as any).ymaps) {
+      if ((window as any).L) {
         clearInterval(this.waitInterval);
-        ymaps.ready(() => this.initMap());
+        this.initMap();
       }
     }, 200);
   }
@@ -45,39 +45,38 @@ export class AddressMapComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     clearInterval(this.waitInterval);
     clearTimeout(this.geocodeTimeout);
-    try {
-      if (this.map && this.map.events) {
-        this.map.events.remove('actionbegin');
-        this.map.events.remove('actiontick');
-        this.map.events.remove('actionend');
-      }
-    } catch (e) {
+    if (this.map) {
+      this.map.remove();
     }
   }
 
   private initMap(): void {
     const initialCenter: [number, number] = [43.238949, 76.889709];
 
-    this.map = new ymaps.Map('yandex-map', {
+    this.map = L.map('leaflet-map', {
       center: initialCenter,
       zoom: 16,
-      controls: []
+      zoomControl: false
     });
 
-    this.map.events.add('actionbegin', () => {
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(this.map);
+
+    this.map.on('movestart', () => {
       this.zone.run(() => {
         this.isDragging = true;
-        this.addressLabel = 'Определяем адрес..'
+        this.addressLabel = 'Определяем адрес..';
       });
     });
 
-    this.map.events.add('actiontick', () => {
+    this.map.on('move', () => {
       if (this.isDragging) {
         this.updateAddressDebounced();
       }
     });
 
-    this.map.events.add('actionend', () => {
+    this.map.on('moveend', () => {
       this.zone.run(() => {
         this.isDragging = false;
       });
@@ -103,15 +102,14 @@ export class AddressMapComponent implements OnInit, OnDestroy {
   private async reverseGeocode(): Promise<void> {
     if (!this.map) return;
 
-    const center: [number, number] = this.map.getCenter();
-    if (!center || center.length < 2) return;
+    const center = this.map.getCenter();
+    if (!center) return;
 
     try {
-      const res = await ymaps.geocode(center, { kind: 'house', results: 1 });
-      const first = res.geoObjects.get(0);
-      console.log(first, 'redsssss')
+      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${center.lat}&lon=${center.lng}&zoom=18&addressdetails=1&accept-language=ru`);
+      const data = await response.json();
 
-      if (!first) {
+      if (!data || !data.address) {
         this.zone.run(() => {
           this.addressLabel = 'Неизвестный адрес';
           this.addressSelected.emit({
@@ -120,41 +118,31 @@ export class AddressMapComponent implements OnInit, OnDestroy {
             district: null,
             street: null,
             house: null,
-            latitude: center[0],
-            longitude: center[1]
+            latitude: center.lat,
+            longitude: center.lng
           });
         });
         return;
       }
 
-      const meta = first.properties.get("metaDataProperty.GeocoderMetaData");
-      const components = meta?.Address?.Components ?? [];
+      const addr = data.address;
+      const city = addr.city || addr.town || addr.village || addr.hamlet || addr.suburb;
+      const district = addr.city_district || addr.district || addr.suburb;
+      const street = addr.road;
+      const house = addr.house_number;
 
-      const getComponent = (kinds: string[]) => {
-        for (const kind of kinds) {
-          const comp = components.find((c: any) => c.kind === kind);
-          if (comp) return comp.name;
-        }
-        return null;
-      };
-
-      const city = getComponent(['locality', 'province']);
-      const district = getComponent(['district', 'area', 'subLocality']);
-      const street = getComponent(['street']);
-      const house = getComponent(['house']);
-
-      const address = meta?.text ?? first.getAddressLine();
+      const fullAddress = data.display_name;
 
       this.zone.run(() => {
-        this.addressLabel = address;
+        this.addressLabel = fullAddress;
         this.addressSelected.emit({
-          fullAddress: address,
+          fullAddress: fullAddress,
           city,
           district,
           street,
           house,
-          latitude: center[0],
-          longitude: center[1]
+          latitude: center.lat,
+          longitude: center.lng
         });
       });
 
