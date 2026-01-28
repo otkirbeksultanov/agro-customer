@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 
 declare const L: any;
 
@@ -6,6 +6,7 @@ declare const L: any;
   selector: 'app-address-map',
   templateUrl: './address-map.component.html',
   styleUrls: ['./address-map.component.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class AddressMapComponent implements OnInit, OnDestroy {
   @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef;
