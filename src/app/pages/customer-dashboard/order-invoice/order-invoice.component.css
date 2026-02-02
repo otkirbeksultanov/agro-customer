@@ -295,6 +295,11 @@
   color: #dc2626;
 }
 
+.payment-status.info {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
 .address {
   font-size: 14px;
   color: #475569;
@@ -516,13 +521,17 @@
   color: white;
 }
 
+.order-summary-card span {
+  color: white !important;
+}
+
 .summary-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 0;
   font-size: 14px;
-  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .summary-row.total {
@@ -531,12 +540,13 @@
   padding-top: 16px;
   font-size: 16px;
   font-weight: 600;
-  opacity: 1;
+  color: white;
 }
 
 .total-amount {
   font-size: 24px;
   font-weight: 800;
+  color: white !important;
 }
 
 /* Error State */

@@ -92,7 +92,11 @@ export class OrderInvoiceComponent implements OnInit {
     const statuses: Record<string, { text: string, class: string }> = {
       'PAID': { text: 'Оплачено', class: 'success' },
       'PENDING': { text: 'Ожидает оплаты', class: 'warning' },
-      'FAILED': { text: 'Ошибка оплаты', class: 'error' }
+      'ESCROWED': { text: 'Средства заблокированы', class: 'info' },
+      'RELEASED_TO_FARMER': { text: 'Средства выплачены продавцу', class: 'success' },
+      'REFUNDED': { text: 'Возврат средств', class: 'warning' },
+      'FAILED': { text: 'Ошибка оплаты', class: 'error' },
+      'CANCELLED': { text: 'Отменено', class: 'error' }
     };
     return statuses[status] || { text: status, class: '' };
   }

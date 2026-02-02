@@ -139,11 +139,11 @@
               </div>
             </div>
             <div class="item-details">
-              <span class="item-title">{{ item.product?.title || 'Товар' }}</span>
-              <span class="item-qty">{{ item.quantity }} шт. × {{ item.price | number:'1.0-0' }} ₸</span>
+              <span class="item-title">{{ item.product?.title || item.productTitle || 'Товар' }}</span>
+              <span class="item-qty">{{ item.quantity }} шт. × {{ (item.priceAtOrder || item.subtotal / item.quantity) | number:'1.0-0' }} ₸</span>
             </div>
             <div class="item-total">
-              {{ item.quantity * item.price | number:'1.0-0' }} ₸
+              {{ item.subtotal || (item.quantity * item.priceAtOrder) | number:'1.0-0' }} ₸
             </div>
           </div>
         </div>
