@@ -11,11 +11,15 @@ export class OrderStatusPipe implements PipeTransform {
       case 'PROCESSING':
         return { text: 'В обработке', class: 'active' };
       case 'SHIPPED':
-        return { text: 'Отправлен', class: 'complete' };
+        return { text: 'Отправлен', class: 'active' };
+      case 'IN_SORTING_CENTER':
+        return { text: 'На сортировке', class: 'active' };
       case 'IN_TRANSIT':
         return { text: 'В пути', class: 'active' };
       case 'DELIVERED':
         return { text: 'Доставлен', class: 'complete' };
+      case 'COMPLETED':
+        return { text: 'Завершён', class: 'complete' };
       case 'CANCELLED':
         return { text: 'Отменён', class: 'cancel' };
       default:
@@ -23,3 +27,4 @@ export class OrderStatusPipe implements PipeTransform {
     }
   }
 }
+

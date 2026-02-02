@@ -16,6 +16,10 @@ export class OrderService {
     return this.api.get('orders');
   }
 
+  getOrderById(orderId: number) {
+    return this.api.get(`orders/${orderId}`);
+  }
+
   getOrderStats() {
     return this.api.get('orders/stats')
   }
@@ -24,3 +28,4 @@ export class OrderService {
     return this.api.get<boolean>(`orders/has-ordered/${productId}`);
   }
 }
+

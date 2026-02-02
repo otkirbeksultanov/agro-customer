@@ -1,29 +1,75 @@
-<h2 class="dashboard_title">Все заказы</h2>
-<div class="dashboard_order">
-    <div class="table-responsive">
-        <table>
-            <tbody>
-            <tr>
-                <th>Заказ</th>
-                <th>Дата</th>
-                <th>Цена</th>
-                <th>Статус</th>
-                <th>Действие</th>
-            </tr>
-            <tr *ngFor="let order of orders">
-                <td>#{{ order?.id }}</td>
-                <td>{{ order?.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
-                <td>{{ order?.totalAmount }} ₸</td>
-                <td>
-                  <span [ngClass]="(order?.status | orderStatus).class">
-                    {{ (order?.status | orderStatus).text }}
-                  </span>
-                </td>
-                <td><a [routerLink]="['/profile/orders/' + 1]">
-                    Просмотр деталей
-                </a></td>
-            </tr>
-            </tbody>
-        </table>
+<div class="orders-page">
+  <div class="orders-header">
+    <h2 class="page-title">
+      <span class="title-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+      </span>
+      Мои заказы
+    </h2>
+    <p class="orders-count">Всего: {{ orders?.length || 0 }} заказов</p>
+  </div>
+
+  <div class="orders-list" *ngIf="orders && orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-card-header">
+        <div class="order-info">
+          <span class="order-number">#{{ order?.id }}</span>
+          <span class="order-date">{{ order?.createdAt | date: 'dd MMMM yyyy, HH:mm' }}</span>
+        </div>
+        <div class="order-status" [ngClass]="(order?.status | orderStatus).class">
+          <span class="status-dot"></span>
+          {{ (order?.status | orderStatus).text }}
+        </div>
+      </div>
+
+      <div class="order-card-body">
+        <div class="order-items-preview" *ngIf="order?.subOrders?.length > 0">
+          <div class="item-count">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            {{ getTotalItems(order) }} товаров от {{ order?.subOrders?.length }} продавцов
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div class="summary-item">
+            <span class="label">Способ оплаты</span>
+            <span class="value">{{ getPaymentMethod(order?.paymentMethod) }}</span>
+          </div>
+          <div class="summary-item total">
+            <span class="label">Итого</span>
+            <span class="value price">{{ order?.totalAmount | number:'1.0-0' }} ₸</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card-footer">
+        <a [routerLink]="['/profile/orders/', order?.id]" class="view-details-btn">
+          <span>Подробнее</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
     </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!orders || orders.length === 0">
+    <div class="empty-icon">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+      </svg>
+    </div>
+    <h3>У вас пока нет заказов</h3>
+    <p>Начните покупки и ваши заказы появятся здесь</p>
+    <a routerLink="/" class="shop-btn">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      Перейти к покупкам
+    </a>
+  </div>
 </div>
