@@ -16,7 +16,7 @@
       <div class="order-card-header">
         <div class="order-info">
           <span class="order-number">#{{ order?.id }}</span>
-          <span class="order-date">{{ order?.createdAt | date: 'dd MMMM yyyy, HH:mm' }}</span>
+          <span class="order-date">{{ order?.createdAt | date: 'dd.MM.yyyy HH:mm' }}</span>
         </div>
         <div class="order-status" [ngClass]="(order?.status | orderStatus).class">
           <span class="status-dot"></span>
