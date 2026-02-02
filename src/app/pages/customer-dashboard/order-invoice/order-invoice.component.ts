@@ -29,9 +29,11 @@ export class OrderInvoiceComponent implements OnInit {
   statusSteps: StatusStep[] = [
     { status: 'CREATED', label: 'Заказ создан', icon: 'receipt' },
     { status: 'PROCESSING', label: 'В обработке', icon: 'settings' },
+    { status: 'SHIPPED', label: 'Отправлен', icon: 'flight_takeoff' },
     { status: 'IN_SORTING_CENTER', label: 'На сортировке', icon: 'warehouse' },
     { status: 'IN_TRANSIT', label: 'В пути', icon: 'truck' },
-    { status: 'DELIVERED', label: 'Доставлен', icon: 'check' }
+    { status: 'DELIVERED', label: 'Доставлен', icon: 'check' },
+    { status: 'COMPLETED', label: 'Завершён', icon: 'verified' }
   ];
 
   constructor(
@@ -84,6 +86,7 @@ export class OrderInvoiceComponent implements OnInit {
       'KASPI': 'Kaspi',
       'CARD': 'Карта',
       'CASH': 'Наличные',
+      'CASH_ON_DELIVERY': 'При получении'
     };
     return methods[method] || method || 'Не указан';
   }
