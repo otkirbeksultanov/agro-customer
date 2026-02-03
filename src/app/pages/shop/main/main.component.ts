@@ -14,6 +14,7 @@ import {ReviewService} from "../../../core/services/review.service";
 import {KeycloakService} from "keycloak-angular";
 import {CartService} from "../../../core/services/cart.service";
 import {ProductCardComponent} from "../../../shared/components/product-card/product-card.component";
+import {PageBreadcrumbComponent} from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
 
 @Component({
   selector: 'app-main',
@@ -24,7 +25,8 @@ import {ProductCardComponent} from "../../../shared/components/product-card/prod
     NgIf,
     ModalComponent,
     CurrencyPipe,
-    ProductCardComponent
+    ProductCardComponent,
+    PageBreadcrumbComponent
   ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
