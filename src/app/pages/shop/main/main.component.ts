@@ -13,6 +13,7 @@ import {UnitType} from "../../../models/UnitType";
 import {ReviewService} from "../../../core/services/review.service";
 import {KeycloakService} from "keycloak-angular";
 import {CartService} from "../../../core/services/cart.service";
+import {ProductCardComponent} from "../../../shared/components/product-card/product-card.component";
 
 @Component({
   selector: 'app-main',
@@ -22,12 +23,14 @@ import {CartService} from "../../../core/services/cart.service";
     FormsModule,
     NgIf,
     ModalComponent,
-    CurrencyPipe
+    CurrencyPipe,
+    ProductCardComponent
   ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
 })
 export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
+
   @ViewChild('cartModal') cartModal!: ModalComponent;
   authorized: any;
 
@@ -40,7 +43,9 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   categories: any[] = [];
   treeCategories: any[] = [];
   favorites: number[] = [];
+  cartMap: Map<number, number> = new Map();
   selectedCartProduct: any;
+
   alreadyInCart: any;
   quantity = 1;
   totalPrice = 0;
@@ -94,7 +99,23 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     });
 
     this.loadProducts();
+    
+    if (this.authorized) {
+      this.cartService.cart$.subscribe(cart => {
+        const newMap = new Map<number, number>();
+        if (cart && cart.items) {
+          cart.items.forEach((item: any) => {
+            newMap.set(item.productId, item.quantity);
+          });
+        }
+        this.cartMap = newMap;
+      });
+
+      this.cartService.refreshCart();
+    }
   }
+
+
 
   ngAfterViewInit(): void {
     this.initNiceSelect();
@@ -205,6 +226,21 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
         });
   }
 
+  onToggleFavorite(productId: number): void {
+    this.favoriteService.toggleFavorite(productId)
+        .subscribe({
+          next: (res: any) => {
+            if (res.isFavorite) {
+              this.favorites.push(productId);
+            } else {
+              this.favorites = this.favorites.filter(id => id !== productId);
+            }
+          },
+          error: (err) => console.error(err)
+        });
+  }
+
+
   onCategorySearch(): void {
     const term = this.searchTerm.toLowerCase().trim();
     if (!term) {
@@ -269,6 +305,14 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     this.pageNumber = 0;
     this.loadProducts();
   }
+
+  onPriceRangeChange(): void {
+    // Ensure min doesn't exceed max
+    if (this.priceMin > this.priceMax && this.priceMax !== 0) {
+      this.priceMin = this.priceMax;
+    }
+  }
+
 
   onSearch(event: Event): void {
     event.preventDefault();
@@ -396,6 +440,39 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     this.cartModal.open();
   }
 
+  addToCartFromCard(product: ProductListResponse): void {
+    if (!this.authorized) {
+      this.keycloak.login();
+      return;
+    }
+
+    this.cartService.addProductToCart(product.id, 1).subscribe({
+      next: () => {
+        // Subscription will update cartMap automatically
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  onQuantityChangeFromCard(event: {productId: number, quantity: number}): void {
+    if (event.quantity <= 0) {
+      this.cartService.removeItem(event.productId).subscribe({
+        next: () => {
+          // Subscription will update cartMap automatically
+        },
+        error: (err) => console.error(err)
+      });
+    } else {
+      this.cartService.updateQuantity(event.productId, event.quantity).subscribe({
+        next: () => {
+          // Subscription will update cartMap automatically
+        },
+        error: (err) => console.error(err)
+      });
+    }
+  }
+
+
   addToCart() {
     if (!this.authorized) {
       this.keycloak.login();
@@ -411,6 +488,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
       next: (response) => {
         console.log('Добавлено в корзину:', response);
         this.alreadyInCart = true;
+        this.cartMap.set(this.selectedCartProduct.id, this.quantity); // Also update map here
         this.cartService.refreshCartCount();
         this.cartService.refreshCart();
       },
@@ -419,6 +497,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
       }
     });
   }
+
 
   increase() {
     if (this.quantity < this.selectedCartProduct.stockQuantity) {

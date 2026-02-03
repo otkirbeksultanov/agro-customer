@@ -1,0 +1,154 @@
+/* 
+   CLEAN & CLASSIC UTILITY BAR
+   - Pure White on Green
+   - Traditional Select Look (Simplified)
+   - Social Icons to the LEFT of selectors
+*/
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.ut-bar {
+    background: #2b9e4d !important;
+    padding: 8px 0;
+    color: #fff !important;
+    font-size: 13px;
+}
+
+.ut-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Left Section */
+.ut-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.ut-info-item {
+    color: #fff !important;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.ut-info-item i {
+    font-size: 16px;
+}
+
+/* Right Section */
+.ut-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Socials - Placed to the LEFT of selectors */
+.ut-social-list {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-right: 25px;
+    padding-right: 25px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ut-social-link {
+    color: #fff !important;
+    font-size: 16px;
+    text-decoration: none !important;
+    transition: opacity 0.3s;
+}
+
+.ut-social-link:hover {
+    opacity: 0.7;
+}
+
+/* CUSTOM SELECT - "SELECT-LIKE" DESIGN */
+.ut-selectors {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ut-custom-select {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ut-select-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.ut-select-head i {
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.active .ut-select-head i {
+    transform: rotate(180deg);
+}
+
+.ut-select-list {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    min-width: 120px;
+    padding: 8px 0;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+}
+
+.active .ut-select-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ut-select-opt {
+    padding: 8px 15px;
+    color: #333 !important;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.ut-select-opt:hover {
+    background: #f4fcf6;
+    color: #2b9e4d !important;
+}
+
+.ut-select-opt.selected {
+    color: #2b9e4d !important;
+    font-weight: 700;
+}
+
+@media (max-width: 991px) {
+    .ut-left { display: none; }
+    .ut-container { justify-content: center; }
+}
+
+@media (max-width: 575px) {
+    .ut-social-list { display: none; }
+}

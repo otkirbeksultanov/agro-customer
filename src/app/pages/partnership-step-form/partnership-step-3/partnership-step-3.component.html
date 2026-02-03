@@ -1,57 +1,113 @@
-<section class="seller-register-step-3 py-5">
-    <div class="container" style="max-width: 700px;">
-
-        <div class="progress mb-4" style="height: 10px;">
-            <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-        </div>
-
-        <header class="text-center mb-2">
-            <h5 class="fw-bold text-dark-green">Стать Продавцом Freshmat: Шаг 3 из 3</h5>
-            <p class="text-muted">Загрузка подтверждающих документов</p>
-        </header>
-
-        <form [formGroup]="form" (ngSubmit)="submit()">
-            <div class="row g-4">
-
-                <div class="col-12 alert alert-info" role="alert">
-                    <h5 class="alert-heading fw-bold">Важно!</h5>
-                    <p class="mb-0">Загружайте четкие и читаемые сканы. Без этих документов мы не сможем начать юридическую верификацию вашего хозяйства.</p>
+<section class="seller-register-step-3 animate_fade_up">
+    <div class="container" style="max-width: 800px;">
+        <div class="partnership_form_container">
+            <!-- Progress -->
+            <div class="form_progress_wrapper">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-sm fw-bold color_primary">Шаг 3 из 3</span>
+                    <span class="text-sm text-muted">Загрузка документов</span>
                 </div>
-
-                <div class="col-12">
-                    <label for="regCertificatePath" class="form-label fw-bold">Свидетельство о регистрации (ИП/КХ/ТОО) <span class="text-danger">*</span></label>
-                    <input class="form-control" type="file" id="regCertificatePath" (change)="onFileChange($event, 'regCertificateFile')" required accept=".pdf, .jpg, .jpeg, .png">
-                    <div class="form-text">Подтверждение вашего ИИН/БИН и юридического статуса. (Макс. 5MB)</div>
+                <div class="progress_custom">
+                    <div class="progress_bar_fill" style="width: 100%;"></div>
                 </div>
-
-                <div class="col-12">
-                    <label for="idDocumentPath" class="form-label fw-bold">Удостоверение личности / Паспорт (ФИО главы хозяйства) <span class="text-danger">*</span></label>
-                    <input class="form-control" type="file" id="idDocumentPath" (change)="onFileChange($event, 'idDocumentFile')" required accept=".pdf, .jpg, .jpeg, .png">
-                    <div class="form-text">Для сверки ФИО контактного лица с официальными данными. (Макс. 5MB)</div>
-                </div>
-
-                <hr class="my-4">
-
-                <div class="col-12">
-                    <label for="qualityDocsPath" class="form-label fw-bold">Сертификаты качества / Ветеринарные справки (Опционально)</label>
-                    <input class="form-control" type="file" id="qualityDocsPath" (change)="onFileChange($event, 'qualityDocsFiles', true)" accept=".pdf, .jpg, .jpeg, .png" multiple>
-                    <div class="form-text">Загрузите любые документы, подтверждающие органическое происхождение или безопасность продукции.</div>
-                </div>
-
             </div>
 
-            <div class="form-footer mt-5 pt-4 border-top">
-                <button type="button" (click)="back()" class="common_btn bg-secondary mr_20">← Назад к Шагу 2
-                    <span></span></button>
-                <button type="submit" class="common_btn">
-                    Завершить регистрацию и отправить на проверку
-                    <span></span>
-                </button>
-            </div>
-        </form>
+            <!-- Header -->
+            <header class="step_header">
+                <h1 class="step_title">Подтверждение документов</h1>
+                <p class="step_subtitle">Почти готово! Пожалуйста, загрузите необходимые документы для верификации вашего хозяйства.</p>
+            </header>
 
-        <div class="mt-4 text-center small text-muted">
-            <p>Ваша заявка будет рассмотрена в течение 2-5 рабочих дней.</p>
+            <div class="info_alert_premium">
+                <i class="fas fa-info-circle"></i>
+                <div class="alert_content">
+                    <h5>Юридическая верификация</h5>
+                    <p>Для активации вашего аккаунта продавца нам необходимо убедиться в подлинности вашей деятельности. Загрузите четкие сканы или качественные фото документов.</p>
+                </div>
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="submit()">
+                <div class="row">
+                    <!-- Registration Certificate -->
+                    <div class="col-12 mb-4">
+                        <div class="modern_field">
+                            <label>Свидетельство о регистрации (ИП/КХ/ТОО) <span class="text-danger">*</span></label>
+                            <div class="premium_upload_card" [class.has_file]="form.get('regCertificateFile')?.value" [class.input_invalid]="isFieldInvalid('regCertificateFile')">
+                                <i class="fas fa-file-contract"></i>
+                                <span class="upload_label">Выберите файл или перетащите сюда</span>
+                                <span class="upload_hint">PDF, JPG, PNG (макс. 5MB)</span>
+                                <div class="file_name_display" *ngIf="form.get('regCertificateFile')?.value">
+                                    <i class="fas fa-check-circle"></i> {{ getFileLabel('regCertificateFile') }}
+                                </div>
+                                <input class="hidden_file_input" 
+                                       type="file" 
+                                       (change)="onFileChange($event, 'regCertificateFile')" 
+                                       accept=".pdf, .jpg, .jpeg, .png">
+                            </div>
+                            <div class="field_error" *ngIf="isFieldInvalid('regCertificateFile')">
+                                <i class="fas fa-exclamation-circle"></i> Свидетельство обязательно для загрузки
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ID Document -->
+                    <div class="col-12 mb-4">
+                        <div class="modern_field">
+                            <label>Удостоверение личности / Паспорт (Главы хозяйства) <span class="text-danger">*</span></label>
+                            <div class="premium_upload_card" [class.has_file]="form.get('idDocumentFile')?.value" [class.input_invalid]="isFieldInvalid('idDocumentFile')">
+                                <i class="fas fa-id-card-alt"></i>
+                                <span class="upload_label">Выберите файл или перетащите сюда</span>
+                                <span class="upload_hint">PDF, JPG, PNG (макс. 5MB)</span>
+                                <div class="file_name_display" *ngIf="form.get('idDocumentFile')?.value">
+                                    <i class="fas fa-check-circle"></i> {{ getFileLabel('idDocumentFile') }}
+                                </div>
+                                <input class="hidden_file_input" 
+                                       type="file" 
+                                       (change)="onFileChange($event, 'idDocumentFile')" 
+                                       accept=".pdf, .jpg, .jpeg, .png">
+                            </div>
+                            <div class="field_error" *ngIf="isFieldInvalid('idDocumentFile')">
+                                <i class="fas fa-exclamation-circle"></i> Удостоверение личности обязательно
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Quality Docs -->
+                    <div class="col-12">
+                        <div class="modern_field">
+                            <label>Сертификаты качества / Ветеринарные справки (Опционально)</label>
+                            <div class="premium_upload_card" [class.has_file]="form.get('qualityDocsFiles')?.value">
+                                <i class="fas fa-certificate"></i>
+                                <span class="upload_label">Сертификаты, лицензии, анализы</span>
+                                <span class="upload_hint">Можно выбрать несколько файлов</span>
+                                <div class="file_name_display" *ngIf="form.get('qualityDocsFiles')?.value">
+                                    <i class="fas fa-check-double"></i> {{ getFileLabel('qualityDocsFiles') }}
+                                </div>
+                                <input class="hidden_file_input" 
+                                       type="file" 
+                                       (change)="onFileChange($event, 'qualityDocsFiles', true)" 
+                                       accept=".pdf, .jpg, .jpeg, .png" 
+                                       multiple>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="form_footer_custom">
+                    <button type="button" (click)="back()" class="btn_back">
+                        <i class="fas fa-chevron-left"></i> Назад
+                    </button>
+                    <button type="submit" class="btn_next">
+                        Завершить и отправить на проверку <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <p class="mt-4 text-center text-muted small">
+                Ваша заявка будет рассмотрена экспертами Freshmat в течение 2-5 рабочих дней. <br>
+                Статус заявки будет доступен в вашем личном кабинете.
+            </p>
         </div>
     </div>
 </section>

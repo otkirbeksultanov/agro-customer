@@ -1,26 +1,29 @@
 import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, FormsModule, Validators} from "@angular/forms";
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {CartService} from "../../core/services/cart.service";
 import {CustomerService} from "../../core/services/customer.service";
 import {PaymentMethod} from "../../models/PaymentMethod";
 import {Router, RouterLink} from "@angular/router";
 import {UnitLabelPipe} from "../../shared/pipe/unit-label.pipe";
-import {NgForOf, NgIf} from "@angular/common";
+import {CommonModule, NgForOf, NgIf} from "@angular/common";
 import {AddressSelectorComponent} from "../../shared/address-selector/address-selector.component";
 import {AddressDto} from "../../models/AddressDto";
 import {OrderService} from "../../core/services/order.service";
+import {PageBreadcrumbComponent} from "../../shared/components/page-breadcrumb/page-breadcrumb.component";
 
 @Component({
   selector: 'app-checkout',
   templateUrl: './checkout.component.html',
-  imports: [
-    RouterLink,
-    UnitLabelPipe,
-    FormsModule,
-    NgForOf,
-    AddressSelectorComponent,
-    NgIf
-  ],
+  standalone: true,
+    imports: [
+        RouterLink,
+        UnitLabelPipe,
+        FormsModule,
+        CommonModule,
+        AddressSelectorComponent,
+        PageBreadcrumbComponent,
+        ReactiveFormsModule
+    ],
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent implements OnInit {
@@ -29,27 +32,26 @@ export class CheckoutComponent implements OnInit {
 
 
   paymentCategories = [
-    { key: 'BANKS', label: 'Банки', icon: 'assets/images/bank.png' },
-    { key: 'CARDS', label: 'Карты', icon: 'assets/images/credit-card.png' },
-    { key: 'WALLETS', label: 'Кошельки', icon: 'assets/images/ewallet.png' },
-    { key: 'CASH', label: 'Наличные', icon: 'assets/images/cash.png' }
+    { key: 'CARDS', label: 'Банковские карты', icon: 'assets/images/credit-card.png', description: 'Visa, Mastercard' },
+    { key: 'BANKS', label: 'Мобильный банкинг', icon: 'assets/images/bank.png', description: 'Kaspi.kz, Freedom' },
+    { key: 'WALLETS', label: 'Электронные кошельки', icon: 'assets/images/ewallet.png', description: 'Apple Pay, Google Pay' },
+    { key: 'CASH', label: 'При получении', icon: 'assets/images/cash.png', description: 'Наличными курьеру' }
   ];
 
   paymentMethods = {
     BANKS: [
-      { key: 'KASPI', label: 'Kaspi', icon: 'assets/images/kaspi.png' },
-      { key: 'FREEDOM', label: 'Freedom', icon: 'assets/images/freedom.png' },
+      { key: 'KASPI', label: 'Kaspi.kz', icon: 'assets/images/kaspi.png', description: 'Оплата через приложение Kaspi' },
+      { key: 'FREEDOM', label: 'Freedom Bank', icon: 'assets/images/freedom.png', description: 'Оплата через Freedom Pay' },
     ],
     CARDS: [
-      { key: 'CREDIT_CARD', label: 'Кредитная карта', icon: 'assets/images/credit-card.png' },
-      { key: 'DEBIT_CARD', label: 'Дебетовая карта', icon: 'assets/images/debit-card.png' },
+      { key: 'CREDIT_CARD', label: 'Банковская карта', icon: 'assets/images/credit-card.png', description: 'Visa, Mastercard, Maestro' },
     ],
     WALLETS: [
-      { key: 'APPLE_PAY', label: 'Apple Pay', icon: 'assets/images/apple-pay.png' },
-      { key: 'GOOGLE_PAY', label: 'Google Pay', icon: 'assets/images/google-pay.png' },
+      { key: 'APPLE_PAY', label: 'Apple Pay', icon: 'assets/images/apple-pay.png', description: 'Быстрая оплата iPhone' },
+      { key: 'GOOGLE_PAY', label: 'Google Pay', icon: 'assets/images/google-pay.png', description: 'Оплата через Google Wallet' },
     ],
     CASH: [
-      { key: 'CASH_ON_DELIVERY', label: 'Наличными', icon: 'assets/images/cash.png' },
+      { key: 'CASH_ON_DELIVERY', label: 'Наличными при получении', icon: 'assets/images/cash.png', description: 'Оплата курьеру при доставке' },
     ],
   };
 
@@ -108,6 +110,9 @@ export class CheckoutComponent implements OnInit {
 
     if (methods.length === 1) {
       this.selectPayment(methods[0].key);
+    } else {
+      // If there are multiple methods, clear selection or pick none until user clicks one
+      this.checkoutForm.patchValue({ paymentMethod: '' });
     }
   }
 

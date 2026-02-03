@@ -1,40 +1,70 @@
-<section class="topbar">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-7 d-none d-lg-block">
-        <ul class="topbar_info d-flex flex-wrap">
-          <li>
-            <a href="callto:+1(700)230-0035"><i class="fas fa-phone-alt"></i> +7 775 363 62 45</a>
-          </li>
-          <li>
-            <a href="mailto:company@gmail.com"><i class="fas fa-envelope-open-text"></i>
-              agro-kz&#64;gmail.com</a>
-          </li>
-          <li>
-            <p><i class="fas fa-map-marker-alt"></i> Almaty, Kazakhstan</p>
-          </li>
-        </ul>
-      </div>
-      <div class="col-lg-5">
-        <div class="topbar_right d-flex flex-wrap align-items-center justify-content-end">
-          <ul class="topbar_icon d-flex flex-wrap">
-            <li><a href="sign_in.html#"><i class="fab fa-facebook-f"></i></a></li>
-            <li><a href="sign_in.html#"><i class="fab fa-linkedin-in"></i></a></li>
-            <li><a href="sign_in.html#"><i class="fab fa-twitter"></i></a></li>
-            <li><a href="sign_in.html#"><i class="fab fa-behance"></i></a></li>
-          </ul>
-          <select class="select_js language">
-            <option>Русский</option>
-            <option>Қазақша</option>
-            <option>English</option>
-          </select>
-          <select class="select_js">
-            <option>KZT</option>
-            <option>RUB</option>
-            <option>USD</option>
-          </select>
-        </div>
+<section class="ut-bar">
+  <div class="ut-container">
+    
+    <!-- Info Links -->
+    <div class="ut-left">
+      <a href="tel:+77753636245" class="ut-info-item">
+        <i class='bx bx-phone'></i>
+        +7 775 363 62 45
+      </a>
+      <a href="mailto:help-freshmat@gmail.com" class="ut-info-item">
+        <i class='bx bx-envelope'></i>
+        help-freshmat@gmail.com
+      </a>
+      <div class="ut-info-item">
+        <i class='bx bx-map-pin'></i>
+        Алматы, Казахстан
       </div>
     </div>
+
+    <!-- Features -->
+    <div class="ut-right">
+      
+      <!-- Socials - Placed to the left of selectors -->
+      <div class="ut-social-list">
+        <a href="#" class="ut-social-link"><i class='bx bxl-facebook'></i></a>
+        <a href="#" class="ut-social-link"><i class='bx bxl-whatsapp'></i></a>
+        <a href="#" class="ut-social-link"><i class='bx bxl-telegram'></i></a>
+        <a href="#" class="ut-social-link"><i class='bx bxl-instagram'></i></a>
+      </div>
+
+      <!-- Selectors -->
+      <div class="ut-selectors">
+        
+        <!-- Language Selector -->
+        <div class="ut-custom-select" [class.active]="langOpen">
+          <div class="ut-select-head" (click)="toggleLang($event)">
+            {{ selectedLanguage }}
+            <i class='bx bx-chevron-down'></i>
+          </div>
+          <div class="ut-select-list">
+            <div *ngFor="let lang of languages" 
+                 class="ut-select-opt" 
+                 [class.selected]="lang === selectedLanguage"
+                 (click)="selectLang(lang)">
+              {{ lang }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Currency Selector -->
+        <div class="ut-custom-select" [class.active]="currOpen">
+          <div class="ut-select-head" (click)="toggleCurr($event)">
+            {{ selectedCurrency }}
+            <i class='bx bx-chevron-down'></i>
+          </div>
+          <div class="ut-select-list">
+            <div *ngFor="let curr of currencies" 
+                 class="ut-select-opt" 
+                 [class.selected]="curr === selectedCurrency"
+                 (click)="selectCurr(curr)">
+              {{ curr }}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>

@@ -9,8 +9,10 @@ import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-partnership-step-1',
+  standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './partnership-step-1.component.html',
+  styleUrl: './partnership-step-1.component.css'
 })
 export class PartnershipStep1Component implements OnInit, OnDestroy {
 
@@ -61,10 +63,63 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
   }
 
   next() {
-    if (this.form.invalid) return;
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
 
     this.formData.update(this.form.getRawValue());
     this.router.navigate(['/partnership-form-legal']);
+  }
+
+  onPhoneInput(event: any) {
+    let input = event.target.value;
+    
+    // Remove all non-digits
+    let digits = input.replace(/\D/g, '');
+    
+    // If it starts with 8, change to 7
+    if (digits.startsWith('8')) {
+        digits = '7' + digits.substring(1);
+    }
+    
+    // If it doesn't start with 7, prepend 7
+    if (digits && !digits.startsWith('7')) {
+        digits = '7' + digits;
+    }
+
+    // Always ensure it starts with 7 if not empty
+    if (!digits && input.includes('+')) {
+        digits = '7';
+    }
+
+    // Limit to 11 digits (7 + 10 digits)
+    digits = digits.substring(0, 11);
+
+    // Format: +7 777 777 77 77
+    let formatted = '';
+    if (digits.length > 0) {
+        formatted += '+7';
+        if (digits.length > 1) {
+            formatted += ' ' + digits.substring(1, 4);
+        }
+        if (digits.length > 4) {
+            formatted += ' ' + digits.substring(4, 7);
+        }
+        if (digits.length > 7) {
+            formatted += ' ' + digits.substring(7, 9);
+        }
+        if (digits.length > 9) {
+            formatted += ' ' + digits.substring(9, 11);
+        }
+    }
+
+    this.form.patchValue({ contactPhone: formatted }, { emitEvent: false });
+  }
+
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.form.get(fieldName);
+    return !!(field && field.invalid && (field.dirty || field.touched));
   }
 
   ngOnDestroy() {

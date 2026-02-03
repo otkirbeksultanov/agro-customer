@@ -6,7 +6,10 @@ import {AuthService} from "../../services/auth.service";
 @Component({
   selector: 'app-profile-layout',
     imports: [
-        RouterOutlet
+        RouterOutlet,
+        PageBreadcrumbComponent,
+        RouterLink,
+        RouterLinkActive
     ],
   templateUrl: './profile-layout.component.html',
   styleUrl: './profile-layout.component.css'

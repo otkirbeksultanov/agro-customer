@@ -1,141 +1,222 @@
-<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
-    <div class="breadcrumb_overlay">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="breadcrumb_text wow fadeInUp">
-                        <h1>Оформление заказа</h1>
-                        <ul>
-                            <li><a style="cursor: pointer" [routerLink]="['/']"><i class="fal fa-home-lg"></i> Главная</a></li>
-                            <li><a style="cursor: pointer" [routerLink]="['/checkout']">Оформление заказа</a></li>
-                        </ul>
-                    </div>
+<app-page-breadcrumb 
+    [title]="'Оформление заказа'" 
+    [links]="[{label: 'Главная', url: '/'}, {label: 'Корзина', url: '/cart'}, {label: 'Оформление'}]">
+</app-page-breadcrumb>
+
+<section class="checkout_view_premium pt-5 pb-5">
+    <div class="container">
+        <div class="row g-4" *ngIf="cart?.items && cart?.items?.length > 0">
+            <!-- Left Side: Checkout Form -->
+            <div class="col-lg-8">
+                <div class="checkout_form_wrapper">
+                    <form [formGroup]="checkoutForm">
+                        
+                        <!-- Shipping Address Section -->
+                        <div class="checkout_section_card mb-4">
+                            <div class="c_section_header">
+                                <div class="c_icon_box">
+                                    <i class='bx bx-map-pin'></i>
+                                </div>
+                                <h3>Адрес доставки</h3>
+                            </div>
+                            
+                            <div class="address_selection_box mt-3">
+                                <div class="selected_address_pill" *ngIf="selectedAddress">
+                                    <i class='bx bxs-check-circle text-success'></i>
+                                    <span>{{ selectedAddress }}</span>
+                                </div>
+                                <div class="no_address_placeholder" *ngIf="!selectedAddress">
+                                    <i class='bx bx-info-circle'></i>
+                                    <span>Пожалуйста, выберите адрес доставки</span>
+                                </div>
+                                <button type="button" class="btn_select_address mt-3" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#selectAddressModal">
+                                    {{ selectedAddress ? 'Изменить адрес' : 'Выбрать адрес' }}
+                                    <i class='bx bx-chevron-right'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method Section -->
+                        <div class="checkout_section_card mb-4">
+                            <div class="c_section_header">
+                                <div class="c_icon_box">
+                                    <i class='bx bx-credit-card'></i>
+                                </div>
+                                <h3>Способ оплаты</h3>
+                            </div>
+                            
+                            <div class="payment_methods_container mt-4">
+                                <!-- Category Selection -->
+                                <div class="payment_categories_premium">
+                                    <div *ngFor="let category of paymentCategories" 
+                                         class="p_category_fancy"
+                                         [class.active]="selectedCategory === category.key"
+                                         (click)="selectCategory(category.key)">
+                                        <div class="p_cat_content">
+                                            <div class="p_icon_container">
+                                                <img [src]="category.icon" [alt]="category.label">
+                                            </div>
+                                            <div class="p_cat_info">
+                                                <span class="p_label">{{ category.label }}</span>
+                                                <span class="p_desc">{{ category.description }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="p_selection_indicator">
+                                            <i class='bx bxs-check-circle'></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sub-methods Selection (Animated) -->
+                                <div *ngIf="selectedCategory && getMethodsByCategory(selectedCategory).length > 1" 
+                                     class="p_methods_sub_fancy mt-4 animate__animated animate__fadeInUp">
+                                    <div class="sub_methods_grid">
+                                        <div *ngFor="let method of getMethodsByCategory(selectedCategory)" 
+                                             class="p_method_item"
+                                             [class.selected]="checkoutForm.value.paymentMethod === method.key"
+                                             (click)="selectPayment(method.key)">
+                                            <div class="m_item_icon">
+                                                <img [src]="method.icon" [alt]="method.label">
+                                            </div>
+                                            <div class="m_item_info">
+                                                <span class="m_label">{{ method.label }}</span>
+                                                <span class="m_desc">{{ method.description }}</span>
+                                            </div>
+                                            <div class="m_check" *ngIf="checkoutForm.value.paymentMethod === method.key">
+                                                <i class='bx bx-check'></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Form (Refined) -->
+                            <div *ngIf="checkoutForm.value.paymentMethod === 'CREDIT_CARD' || checkoutForm.value.paymentMethod === 'DEBIT_CARD'" 
+                                 class="card_entry_modern mt-4 animate__animated animate__fadeIn">
+                                <div class="card_preview_visual mb-4">
+                                    <div class="card_chip"></div>
+                                    <div class="card_number_display">{{ card.number || 'XXXX XXXX XXXX XXXX' }}</div>
+                                    <div class="card_bottom_row">
+                                        <div class="card_holder">{{ card.name || 'IVAN IVANOV' }}</div>
+                                        <div class="card_expiry_preview">{{ card.expiry || 'MM/YY' }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="modern_input_float">
+                                            <input type="text" maxlength="19" placeholder=" "
+                                                   [(ngModel)]="card.number" name="cardNumber" [ngModelOptions]="{standalone: true}"
+                                                   (input)="formatCardNumber($event)" (blur)="validateCardInline()" (keydown)="allowOnlyDigits($event)">
+                                            <label>Номер карты</label>
+                                            <i class='bx bx-credit-card-front'></i>
+                                            <span class="error_badge" *ngIf="card.invalid">Некорректный номер</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="modern_input_float">
+                                            <input type="text" maxlength="5" placeholder=" "
+                                                   [(ngModel)]="card.expiry" name="cardExpiry" [ngModelOptions]="{standalone: true}"
+                                                   (keydown)="allowOnlyDigits($event)" (input)="formatExpiry($event)">
+                                            <label>ММ/ГГ</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="modern_input_float">
+                                            <input type="password" maxlength="3" placeholder=" "
+                                                   [(ngModel)]="card.cvv" name="cardCvv" [ngModelOptions]="{standalone: true}"
+                                                   (keydown)="allowOnlyDigits($event)">
+                                            <label>CVV</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="modern_input_float">
+                                            <input type="text" placeholder=" " 
+                                                   [(ngModel)]="card.name" name="cardName" [ngModelOptions]="{standalone: true}">
+                                            <label>Владелец карты (латиницей)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment Section -->
+                        <div class="checkout_section_card">
+                            <div class="c_section_header">
+                                <div class="c_icon_box">
+                                    <i class='bx bx-message-detail'></i>
+                                </div>
+                                <h3>Комментарий к заказу</h3>
+                            </div>
+                            <div class="premium_input_group mt-3">
+                                <textarea rows="3" placeholder="Напишите ваши пожелания..." formControlName="comment"></textarea>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
-<section class="checkout pt_100 xs_pt_80">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 wow fadeInUp">
-                <form class="checkout_form">
-                    <span style="font-size: 32px; color: black; font-weight: 500;">Платежные данные</span>
-                    <div class="row mt-2">
-                        <div class="col-lg-12">
-                            <div class="checkout_input_box">
-                                <label>Адрес *</label>
-                                <div class="d-flex" style="gap: 4px">
-                                    <input type="text" placeholder="Адрес доставки"
-                                           [value]="selectedAddress || 'Выберите адрес доставки'"
-                                           disabled>
-
-                                    <a class="common_btn" style="margin: 0 !important; padding-left: 40px !important; padding-right: 50px !important"
-                                       data-bs-toggle="modal"
-                                       data-bs-target="#selectAddressModal"
-                                       href="checkout.html#"> Выбрать
-                                        <span></span></a>
-                                </div>
+            <!-- Right Side: Order Summary -->
+            <div class="col-lg-4">
+                <div class="checkout_summary_card sticky-top" style="top: 100px;">
+                    <h3>Ваш заказ</h3>
+                    
+                    <div class="checkout_items_list">
+                        <div class="c_summary_item" *ngFor="let item of cart?.items">
+                            <div class="c_item_thumb">
+                                <img [src]="item?.productImage" [alt]="item?.productTitle">
+                                <span class="c_item_badge">{{ item?.quantity }}</span>
+                            </div>
+                            <div class="c_item_details">
+                                <span class="c_item_name">{{ item?.productTitle }}</span>
+                                <span class="c_item_price">{{ item?.subtotal | number }} ₸</span>
                             </div>
                         </div>
-
-                        <div class="col-lg-12 mt-4">
-                            <div class="payment-section">
-                                <div class="payment-categories">
-                                    <div
-                                            *ngFor="let category of paymentCategories"
-                                            class="payment-category"
-                                            [class.selected]="selectedCategory === category.key"
-                                            (click)="selectCategory(category.key)"
-                                    >
-                                        <div class="category-icon">
-                                            <img [src]="category.icon" [alt]="category.label" />
-                                        </div>
-                                        <span>{{ category.label }}</span>
-                                    </div>
-                                </div>
-
-                                <div *ngIf="selectedCategory && getMethodsByCategory(selectedCategory).length > 1" class="payment-methods">
-                                    <div
-                                            *ngFor="let method of getMethodsByCategory(selectedCategory)"
-                                            class="payment-option"
-                                            [class.selected]="checkoutForm.value.paymentMethod === method.key"
-                                            (click)="selectPayment(method.key)"
-                                    >
-                                        <div class="payment-icon">
-                                            <img [src]="method.icon" [alt]="method.label" />
-                                        </div>
-                                        <span>{{ method.label }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div *ngIf="checkoutForm.value.paymentMethod === 'CREDIT_CARD' || checkoutForm.value.paymentMethod === 'DEBIT_CARD'" class="card-form-container">
-                            <div class="card-input-group">
-                                <label>Номер карты</label>
-                                <input type="text"
-                                       maxlength="19"
-                                       placeholder="XXXX XXXX XXXX XXXX"
-                                       [(ngModel)]="card.number"
-                                       name="cardNumber"
-                                       (input)="formatCardNumber($event)"
-                                       (blur)="validateCardInline()"
-                                       (keydown)="allowOnlyDigits($event)">
-                            </div>
-
-                            <div class="card-row">
-                                <div class="card-input-group">
-                                    <label>Срок действия</label>
-
-                                    <input type="text"
-                                           maxlength="5"
-                                           placeholder="MM/YY"
-                                           name="cardExpiry"
-                                           [(ngModel)]="card.expiry"
-                                           (keydown)="allowOnlyDigits($event)"
-                                           (input)="formatExpiry($event)">
-                                </div>
-                                <div class="card-input-group">
-                                    <label>CVV</label>
-                                    <input type="password"
-                                           name="cardCvv"
-                                           maxlength="3"
-                                           placeholder="XXX"
-                                           (keydown)="allowOnlyDigits($event)"
-                                           [(ngModel)]="card.cvv">
-                                </div>
-                            </div>
-
-                            <div class="card-input-group">
-                                <label>Имя владельца</label>
-                                <input type="text" name="cardName" placeholder="Имя на карте" [(ngModel)]="card.name">
-                            </div>
-                        </div>
-
-                        <div class="col-xl-12">
-                            <div class="checkout_input_box">
-                                <label>Комментарий</label>
-                                <textarea rows="5" placeholder="Комментарий"></textarea>
-                            </div>
-                        </div>
-
                     </div>
 
-                </form>
-            </div>
-            <div class="col-lg-4 col-md-8">
-                <div class="cart_sidebar" id="sticky_sidebar">
-                    <h3>Товары в корзине ({{ cart?.items.length }})</h3>
-                    <div class="cart_sidebar_info">
-                        <h4>Цена : <span>{{ cart?.totalPrice }} ₸</span></h4>
-                        <div>
-                            <p *ngFor="let item of cart?.items">{{ item?.productTitle + ' ' + item?.quantity }} {{ item?.unit | unitLabel }} <span>{{ item?.subtotal }} ₸</span></p>
+                    <div class="summary_divider"></div>
+
+                    <div class="checkout_costs">
+                        <div class="cost_row">
+                            <span>Товары</span>
+                            <strong>{{ cart?.totalPrice | number }} ₸</strong>
                         </div>
-                        <h5>Итого : <span>{{ cart?.totalPrice }} ₸</span></h5>
-                        <a class="common_btn" style="cursor:pointer;" (click)="submitOrder()">К оплате <i class="fas fa-long-arrow-right"></i>
-                            <span></span></a>
+                        <div class="cost_row">
+                            <span>Скидка</span>
+                            <span class="discount_text">0 ₸</span>
+                        </div>
+                        <div class="cost_row">
+                            <span>Доставка</span>
+                            <span [class.free_ship]="(cart?.deliveryPrice || 0) === 0">
+                                {{ (cart?.deliveryPrice || 0) > 0 ? (cart?.deliveryPrice | number) + ' ₸' : 'Бесплатно' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="summary_total_box mt-4">
+                        <div class="final_total_row">
+                            <span>К оплате</span>
+                            <div class="final_amount">
+                                {{ (cart?.totalPrice || 0) + (cart?.deliveryPrice || 0) | number }} ₸
+                            </div>
+                        </div>
+                        <button class="btn_place_order mt-4" (click)="submitOrder()">
+                            Подтвердить заказ
+                            <i class='bx bx-check-double'></i>
+                        </button>
+                    </div>
+
+                    <div class="security_info mt-4">
+                        <div class="s_item">
+                            <i class='bx bx-shield-quarter'></i>
+                            <span>Безопасная оплата</span>
+                        </div>
+                        <div class="s_item">
+                            <i class='bx bx-refresh'></i>
+                            <span>Возврат в течение 14 дней</span>
+                        </div>
                     </div>
                 </div>
             </div>

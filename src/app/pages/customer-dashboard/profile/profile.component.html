@@ -1,77 +1,109 @@
-<div class="d-flex align-items-center justify-content-between">
-    <div>
-        <p class="welcome">Профиль</p>
-        <h2 class="dashboard_title">Добро пожаловать в ваш профиль</h2>
+<div class="profile-container">
+    <!-- Header Section -->
+    <div class="profile-header">
+        <div class="header-content">
+            <div class="avatar-wrapper">
+                {{ getInitials() }}
+            </div>
+            <div class="welcome-text">
+                <h2>Добро пожаловать, {{ customerProfile?.firstName || 'Пользователь' }}!</h2>
+                <p>Управляйте своими заказами и личными данными</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a class="btn-farmer" 
+               [ngClass]="roles?.includes('FARMER') ? 'cabinet' : 'become'"
+               (click)="onFarmerAction()">
+                <i class="fas" [ngClass]="roles?.includes('FARMER') ? 'fa-tractor' : 'fa-seedling'"></i>
+                {{ roles?.includes('FARMER') ? 'Кабинет фермера' : 'Стать фермером' }}
+            </a>
+            <button class="btn-farmer cabinet" (click)="onLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Выйти
+            </button>
+        </div>
     </div>
-    <div class="single_product_text" style="padding: 0 !important">
-        <a class="cart_btn"
-                style="margin: 0 !important; cursor:pointer;"
-                (click)="onFarmerAction()">
-            <i class="far fa-shopping-basket"></i>
-            {{ roles?.includes('FARMER') ? 'Фермерский кабинет' : 'Стать фермером' }}
-            <span></span>
-        </a>
-    </div>
-</div>
 
-<div class="dashboard_profile_info">
-
-    <div class="row mt_15">
-        <div class="col-xl-4 col-sm-6 wow fadeInUp">
-            <div class="profile_overview_item">
-                <span><i class="fas fa-shopping-basket"></i></span>
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="icon-box orange">
+                <i class="fas fa-shopping-basket"></i>
+            </div>
+            <div class="stat-info">
                 <h3>{{ activeOrders }}</h3>
                 <p>Активных заказов</p>
             </div>
         </div>
-        <div class="col-xl-4 col-sm-6 wow fadeInUp">
-            <div class="profile_overview_item">
-                <span><i class="fas fa-box-check"></i></span>
+        <div class="stat-card">
+            <div class="icon-box green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
                 <h3>{{ deliveredOrders }}</h3>
                 <p>Выполненных заказов</p>
             </div>
         </div>
-        <div class="col-xl-4 col-sm-6 wow fadeInUp">
-            <div class="profile_overview_item">
-                <span><i class="fas fa-clipboard-list-check"></i></span>
+        <div class="stat-card">
+            <div class="icon-box blue">
+                <i class="fas fa-receipt"></i>
+            </div>
+            <div class="stat-info">
                 <h3>{{ totalOrders }}</h3>
-                <p>Общий заказ</p>
+                <p>Всего заказов</p>
             </div>
         </div>
     </div>
 
-    <div class="dashboard_profile_info_list mt_25 wow fadeInUp">
-        <h2>Персональная информация <a [routerLink]="['edit']">Редактировать</a></h2>
-        <ul>
-            <li><span>ФИО:</span> {{ (customerProfile?.firstName && customerProfile?.lastName)
-                ? (customerProfile.firstName + ' ' + customerProfile.lastName)
-                : 'Не указано' }}</li>
-            <li><span>Email:</span> {{ userProfile?.email }}</li>
-            <li><span>Номер:</span> {{ customerProfile?.phone ?? 'Не указан'}}</li>
-            <li><span>Город:</span> {{ customerProfile?.town ?? 'Не указан' }}</li>
-            <li><span>Область:</span> {{ customerProfile?.province ?? 'Не указан' }}</li>
-            <li *ngIf="defaultAddress">
-                <span>Адрес доставки:</span> {{ defaultAddress.street }}
-            </li>
-        </ul>
-    </div>
+    <!-- Content Grid -->
+    <div class="content-grid">
+        <!-- Personal Info -->
+        <div class="content-card">
+            <div class="card-header">
+                <h3><i class="fas fa-user-circle"></i> Личная информация</h3>
+                <a [routerLink]="['edit']" class="btn-edit">Редактировать</a>
+            </div>
+            <ul class="info-list">
+                <li>
+                    <span class="label">ФИО</span>
+                    <span class="value">{{ (customerProfile?.firstName && customerProfile?.lastName) ? (customerProfile.firstName + ' ' + customerProfile.lastName) : 'Не указано' }}</span>
+                </li>
+                <li>
+                    <span class="label">Email</span>
+                    <span class="value">{{ userProfile?.email || 'Не указан' }}</span>
+                </li>
+                <li>
+                    <span class="label">Телефон</span>
+                    <span class="value">{{ customerProfile?.phone || 'Не указан' }}</span>
+                </li>
+                <li>
+                    <span class="label">Город</span>
+                    <span class="value">{{ customerProfile?.town || 'Не указан' }}</span>
+                </li>
+            </ul>
+        </div>
 
-    <div class="dashboard_profile_info_list mt_10 wow fadeInUp">
-        <h2>Выбранный адрес</h2>
-
-        <div class="d-flex" style="gap: 4px; background: white">
-            <input type="text" placeholder="Адрес доставки"
-                   [value]="selectedAddress || 'Выберите адрес доставки'"
-                   disabled>
-
-            <a class="common_btn" style="margin: 0 !important; padding-left: 40px !important; padding-right: 50px !important"
-               data-bs-toggle="modal"
-               data-bs-target="#selectAddressModal"
-               href="checkout.html#"> Выбрать
-                <span></span></a>
+        <!-- Address Section -->
+        <div class="content-card">
+            <div class="card-header">
+                <h3><i class="fas fa-map-marker-alt"></i> Адрес доставки</h3>
+            </div>
+            
+            <div class="address-preview">
+                <div class="current-address">
+                    <i class="fas fa-location-arrow"></i>
+                    <span>{{ selectedAddress || defaultAddress?.street || 'Адрес не выбран' }}</span>
+                </div>
+                
+                <button class="btn-change-address" 
+                        data-bs-toggle="modal" 
+                        data-bs-target="#selectAddressModal">
+                    <i class="fas fa-exchange-alt"></i>
+                    Выбрать другой адрес
+                </button>
+            </div>
         </div>
     </div>
-
 </div>
 
 <app-address-selector (addressSelected)="onAddressChosen($event)"></app-address-selector>

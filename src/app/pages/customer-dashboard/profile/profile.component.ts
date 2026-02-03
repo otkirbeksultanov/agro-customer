@@ -5,7 +5,7 @@ import {KeycloakProfile} from "keycloak-js";
 import {CustomerService} from "../../../core/services/customer.service";
 import {OrderService} from "../../../core/services/order.service";
 import {FarmerService} from "../../../core/services/farmer.service";
-import {NgIf} from "@angular/common";
+import {NgIf, NgClass} from "@angular/common";
 import {AddressDto} from "../../../models/AddressDto";
 import {AddressSelectorComponent} from "../../../shared/address-selector/address-selector.component";
 
@@ -14,6 +14,7 @@ import {AddressSelectorComponent} from "../../../shared/address-selector/address
     imports: [
         RouterLink,
         NgIf,
+        NgClass,
         AddressSelectorComponent
     ],
     templateUrl: './profile.component.html',
@@ -52,7 +53,6 @@ export class ProfileComponent implements OnInit {
         });
 
         this.loadOrderStats();
-
         this.customerService.getProfile().subscribe();
     }
 
@@ -92,5 +92,15 @@ export class ProfileComponent implements OnInit {
 
     onAddressChosen(addr: AddressDto) {
         this.selectedAddress = addr.street;
+    }
+
+    getInitials(): string {
+        if (this.customerProfile?.firstName && this.customerProfile?.lastName) {
+            return (this.customerProfile.firstName[0] + this.customerProfile.lastName[0]).toUpperCase();
+        }
+        if (this.userProfile?.email) {
+            return this.userProfile.email.substring(0, 2).toUpperCase();
+        }
+        return 'U';
     }
 }

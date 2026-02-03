@@ -1,0 +1,52 @@
+/* PREMIUM WISHLIST DESIGN */
+:host {
+    display: block;
+}
+
+.dashboard_title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard_title::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(180deg, #2b9e4d 0%, #10b981 100%);
+    border-radius: 2px;
+}
+
+.dashboard_wishlist {
+    background: transparent;
+}
+
+/* Empty State */
+.wl_empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9fafb;
+    border-radius: 16px;
+}
+
+.wl_empty i {
+    font-size: 60px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.wl_empty h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #666;
+    margin: 0 0 10px;
+}
+
+.wl_empty p {
+    color: #999;
+    font-size: 14px;
+}

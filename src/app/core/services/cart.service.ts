@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {ApiService} from "./api.service";
-import {BehaviorSubject} from "rxjs";
+import {BehaviorSubject, tap} from "rxjs";
+
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,9 @@ export class CartService {
   }
 
   addProductToCart(productId: number, quantity: number) {
-    return this.api.post('cart/add', { productId, quantity });
+    return this.api.post('cart/add', { productId, quantity }).pipe(
+      tap(() => this.refreshCart())
+    );
   }
 
   getMyCart() {
@@ -25,12 +28,17 @@ export class CartService {
   }
 
   updateQuantity(productId: number, quantity: number) {
-    return this.api.put('cart/update', { productId, quantity });
+    return this.api.put('cart/update', { productId, quantity }).pipe(
+      tap(() => this.refreshCart())
+    );
   }
 
   removeItem(productId: number) {
-    return this.api.delete(`cart/remove/${productId}`);
+    return this.api.delete(`cart/remove/${productId}`).pipe(
+      tap(() => this.refreshCart())
+    );
   }
+
 
   clearCart() {
     return this.api.delete('cart/clear');

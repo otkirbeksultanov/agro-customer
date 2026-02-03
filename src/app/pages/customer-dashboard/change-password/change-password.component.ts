@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {CustomerService} from "../../../core/services/customer.service";
+import {NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgIf
   ],
   styleUrls: ['./change-password.component.css']
 })
@@ -15,6 +17,10 @@ export class ChangePasswordComponent implements OnInit {
   loading = false;
   errorMessage = '';
   successMessage = '';
+  
+  showOldPassword = false;
+  showNewPassword = false;
+  showConfirmPassword = false;
 
   constructor(private fb: FormBuilder, private customerService: CustomerService) {}
 

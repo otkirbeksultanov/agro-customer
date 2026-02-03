@@ -1,58 +1,80 @@
-<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
-    <div class="breadcrumb_overlay">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="breadcrumb_text wow fadeInUp">
-                        <h1>Личная Информация</h1>
-                        <ul>
-                            <li><a routerLink="/"><i class="fal fa-home-lg"></i> Главная</a></li>
-                            <li><a routerLink="/profile">Профиль</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<app-page-breadcrumb 
+    title="Личная Информация" 
+    [links]="[
+        {label: 'Главная', url: '/', icon: 'fal fa-home-lg'},
+        {label: 'Профиль', url: '/profile'}
+    ]">
+</app-page-breadcrumb>
 
-<section class="dashboard pt_100 xs_pt_80">
+<section class="dashboard pt_100 xs_pt_80 pb_100">
     <div class="container">
         <div class="row">
-            <div class="col-xl-3 col-lg-4 wow fadeInLeft">
-                <div class="dashboard_sidebar">
-                    <div class="dashboard_sidebar_user">
-                        <div class="img">
-                        <img
-                                src="{{ customerProfile?.avatarUrl }}"
-                                alt="dashboard"
+            <div class="col-xl-3 col-lg-4">
+                <div class="dashboard_sidebar_modern">
+                    <div class="user_profile_card">
+                        <div class="user_avatar">
+                            <img
+                                [src]="customerProfile?.avatarUrl || 'assets/images/dashboard_user_img.png'"
+                                alt="avatar"
                                 draggable="false"
-                                class="img-fluid w-100"
-                        />
-
-                        <label (click)="openModal()"><i class="far fa-camera"></i></label>
+                                class="img-fluid"
+                            />
+                            <label (click)="openModal()" class="avatar_edit_btn"><i class="far fa-camera"></i></label>
+                        </div>
+                        <div class="user_info">
+                            <h3>
+                                {{ (customerProfile?.firstName && customerProfile?.lastName)
+                                ? (customerProfile.firstName + ' ' + customerProfile.lastName)
+                                : 'Пользователь' }}
+                            </h3>
+                            <p>{{ userProfile?.email }}</p>
+                        </div>
                     </div>
-                        <h3>
-                            {{ (customerProfile?.firstName && customerProfile?.lastName)
-                            ? (customerProfile.firstName + ' ' + customerProfile.lastName)
-                            : 'Пользователь' }}
-                        </h3>
-                        <p>{{ userProfile?.email }}</p>
-                    </div>
-                    <div class="dashboard_sidebar_menu">
+                    
+                    <nav class="sidebar_menu_modern">
                         <ul>
-                            <li><a [routerLink]="['/profile']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-user"></i> Личная информация</a></li>
-                            <li><a [routerLink]="['/profile/orders']" routerLinkActive="active"><i class="fas fa-shopping-basket"></i> Заказы</a></li>
-                            <li><a [routerLink]="['/profile/reviews']" routerLinkActive="active"><i class="fas fa-star"></i> Отзывы</a></li>
-                            <li><a [routerLink]="['/profile/wishlist']" routerLinkActive="active"><i class="fas fa-heart"></i> Список желаний</a></li>
-                            <li><a [routerLink]="['/profile/change-password']" routerLinkActive="active"><i class="fas fa-key"></i> Изменить пароль</a></li>
-                            <li><a (click)="onLogout()" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="fas fa-sign-out-alt"></i> Выйти</a></li>
+                            <li>
+                                <a [routerLink]="['/profile']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                                    <span class="icon_box"><i class="fas fa-user"></i></span>
+                                    <span>Личная информация</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a [routerLink]="['/profile/orders']" routerLinkActive="active">
+                                    <span class="icon_box"><i class="fas fa-shopping-basket"></i></span>
+                                    <span>Заказы</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a [routerLink]="['/profile/reviews']" routerLinkActive="active">
+                                    <span class="icon_box"><i class="fas fa-star"></i></span>
+                                    <span>Отзывы</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a [routerLink]="['/profile/wishlist']" routerLinkActive="active">
+                                    <span class="icon_box"><i class="fas fa-heart"></i></span>
+                                    <span>Список желаний</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a [routerLink]="['/profile/change-password']" routerLinkActive="active">
+                                    <span class="icon_box"><i class="fas fa-key"></i></span>
+                                    <span>Изменить пароль</span>
+                                </a>
+                            </li>
+                            <li class="logout_item">
+                                <a (click)="onLogout()" href="javascript:void(0);">
+                                    <span class="icon_box"><i class="fas fa-sign-out-alt"></i></span>
+                                    <span>Выйти</span>
+                                </a>
+                            </li>
                         </ul>
-                    </div>
+                    </nav>
                 </div>
             </div>
-            <div class="col-xl-9 col-lg-8 wow fadeInRight">
-                <div class="dashboard_content">
+            <div class="col-xl-9 col-lg-8">
+                <div class="dashboard_content_modern">
                     <router-outlet></router-outlet>
                 </div>
             </div>
@@ -61,34 +83,42 @@
 </section>
 
 <app-modal #cartModal [width]="'500px'" [height]="'500px'">
-    <div class="modal-body">
+    <div class="modal-body p-4">
         <div class="preview-container">
-            <div class="preview-avatar">
+            <h4 class="mb-4 fw-bold">Обновить фото профиля</h4>
+            <div class="preview-avatar mb-4">
                 <img
-                        [src]="previewImage || customerProfile?.avatarUrl"
-                        alt="avatar"
+                    [src]="previewImage || customerProfile?.avatarUrl || 'assets/images/dashboard_user_img.png'"
+                    alt="avatar"
                 />
                 <button
-                        *ngIf="previewImage"
-                        class="delete-btn"
-                        type="button"
-                        (click)="removeSelectedImage()"
+                    *ngIf="previewImage"
+                    class="delete-btn"
+                    type="button"
+                    (click)="removeSelectedImage()"
                 >
-                    ✖
+                    <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <p class="preview-info">
-                <i>Минимальный размер: 300×300 px<br />Допустимые форматы: JPG, PNG</i>
-            </p>
+            <div class="preview-info mb-4">
+                <p class="text-muted small">
+                    <i class="fas fa-info-circle me-1"></i> Минимальный размер: <strong>300×300 px</strong><br />
+                    Допустимые форматы: <strong>JPG, PNG</strong>
+                </p>
+            </div>
 
-            <label class="upload-btn">
-                <input type="file" accept="image/*" (change)="onFileSelect($event)" hidden />
-                <span>Выбрать фото</span>
-            </label>
+            <div class="d-flex flex-column gap-3">
+                <label class="upload-btn-modern">
+                    <input type="file" accept="image/*" (change)="onFileSelect($event)" hidden />
+                    <span><i class="fas fa-upload me-2"></i> Выбрать фото</span>
+                </label>
 
-            <div *ngIf="previewImage" class="actions">
-                <button type="button" class="common_btn" (click)="confirmUpload()">Сохранить</button>
+                <div *ngIf="previewImage" class="actions-modern">
+                    <button type="button" class="save-btn" (click)="confirmUpload()">
+                        <i class="fas fa-check me-2"></i> Сохранить
+                    </button>
+                </div>
             </div>
         </div>
     </div>

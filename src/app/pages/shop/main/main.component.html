@@ -19,65 +19,70 @@
 
 <section class="shop_page pt_100 xs_pt_80">
     <div class="container">
-        <div class="shop_page_header_area">
-            <div class="row d-flex align-items-center">
-                <div class="col-xl-3 col-lg-4 wow fadeInUp">
-                    <div class="shop_header_search">
-                        <form (submit)="onSearch($event)">
-                            <input type="text"
-                                   placeholder="Поиск..."
-                                   [(ngModel)]="searchQuery"
-                                   name="search" />
-                            <button type="submit"><i class="far fa-search"></i></button>
-                        </form>
-                    </div>
+        <!-- Modern Filter Bar -->
+        <div class="shop_filter_bar">
+            <div class="filter_bar_left">
+                <div class="filter_search_box">
+                    <form (submit)="onSearch($event)">
+                        <i class='bx bx-search'></i>
+                        <input type="text"
+                               placeholder="Поиск товаров..."
+                               [(ngModel)]="searchQuery"
+                               name="search" />
+                    </form>
                 </div>
-                <div class="col-xl-9 col-lg-8 wow fadeInUp">
-                    <div class="shop_page_header">
-                        <p>{{ shownText }}</p>
-                        <div class="filter">
-                            <p>Сортирован по: </p>
-                            <select class="select_js" [(ngModel)]="selectedSort" (change)="onSortChange($event)">
-                                <option value="" selected>По умолчанию</option>
-                                <option value="priceAsc">По цене: дешёвые</option>
-                                <option value="priceDesc">По цене: дорогие</option>
-                                <option value="ratingDesc">По рейтингу</option>
-                                <option value="salesDesc">По популярности</option>
-                            </select>
-                        </div>
-                    </div>
+                <p class="filter_results_text">{{ shownText }}</p>
+            </div>
+            <div class="filter_bar_right">
+                <span class="filter_sort_label">Сортировка:</span>
+                <div class="filter_sort_select">
+                    <select [(ngModel)]="selectedSort" (change)="onSortChange($event)">
+                        <option value="" selected>По умолчанию</option>
+                        <option value="priceAsc">Дешёвые ↑</option>
+                        <option value="priceDesc">Дорогие ↓</option>
+                        <option value="ratingDesc">По рейтингу</option>
+                        <option value="salesDesc">По популярности</option>
+                    </select>
+                    <i class='bx bx-chevron-down'></i>
                 </div>
             </div>
         </div>
         <div class="row">
+
             <div class="col-xl-3 col-lg-4 col-sm-8 col-md-6 order-2 wow fadeInLeft">
                 <div id="sticky_sidebar" class="shop_sidebar">
                     <div class="shop_sidebar_filter shop_sidebar_item">
                         <h3>Фильтр по цене</h3>
 
-                        <div class="price_ranger">
-                            <div class="d-flex flex-column align-items-center gap-2 mb-2">
-                                <input type="number"
+                        <div class="price_range_slider">
+                            <div class="price_labels">
+                                <span>{{ priceMin || 0 }} ₸</span>
+                                <span>{{ priceMax || 100000 }} ₸</span>
+                            </div>
+                            <div class="range_track">
+                                <input type="range"
+                                       class="range_input range_min"
+                                       min="0"
+                                       max="100000"
+                                       step="500"
                                        [(ngModel)]="priceMin"
-                                       placeholder="Min"
-                                       min="0" />
-
-                                <span>–</span>
-
-                                <input type="number"
+                                       (input)="onPriceRangeChange()" />
+                                <input type="range"
+                                       class="range_input range_max"
+                                       min="0"
+                                       max="100000"
+                                       step="500"
                                        [(ngModel)]="priceMax"
-                                       placeholder="Max"
-                                       min="0" />
+                                       (input)="onPriceRangeChange()" />
                             </div>
-
-                            <div class="minicart_btn_area">
-                                <button class="common_btn w-100" (click)="applyPriceFilter()">
-                                    Применять
-                                    <span></span>
-                                </button>
-                            </div>
+                            <button class="price_apply_btn" (click)="applyPriceFilter()">
+                                <i class='bx bx-filter-alt'></i>
+                                Применить
+                            </button>
                         </div>
+
                     </div>
+
                     <div class="shop_sidebar_category shop_sidebar_item">
                         <h3>Категории</h3>
 
@@ -140,32 +145,21 @@
                 </div>
             </div>
             <div class="col-xl-9 order-lg-2 col-lg-8 xs_mb_50 shop_mb_margin">
-                <div class="row" *ngIf="products && products.length > 0; else noProducts">
-                    <div *ngFor="let product of products" class="col-xl-4 col-sm-6 wow fadeInUp">
-                        <div class="single_product">
-                            <div class="single_product_img">
-                                <img [src]="product?.mainImage" alt="Product" class="img_fluid w-100">
-                                <ul>
-                                    <li><a [routerLink]="['/products', product.slug]"><i class="far fa-eye"></i></a></li>
-                                    <li style="margin: 0 !important; padding: 0 !important"><a
-                                            class="love"
-                                            href="#"
-                                            [class.active]="isFavorite"
-                                            (click)="toggleFavorite($event, product.id)"
-                                    >
-                                        <i class="far fa-heart"></i>
-                                    </a></li>
-                                </ul>
-                            </div>
-                            <div class="single_product_text">
-                                <a class="title" [routerLink]="['/products', product.slug]">{{ product?.title }}</a>
-                                <p>{{ product?.finalPrice }} ₸<del *ngIf="product?.finalPrice != product?.price">{{ product?.price }} ₸</del> </p>
-                                <a class="cart_btn" style="cursor: pointer" (click)="openCartModal(product);"><i class="far fa-shopping-basket"></i> В корзину
-                                    <span></span></a>
-                            </div>
-                        </div>
+                <div class="row g-4" *ngIf="products && products.length > 0; else noProducts">
+                    <div *ngFor="let product of products" class="col-xl-4 col-md-6">
+                        <app-product-card
+                            [product]="product"
+                            [isFavorite]="isFavorite(product.id)"
+                            [cartQuantity]="cartMap.get(product.id) || 0"
+                            (addToCart)="addToCartFromCard($event)"
+                            (toggleFavorite)="onToggleFavorite($event)"
+                            (changeQuantity)="onQuantityChangeFromCard($event)">
+                        </app-product-card>
                     </div>
                 </div>
+
+
+
                 <ng-template #noProducts>
                     <div class="text-center py-5 wow fadeInUp">
                         <h4>Товары не найдены.</h4>

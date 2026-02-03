@@ -1,107 +1,154 @@
-<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
-  <div class="breadcrumb_overlay">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="breadcrumb_text wow fadeInUp">
-            <h1>Контакты</h1>
-            <ul>
-              <li><a href="contact.html#"><i class="fal fa-home-lg"></i> Главная</a></li>
-              <li><a href="contact.html#">Контакты</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<app-page-breadcrumb pageTitle="Контакты"></app-page-breadcrumb>
 
-<section class="contact pt_75 xs_pt_55">
-  <div class="container">
-    <div class="row">
-      <div class="col-xl-3 col-sm-6 col-lg-4 wow fadeInUp">
-        <div class="contact_info">
-                        <span>
-                            <img src="assets/images/contact_icon_1.png" alt="contact" class="img-fluid w-100">
-                        </span>
-          <h3> Адрес</h3>
-          <p>Жандосова 55, Алматы, Казахстан</p>
+<section class="contacts_modern_section pt_80 pb_80">
+    <div class="container">
+        <!-- Top Info Cards: Glassmorphism Style -->
+        <div class="row info_cards_grid">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="contact_fancy_card animate__animated animate__fadeInUp">
+                    <div class="card_icon_wrapper">
+                        <i class='bx bx-map'></i>
+                    </div>
+                    <div class="card_content">
+                        <h3>Наш офис</h3>
+                        <p>Жандосова 55, Алматы<br>Республика Казахстан</p>
+                    </div>
+                    <div class="card_glow"></div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="contact_fancy_card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="card_icon_wrapper phone">
+                        <i class='bx bx-phone'></i>
+                    </div>
+                    <div class="card_content">
+                        <h3>Свяжитесь с нами</h3>
+                        <a href="tel:+77753636245">+7 (775) 363-62-45</a>
+                        <a href="tel:+77711611117">+7 (771) 161-11-17</a>
+                    </div>
+                    <div class="card_glow"></div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="contact_fancy_card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card_icon_wrapper mail">
+                        <i class='bx bx-envelope'></i>
+                    </div>
+                    <div class="card_content">
+                        <h3>Электронная почта</h3>
+                        <a href="mailto:help@agro.kz">help@agro.kz</a>
+                        <a href="mailto:help-freshmat@gmail.com">help-freshmat@gmail.com</a>
+                    </div>
+                    <div class="card_glow"></div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="contact_fancy_card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="card_icon_wrapper globe">
+                        <i class='bx bx-globe'></i>
+                    </div>
+                    <div class="card_content">
+                        <h3>Наши ресурсы</h3>
+                        <a href="https://freshmat.kz" target="_blank">freshmat.kz</a>
+                        <a href="https://agrokaz.kz" target="_blank">agrokaz.kz</a>
+                    </div>
+                    <div class="card_glow"></div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="col-xl-3 col-sm-6 col-lg-4 wow fadeInUp">
-        <div class="contact_info">
-                        <span>
-                            <img src="assets/images/contact_icon_2.png" alt="contact" class="img-fluid w-100">
-                        </span>
-          <h3>Номер телефона</h3>
-          <a href="callto:01234567895">+7 775 363 6245</a>
-          <a href="callto:01234567895">+7 771 161 1117</a>
+
+        <!-- Main Content: Form & Image/Text -->
+        <div class="row mt_60 align-items-center">
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="contact_visual_block animate__animated animate__fadeInLeft">
+                    <div class="visual_badge">
+                        <span class="pulse"></span>
+                        Мы на связи 24/7
+                    </div>
+                    <h2 class="visual_title">Есть вопросы? <br><span>Давайте обсудим!</span></h2>
+                    <p class="visual_desc">
+                        Наша команда экспертов всегда готова помочь вам с выбором свежих продуктов или вопросами сотрудничества. 
+                        Напишите нам, и мы ответим в течение 15 минут.
+                    </p>
+                    <div class="visual_stats">
+                        <div class="stat_item">
+                            <span class="stat_num">10k+</span>
+                            <span class="stat_label">Клиентов</span>
+                        </div>
+                        <div class="stat_separator"></div>
+                        <div class="stat_item">
+                            <span class="stat_num">15м</span>
+                            <span class="stat_label">Отклик</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="contact_form_wrapper animate__animated animate__fadeInRight">
+                    <div class="form_header">
+                        <h3>Напишите нам</h3>
+                        <p>Заполните форму, и наш менеджер свяжется с вами</p>
+                    </div>
+                    
+                    <form class="modern_contact_form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="modern_input_float">
+                                    <input type="text" placeholder=" " id="c_name">
+                                    <label for="c_name">Ваше имя</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="modern_input_float">
+                                    <input type="email" placeholder=" " id="c_email">
+                                    <label for="c_email">Эл. почта</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <div class="modern_input_float">
+                                    <input type="text" placeholder=" " id="c_subject">
+                                    <label for="c_subject">Тема сообщения</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mb-4">
+                                <div class="modern_input_float">
+                                    <textarea rows="4" placeholder=" " id="c_msg"></textarea>
+                                    <label for="c_msg">Ваше сообщение</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="premium_submit_btn">
+                                    <span>Отправить сообщение</span>
+                                    <i class='bx bx-paper-plane'></i>
+                                    <div class="btn_shine"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="col-xl-3 col-sm-6 col-lg-4 wow fadeInUp">
-        <div class="contact_info">
-                        <span>
-                            <img src="assets/images/contact_icon_3.png" alt="contact" class="img-fluid w-100">
-                        </span>
-          <h3>Адрес эл. почты</h3>
-          <a href="mailto:example@gmail.com">agro-kz&#64;gmail.com</a>
-          <a href="mailto:jhondeo@gmail.com">help&#64;agro.kz</a>
+
+        <!-- Google Map -->
+        <div class="row mt_100 mb_60 wow fadeInUp">
+            <div class="col-12">
+                <div class="map_container_fancy">
+                    <div class="map_overlay_hint">
+                        <i class='bx bx-navigation'></i>
+                        Нажмите, чтобы проложить маршрут
+                    </div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2907.7627357037727!2d76.8687049765843!3d43.21446558069578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883685804a93795%3A0x38849e5598fa1531!2z0J3QsNGA0YXQvtC3!5e0!3m2!1sru!2skz!4v1759908637929!5m2!1sru!2skz"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="col-xl-3 col-sm-6 col-lg-4 wow fadeInUp d-lg-none d-xl-block">
-        <div class="contact_info">
-                        <span>
-                            <img src="assets/images/contact_icon_4.png" alt="contact" class="img-fluid w-100">
-                        </span>
-          <h3>Адрес веб-сайта</h3>
-          <a href="https://www.themefax.com/">agrokaz.kz</a>
-          <a href="https://www.themefax.com/">freshmat.kz</a>
-        </div>
-      </div>
     </div>
-    <div class="row mt_50">
-      <div class="col-lg-4 wow fadeInLeft d-none d-lg-block">
-        <div class="contact_img">
-          <img src="assets/images/contact_img.jpg" alt="contact" class="img-fluid w-100">
-        </div>
-      </div>
-      <div class="col-lg-8 wow fadeInRight">
-        <div class="contact_form">
-          <h3>Связаться для получения услуг</h3>
-          <div class="row">
-            <div class="col-md-6">
-              <input type="text" placeholder="Ваше имя">
-            </div>
-            <div class="col-md-6">
-              <input type="email" placeholder="Эл. адрес">
-            </div>
-            <div class="col-md-6">
-              <input type="text" placeholder="Номер телефона">
-            </div>
-            <div class="col-md-6">
-              <input type="text" placeholder="Тема">
-            </div>
-            <div class="col-xl-12">
-              <textarea rows="6" placeholder="Напишите сообщение"></textarea>
-              <button type="submit" class="common_btn">Отправить сообщение<span></span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row mt_100 wow fadeInUp xs_mt_80">
-      <div class="col-12">
-        <div class="contact_map">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2907.7627357037727!2d76.8687049765843!3d43.21446558069578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883685804a93795%3A0x38849e5598fa1531!2z0J3QsNGA0YXQvtC3!5e0!3m2!1sru!2skz!4v1759908637929!5m2!1sru!2skz"
-                  width="600"
-                  height="450"
-                  style="border:0;"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>

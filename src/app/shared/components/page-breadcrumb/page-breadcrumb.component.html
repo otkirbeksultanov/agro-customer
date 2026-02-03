@@ -1,0 +1,31 @@
+<section class="page_breadcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb_container">
+                    <div class="breadcrumb_info">
+                        <h1 class="breadcrumb_title">{{ title }}</h1>
+                    </div>
+                    <nav class="modern_breadcrumb_nav" aria-label="breadcrumb">
+                        <ul class="breadcrumb_list">
+                            <li *ngFor="let link of links; let last = last" class="breadcrumb_item" [class.active]="last">
+                                <ng-container *ngIf="!last && link.url; else lastOrNoUrl">
+                                    <a [routerLink]="link.url">
+                                        <i *ngIf="link.icon" [class]="'bx ' + link.icon.replace('fal', '').replace('fas', '').replace('fa-', 'bx-').trim()"></i>
+                                        {{ link.label }}
+                                    </a>
+                                </ng-container>
+                                <ng-template #lastOrNoUrl>
+                                    <span class="breadcrumb_label_active">
+                                        <i *ngIf="link.icon" [class]="'bx ' + link.icon.replace('fal', '').replace('fas', '').replace('fa-', 'bx-').trim()"></i>
+                                        {{ link.label }}
+                                    </span>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

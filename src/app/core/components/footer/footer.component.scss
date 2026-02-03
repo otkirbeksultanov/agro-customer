@@ -1,0 +1,87 @@
+.footer_features_modern {
+    background: #111827; // Deep dark background
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    top: -80px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top right, rgba(43, 158, 77, 0.1), transparent 70%);
+        pointer-events: none;
+    }
+}
+
+.f_feature_item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+    transition: all 0.3s ease;
+
+    &:hover {
+        .f_feature_icon {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(43, 158, 77, 0.2);
+            color: #2b9e4d;
+        }
+        
+        .f_feature_text h3 {
+            color: #2b9e4d;
+        }
+    }
+}
+
+.f_feature_icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #94a3b8;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    &.delivery { color: #2b9e4d; background: rgba(43, 158, 77, 0.1); }
+    &.trust { color: #3b82f6; background: rgba(59, 130, 246, 0.1); }
+    &.support { color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+    &.return { color: #8b5cf6; background: rgba(139, 92, 246, 0.1); }
+}
+
+.f_feature_text {
+    h3 {
+        color: #f8fafc;
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+        transition: color 0.3s;
+    }
+
+    p {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+        font-weight: 500;
+    }
+}
+
+// Ensure the main footer background matches the theme if needed
+:host {
+    footer {
+        background: #0f172a !important;
+    }
+    .footer_overlay {
+        background: rgba(15, 23, 42, 0.98) !important;
+    }
+}

@@ -212,6 +212,10 @@
   transition: transform 0.3s ease;
 }
 
+.view-details-btn span {
+  color: white;
+}
+
 .view-details-btn:hover svg {
   transform: translateX(4px);
 }

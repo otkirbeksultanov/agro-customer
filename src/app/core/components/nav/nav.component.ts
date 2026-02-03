@@ -1,5 +1,5 @@
 import {Component, ElementRef, HostListener, OnInit} from '@angular/core';
-import {Router, RouterLink} from "@angular/router";
+import {Router, RouterLink, RouterLinkActive} from "@angular/router";
 import {AuthService} from "../../services/auth.service";
 import {NgForOf, NgIf, NgTemplateOutlet} from "@angular/common";
 import {CustomerService} from "../../services/customer.service";
@@ -11,6 +11,7 @@ import {CategoryService} from "../../services/category.service";
     selector: 'app-nav',
     imports: [
         RouterLink,
+        RouterLinkActive,
         NgIf,
         NgForOf,
         NgTemplateOutlet,
@@ -97,7 +98,21 @@ export class NavComponent implements OnInit {
         }
     }
 
+    updateQuantity(productId: number, quantity: number) {
+        if (quantity <= 0) {
+            this.removeItemFromCart(productId);
+            return;
+        }
+        this.cartService.updateQuantity(productId, quantity).subscribe({
+            next: () => {
+                // Subscription handles the rest
+            },
+            error: (err) => console.error(err)
+        });
+    }
+
     removeItemFromCart(id: number) {
+
         this.cartService.removeItem(id).subscribe({
             next: () => {
                 this.getCartCount();

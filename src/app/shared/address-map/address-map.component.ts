@@ -1,6 +1,20 @@
-import { Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation, AfterViewInit } from '@angular/core';
+import * as L from 'leaflet';
 
-declare const L: any;
+// Fix for default marker icons in Leaflet
+const iconRetinaUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png';
+const iconUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png';
+const shadowUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png';
+
+(L.Marker.prototype as any).options.icon = L.icon({
+  iconRetinaUrl,
+  iconUrl,
+  shadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+});
 
 @Component({
   selector: 'app-address-map',
@@ -8,14 +22,13 @@ declare const L: any;
   styleUrls: ['./address-map.component.css'],
   encapsulation: ViewEncapsulation.None
 })
-export class AddressMapComponent implements OnInit, OnDestroy {
+export class AddressMapComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef;
   
-  map: any;
+  map: L.Map | null = null;
   addressLabel = 'Определяем адрес...';
   isDragging = false;
   private geocodeTimeout: any = null;
-  private waitInterval: any = null;
   private resizeObserver: any = null;
 
   @Output() addressSelected = new EventEmitter<
@@ -38,23 +51,25 @@ export class AddressMapComponent implements OnInit, OnDestroy {
   constructor(private zone: NgZone) {}
 
   ngOnInit(): void {
-    this.waitInterval = setInterval(() => {
-      if ((window as any).L) {
-        clearInterval(this.waitInterval);
-        this.initMap();
-        this.setupResizeObserver();
-      }
-    }, 200);
+    // OnInit is too early for DOM manipulation usually, but we can set up non-DOM things here
+  }
+
+  ngAfterViewInit(): void {
+    // Wait a tiny bit for animations/modal to settle
+    setTimeout(() => {
+      this.initMap();
+      this.setupResizeObserver();
+    }, 100);
   }
 
   ngOnDestroy(): void {
-    clearInterval(this.waitInterval);
     clearTimeout(this.geocodeTimeout);
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
     if (this.map) {
       this.map.remove();
+      this.map = null;
     }
   }
 
@@ -72,7 +87,12 @@ export class AddressMapComponent implements OnInit, OnDestroy {
   }
 
   private initMap(): void {
-    const initialCenter: [number, number] = [43.238949, 76.889709];
+    if (this.map) return;
+
+    const container = this.mapContainer.nativeElement;
+    console.log("Map container height:", container.offsetHeight);
+
+    const initialCenter: L.LatLngExpression = [43.238949, 76.889709];
 
     this.map = L.map(this.mapContainer.nativeElement, {
       center: initialCenter,
@@ -80,12 +100,23 @@ export class AddressMapComponent implements OnInit, OnDestroy {
       zoomControl: false
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(this.map);
 
+    // Add marker to initial center to help verify visibility
+    L.marker(initialCenter).addTo(this.map);
+    console.log("Marker added at initial center");
+
+    // Initial invalidation to ensure tiles load correctly in modal
+    setTimeout(() => {
+        if (this.map) {
+          this.map.invalidateSize();
+        }
+    }, 10);
+
     // Multiple invalidations to catch different stages of modal opening
-    [100, 300, 500, 1000].forEach(delay => {
+    [300, 600, 1000, 2000].forEach(delay => {
       setTimeout(() => {
         if (this.map) {
           this.map.invalidateSize();

@@ -2,11 +2,11 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { KeycloakProfile } from "keycloak-js";
 import { AuthService } from "../../core/services/auth.service";
-import { ImageCroppedEvent, ImageCropperComponent } from 'ngx-image-cropper';
 import { FormsModule } from "@angular/forms";
 import { CustomerService } from "../../core/services/customer.service";
 import { NgIf } from "@angular/common";
 import { ModalComponent } from "../../shared/modal/modal.component";
+import { PageBreadcrumbComponent } from '../../shared/components/page-breadcrumb/page-breadcrumb.component';
 
 @Component({
     selector: 'app-customer-dashboard',
@@ -16,7 +16,8 @@ import { ModalComponent } from "../../shared/modal/modal.component";
         RouterLinkActive,
         FormsModule,
         NgIf,
-        ModalComponent
+        ModalComponent,
+        PageBreadcrumbComponent
     ],
     templateUrl: './customer-dashboard.component.html',
     styleUrl: './customer-dashboard.component.css'

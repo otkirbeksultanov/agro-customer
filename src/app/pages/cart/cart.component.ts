@@ -2,17 +2,19 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {RouterLink} from "@angular/router";
 import {AuthService} from "../../core/services/auth.service";
 import {CartService} from "../../core/services/cart.service";
-import {NgClass, NgForOf, NgIf} from "@angular/common";
+import {CommonModule} from "@angular/common";
 import {OrderService} from "../../core/services/order.service";
 import {ModalComponent} from "../../shared/modal/modal.component";
+import {PageBreadcrumbComponent} from "../../shared/components/page-breadcrumb/page-breadcrumb.component";
 
 @Component({
   selector: 'app-cart',
+  standalone: true,
   imports: [
     RouterLink,
-    NgForOf,
-    NgClass,
-    ModalComponent
+    CommonModule,
+    ModalComponent,
+    PageBreadcrumbComponent
   ],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css'
@@ -26,9 +28,9 @@ export class CartComponent implements OnInit {
   showOutOfStockWarning = false;
 
   constructor(
-      private authService: AuthService,
-      private orderService: OrderService,
-      private cartService: CartService) {
+      public authService: AuthService,
+      public orderService: OrderService,
+      public cartService: CartService) {
   }
 
   ngOnInit() {

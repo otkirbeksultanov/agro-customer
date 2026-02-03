@@ -49,7 +49,9 @@
     "swiper": "^11.2.10",
     "tailwindcss": "^4.1.11",
     "tslib": "^2.3.0",
-    "zone.js": "~0.15.0"
+    "zone.js": "~0.15.0",
+    "@types/leaflet": "^1.9.21",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@angular/build": "^20.0.5",

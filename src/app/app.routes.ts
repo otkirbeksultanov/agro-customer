@@ -28,5 +28,6 @@ export const routes: Routes = [
   { path: 'partnership', loadComponent: () => import('./pages/partnership/partnership.component').then(m => m.PartnershipComponent) },
   { path: 'partnership-form-main', canActivate: [authGuard], loadComponent: () => import('./pages/partnership-step-form/partnership-step-1/partnership-step-1.component').then((m => m.PartnershipStep1Component)) },
   { path: 'partnership-form-legal', canActivate: [authGuard, partnershipStepGuard], data: { step: 2 }, loadComponent: () => import('./pages/partnership-step-form/partnership-step-2/partnership-step-2.component').then((m => m.PartnershipStep2Component)) },
-  { path: 'partnership-form-documents', canActivate: [authGuard, partnershipStepGuard], data: { step: 3 }, loadComponent: () => import('./pages/partnership-step-form/partnership-step-3/partnership-step-3.component').then((m => m.PartnershipStep3Component)) }
+  { path: 'partnership-form-documents', canActivate: [authGuard, partnershipStepGuard], data: { step: 3 }, loadComponent: () => import('./pages/partnership-step-form/partnership-step-3/partnership-step-3.component').then((m => m.PartnershipStep3Component)) },
+  { path: 'success', canActivate: [authGuard], loadComponent: () => import('./pages/partnership-step-form/partnership-success/partnership-success.component').then(m => m.PartnershipSuccessComponent) }
 ];

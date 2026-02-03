@@ -42,7 +42,7 @@ export class ProductService {
         }
 
         return this.api.get<PageResponse<ProductListResponse>>(
-            `/products/published?${params.toString()}`
+            `products/published?${params.toString()}`
         );
     }
 

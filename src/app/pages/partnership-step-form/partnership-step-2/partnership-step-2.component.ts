@@ -61,6 +61,11 @@ export class PartnershipStep2Component implements OnInit, OnDestroy {
     this.router.navigate(['/partnership-form-main']);
   }
 
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.form.get(fieldName);
+    return !!(field && field.invalid && (field.dirty || field.touched));
+  }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();

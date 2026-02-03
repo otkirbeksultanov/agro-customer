@@ -1,7 +1,7 @@
 import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, RouterLink} from "@angular/router";
 import {ProductService} from "../../../core/services/product.service";
-import {CurrencyPipe, NgForOf, NgIf} from "@angular/common";
+import {CurrencyPipe, CommonModule} from "@angular/common";
 import {ProductDetail} from "../../../models/ProductDetail";
 import {FormsModule} from "@angular/forms";
 import {UnitType} from "../../../models/UnitType";
@@ -15,21 +15,23 @@ import {TimeAgoPipe} from "../../../shared/time-ago/time-ago.pipe";
 import {AuthService} from "../../../core/services/auth.service";
 import {CartService} from "../../../core/services/cart.service";
 import {KeycloakService} from "keycloak-angular";
+import {PageBreadcrumbComponent} from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
 
 @Component({
   selector: 'app-details',
   imports: [
-    NgForOf,
+    CommonModule,
     FormsModule,
     CurrencyPipe,
     RouterLink,
-    NgIf,
     CanDirective,
     TimeAgoPipe,
+    PageBreadcrumbComponent
   ],
   templateUrl: './details.component.html',
   styleUrl: './details.component.css'
 })
+
 export class DetailsComponent implements OnInit, OnDestroy {
 
   authorized: any;

@@ -1,0 +1,85 @@
+<div class="product_card">
+    <!-- Discount Badge -->
+    <div class="product_badge" *ngIf="hasDiscount">
+        <span>-{{ discountPercent }}%</span>
+    </div>
+    
+    <!-- Favorite Button -->
+    <button class="product_favorite" [class.active]="isFavorite" (click)="onToggleFavorite($event)">
+        <i class='bx' [class.bxs-heart]="isFavorite" [class.bx-heart]="!isFavorite"></i>
+    </button>
+    
+    <!-- Image -->
+    <a [routerLink]="['/products', product.slug]" class="product_image">
+        <img [src]="product?.mainImage" [alt]="product?.title">
+        <!-- Quantity Overlay -->
+        <div class="product_quantity_overlay" *ngIf="cartQuantity > 0">
+            <span>{{ cartQuantity }}</span>
+        </div>
+    </a>
+    
+    <!-- Body -->
+    <div class="product_body">
+        <!-- Farm Info -->
+        <a class="product_farm" *ngIf="product?.farmName">
+            <i class='bx bx-store-alt'></i>
+            {{ product.farmName }}
+        </a>
+        
+        <!-- Title -->
+        <a [routerLink]="['/products', product.slug]" class="product_title">
+            {{ product?.title }}
+        </a>
+        
+        <!-- Rating -->
+        <div class="product_rating">
+            <ng-container *ngIf="product?.averageRating && product.averageRating > 0; else noRating">
+                <div class="stars">
+                    <ng-container *ngFor="let star of getStars(product.averageRating)">
+                        <i *ngIf="star === 'full'" class='bx bxs-star'></i>
+                        <i *ngIf="star === 'half'" class='bx bxs-star-half'></i>
+                        <i *ngIf="star === 'empty'" class='bx bx-star'></i>
+                    </ng-container>
+                </div>
+                <span class="rating_value">{{ product.averageRating | number:'1.1-1' }}</span>
+            </ng-container>
+            <ng-template #noRating>
+                <span class="no_rating">Нет оценки</span>
+            </ng-template>
+        </div>
+        
+        <!-- Price -->
+        <div class="product_price" *ngIf="product">
+            <span class="current_price">{{ (product.finalPrice || 0) | number }} ₸</span>
+            <span class="old_price" *ngIf="hasDiscount">{{ (product.price || 0) | number }} ₸</span>
+        </div>
+        
+        <!-- Footer -->
+        <div class="product_footer">
+            <ng-container *ngIf="cartQuantity === 0; else quantitySelector">
+                <div class="product_footer_left"></div>
+                <button class="product_cart_btn" (click)="onAddToCart($event)">
+                    <i class='bx bx-shopping-bag'></i>
+                </button>
+            </ng-container>
+            
+            <ng-template #quantitySelector>
+                <div class="product_quantity_selector">
+                    <button class="qty_btn decrease" (click)="onDecrease($event)">
+                        <i class='bx bx-minus'></i>
+                    </button>
+                    <div class="qty_info">
+                        <span class="qty_count">{{ cartQuantity }}</span>
+                        <span class="qty_price">{{ product.finalPrice * cartQuantity | number }} ₸</span>
+                    </div>
+                    <button class="qty_btn increase" (click)="onIncrease($event)">
+                        <i class='bx bx-plus'></i>
+                    </button>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>
+
+
+

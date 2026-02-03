@@ -1,0 +1,196 @@
+/* SHARED PREMIUM PARTNERSHIP FORM STYLES */
+
+:host {
+    display: block;
+}
+
+.partnership_form_container {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+}
+
+.step_header {
+    margin-bottom: 35px;
+}
+
+.step_title {
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.step_subtitle {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Progress Bar */
+.form_progress_wrapper {
+    margin-bottom: 40px;
+}
+
+.progress_custom {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress_bar_fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2b9e4d, #4ade80);
+    transition: width 0.6s ease;
+}
+
+/* Modern Input Fields */
+.modern_field {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.modern_field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.input_wrapper {
+    position: relative;
+}
+
+.input_wrapper i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.modern_field input, 
+.modern_field select, 
+.modern_field textarea {
+    width: 100%;
+    padding: 14px 18px 14px 48px;
+    background: #f8fafc;
+    border: 2px solid #f1f5f9;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #1e293b;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern_field input:focus,
+.modern_field select:focus {
+    background: #ffffff;
+    border-color: #2b9e4d;
+    box-shadow: 0 0 0 4px rgba(43, 158, 77, 0.1);
+    outline: none;
+}
+
+.modern_field input:focus + i,
+.modern_field select:focus + i {
+    color: #2b9e4d;
+}
+
+.modern_field input::placeholder {
+    color: #cbd5e1;
+}
+
+/* Validation */
+.field_error {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.input_invalid {
+    border-color: #fee2e2 !important;
+    background: #fffafa !important;
+}
+
+.input_invalid:focus {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Footer & Buttons */
+.form_footer_custom {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    gap: 15px;
+}
+
+.btn_back {
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 14px;
+    padding: 14px 25px;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn_back:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.btn_next {
+    flex: 1;
+    background: #2b9e4d;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 14px 25px;
+    font-weight: 700;
+    transition: all 0.3s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 20px rgba(43, 158, 77, 0.2);
+}
+
+.btn_next:hover {
+    background: #238541;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(43, 158, 77, 0.3);
+}
+
+.btn_next:disabled {
+    background: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate_fade_up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
