@@ -1,20 +1,5 @@
-<section class="page_breadcrumb" style="background: url(assets/images/breadcrumb_bg.jpg);">
-    <div class="breadcrumb_overlay">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="breadcrumb_text wow fadeInUp">
-                        <h1>О нас</h1>
-                        <ul>
-                            <li><a [routerLink]="['/']"><i class="fal fa-home-lg"></i> Главная</a></li>
-                            <li><a [routerLink]="['/about']">О нас</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<app-page-breadcrumb [title]="'О нас'" [links]="[{label: 'Главная', url: '/'}, {label: 'О нас'}]">
+</app-page-breadcrumb>
 
 <section class="about pt_100 xs_pt_80">
     <div class="container">
@@ -24,7 +9,8 @@
                     <div class="img">
                         <img src="assets/images/about_img.jpg" alt="about" class="img-fluid w-100">
                     </div>
-                    <p>“Лучшая еда — это та, что прошла кратчайший путь от земли до вашего стола.” <span>Аман Жангазиев</span></p>
+                    <p>“Лучшая еда — это та, что прошла кратчайший путь от земли до вашего стола.” <span>Аман
+                            Жангазиев</span></p>
                 </div>
             </div>
             <div class="col-xl-6 col-lg-6 wow fadeInRight">
@@ -59,7 +45,7 @@
 </section>
 
 <section class="why_choose mt_100 xs_mt_80 pt_95 xs_pt_75 pb_100 xs_pb_80"
-         style="background: url(assets/images/why_choose_bg.jpg);">
+    style="background: url(assets/images/why_choose_bg.jpg);">
     <div class="container">
         <div class="row">
             <div class="col-xl-5 m-auto">
@@ -73,34 +59,39 @@
             <div class="col-xl-4 col-md-6 col-lg-4 wow fadeInUp">
                 <div class="why_choose_item">
                     <h2>
-                            <span>
-                                <img src="assets/images/why_choose_icon_1.png" alt="why choose" class="img-fluid w-100">
-                            </span>
+                        <span>
+                            <img src="assets/images/why_choose_icon_1.png" alt="why choose" class="img-fluid w-100">
+                        </span>
                         Гарантия свежести
                     </h2>
-                    <p>Мы используем гибридную логистику и специальные ПВЗ с холодильными камерами. Это гарантирует, что скоропортящиеся продукты сохранят вкус и свежесть на пути от фермы до вашего дома.</p>
+                    <p>Мы используем гибридную логистику и специальные ПВЗ с холодильными камерами. Это гарантирует, что
+                        скоропортящиеся продукты сохранят вкус и свежесть на пути от фермы до вашего дома.</p>
                 </div>
             </div>
             <div class="col-xl-4 col-md-6 col-lg-4 wow fadeInUp">
                 <div class="why_choose_item">
                     <h2>
-                            <span>
-                                <img src="assets/images/why_choose_icon_2.png" alt="why choose" class="img-fluid w-100">
-                            </span>
+                        <span>
+                            <img src="assets/images/why_choose_icon_2.png" alt="why choose" class="img-fluid w-100">
+                        </span>
                         Проверенные партнеры
                     </h2>
-                    <p>Каждый Продавец на Freshmat проходит тщательную проверку и подтверждает происхождение своей продукции. Вы покупаете напрямую у надежных местных хозяйств Казахстана, исключая посредников и риски подделок.</p>
+                    <p>Каждый Продавец на Freshmat проходит тщательную проверку и подтверждает происхождение своей
+                        продукции. Вы покупаете напрямую у надежных местных хозяйств Казахстана, исключая посредников и
+                        риски подделок.</p>
                 </div>
             </div>
             <div class="col-xl-4 col-md-6 col-lg-4 wow fadeInUp">
                 <div class="why_choose_item">
                     <h2>
-                            <span>
-                                <img src="assets/images/why_choose_icon_3.png" alt="why choose" class="img-fluid w-100">
-                            </span>
+                        <span>
+                            <img src="assets/images/why_choose_icon_3.png" alt="why choose" class="img-fluid w-100">
+                        </span>
                         Выбор и доступность
                     </h2>
-                    <p>Заказывайте свежие овощи, натуральные молочные продукты, мясо и бакалею от разных поставщиков в одну корзину. Мы консолидируем ваши заказы и предлагаем гибкие способы получения (Самовывоз, Доставка, ПВЗ).</p>
+                    <p>Заказывайте свежие овощи, натуральные молочные продукты, мясо и бакалею от разных поставщиков в
+                        одну корзину. Мы консолидируем ваши заказы и предлагаем гибкие способы получения (Самовывоз,
+                        Доставка, ПВЗ).</p>
                 </div>
             </div>
         </div>
@@ -161,28 +152,28 @@
                                 <img src="assets/images/counter_icon_1.png" alt="counter" class="img-fluid w-100">
                             </div>
                             <h2><span class="counter">950</span>+</h2>
-                            <p>Happy customers</p>
+                            <p>Счастливые клиенты</p>
                         </li>
                         <li>
                             <div class="icon">
                                 <img src="assets/images/counter_icon_2.png" alt="counter" class="img-fluid w-100">
                             </div>
                             <h2><span class="counter">350</span>+</h2>
-                            <p>Expert farmers</p>
+                            <p>Опытные фермеры</p>
                         </li>
                         <li>
                             <div class="icon">
                                 <img src="assets/images/counter_icon_3.png" alt="counter" class="img-fluid w-100">
                             </div>
                             <h2><span class="counter">35</span>+</h2>
-                            <p>Award Wining</p>
+                            <p>Награда</p>
                         </li>
                         <li>
                             <div class="icon">
                                 <img src="assets/images/counter_icon_4.png" alt="counter" class="img-fluid w-100">
                             </div>
                             <h2><span class="counter">4.9</span></h2>
-                            <p>Avarage Rating</p>
+                            <p>Средний рейтинг</p>
                         </li>
                     </ul>
                 </div>
@@ -196,104 +187,30 @@
         <div class="row">
             <div class="col-xl-5 m-auto wow fadeInUp">
                 <div class="section_heading mb_50">
-                    <h4>Testimonials</h4>
-                    <h2>What Our Customer Say</h2>
+                    <h4>Отзывы</h4>
+                    <h2>Что говорят наши клиенты</h2>
                 </div>
             </div>
         </div>
         <div class="row testi_slider">
-            <div class="col-xl-4 wow fadeInUp">
-                <div class="testimonial_item">
+            <div class="col-xl-6 col-lg-6 wow fadeInUp mb-4" *ngFor="let testimonial of testimonials">
+                <div class="testimonial_item h-100">
                     <p class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <span>5.0</span>
+                        <ng-container *ngFor="let s of [1,2,3,4,5]; let i = index">
+                            <i class='bx' [class.bxs-star]="testimonial.rating >= i + 1"
+                                [class.bxs-star-half]="testimonial.rating > i && testimonial.rating < i + 1"
+                                [class.bx-star]="testimonial.rating <= i"></i>
+                        </ng-container>
+                        <span>{{ testimonial.rating }}</span>
                     </p>
-                    <p class="review_text">Adipiscng bibendum est ultricies integr quis. it’s Tortor at risus
-                        viverra adipiscing. Nulla facili mor tempus iaculis urna id volutpat lacus. Hac habi tasse
-                        platea dictumst quisque</p>
+                    <p class="review_text">{{ testimonial.comment }}</p>
                     <div class="testimonial_footer">
                         <div class="img">
-                            <img src="assets/images/testimonial_img_1.jpg" alt="testimonial" class="img-fluid w-100">
+                            <img [src]="testimonial.image" alt="testimonial" class="img-fluid w-100">
                         </div>
                         <div class="text">
-                            <h3>Bartholomew</h3>
-                            <p>Customer</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 wow fadeInUp">
-                <div class="testimonial_item">
-                    <p class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
-                        <span>4.5</span>
-                    </p>
-                    <p class="review_text">Adipiscng bibendum est ultricies integr quis. it’s Tortor at risus
-                        viverra adipiscing. Nulla facili mor tempus iaculis urna id volutpat lacus. Hac habi tasse
-                        platea dictumst quisque</p>
-                    <div class="testimonial_footer">
-                        <div class="img">
-                            <img src="assets/images/testimonial_img_2.jpg" alt="testimonial" class="img-fluid w-100">
-                        </div>
-                        <div class="text">
-                            <h3>Nigel Nigel</h3>
-                            <p>Customer</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 wow fadeInUp">
-                <div class="testimonial_item">
-                    <p class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
-                        <i class="far fa-star"></i>
-                        <span>3.5</span>
-                    </p>
-                    <p class="review_text">Adipiscng bibendum est ultricies integr quis. it’s Tortor at risus
-                        viverra adipiscing. Nulla facili mor tempus iaculis urna id volutpat lacus. Hac habi tasse
-                        platea dictumst quisque</p>
-                    <div class="testimonial_footer">
-                        <div class="img">
-                            <img src="assets/images/testimonial_img_3.jpg" alt="testimonial" class="img-fluid w-100">
-                        </div>
-                        <div class="text">
-                            <h3>Robert Deni</h3>
-                            <p>Customer</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 wow fadeInUp">
-                <div class="testimonial_item">
-                    <p class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
-                        <span>4.5</span>
-                    </p>
-                    <p class="review_text">Adipiscng bibendum est ultricies integr quis. it’s Tortor at risus
-                        viverra adipiscing. Nulla facili mor tempus iaculis urna id volutpat lacus. Hac habi tasse
-                        platea dictumst quisque</p>
-                    <div class="testimonial_footer">
-                        <div class="img">
-                            <img src="assets/images/testimonial_img_2.jpg" alt="testimonial" class="img-fluid w-100">
-                        </div>
-                        <div class="text">
-                            <h3>Nigel Nigel</h3>
-                            <p>Customer</p>
+                            <h3>{{ testimonial.name }}</h3>
+                            <p>{{ testimonial.role }}</p>
                         </div>
                     </div>
                 </div>
