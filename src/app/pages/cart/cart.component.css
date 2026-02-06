@@ -131,7 +131,7 @@
 .out_of_stock_badge {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.5);
     color: #fff;
     font-size: 10px;
     font-weight: 700;
@@ -171,6 +171,30 @@
     color: #1a1a1a;
 }
 
+.price_stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.old_val {
+    font-size: 13px;
+    color: #bbb;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.discount_badge {
+    background: #fff0f0;
+    color: #ff4d4f;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 2px;
+}
+
 /* Quantity Selector */
 .c_item_qty {
     display: flex;
@@ -197,7 +221,7 @@
     justify-content: center;
     font-size: 14px;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .qty_btn:hover:not(:disabled) {
@@ -247,7 +271,8 @@
     align-items: center;
 }
 
-.btn_continue_shopping, .btn_clear_cart {
+.btn_continue_shopping,
+.btn_clear_cart {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -313,6 +338,13 @@
 .discount_val {
     color: #ff4d4f;
     font-weight: 600;
+}
+
+.has_discount {
+    color: #bbb;
+    font-weight: 500;
+    text-decoration: line-through;
+    font-size: 14px;
 }
 
 .free_label {
@@ -419,14 +451,17 @@
         width: 100%;
     }
 
-    .c_item_price, .c_item_qty, .c_item_total {
+    .c_item_price,
+    .c_item_qty,
+    .c_item_total {
         width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
 
-    .c_item_price .label, .c_item_total .label {
+    .c_item_price .label,
+    .c_item_total .label {
         color: #888;
         font-weight: 500;
         font-size: 14px;

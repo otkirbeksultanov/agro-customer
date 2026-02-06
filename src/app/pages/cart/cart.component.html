@@ -1,6 +1,4 @@
-<app-page-breadcrumb 
-    [title]="'Корзина'" 
-    [links]="[{label: 'Главная', url: '/'}, {label: 'Корзина'}]">
+<app-page-breadcrumb [title]="'Корзина'" [links]="[{label: 'Главная', url: '/'}, {label: 'Корзина'}]">
 </app-page-breadcrumb>
 
 <section class="cart_view_premium pt-5 pb-5">
@@ -32,7 +30,8 @@
                         <span class="text-end">Итог</span>
                     </div>
 
-                    <div class="cart_item_premium" *ngFor="let item of cart?.items" [class.out_of_stock]="item.outOfStock">
+                    <div class="cart_item_premium" *ngFor="let item of cart?.items"
+                        [class.out_of_stock]="item.outOfStock">
                         <!-- Product Info -->
                         <div class="c_item_main">
                             <div class="c_item_img">
@@ -44,7 +43,8 @@
                                     {{ item?.productTitle }}
                                 </a>
                                 <span class="c_item_meta">Артикул: {{ item?.productSku || 'N/A' }}</span>
-                                <button class="btn_remove_mobile d-md-none" (click)="removeItemFromCart(item.productId)">
+                                <button class="btn_remove_mobile d-md-none"
+                                    (click)="removeItemFromCart(item.productId)">
                                     <i class='bx bx-trash'></i> Удалить
                                 </button>
                             </div>
@@ -53,7 +53,13 @@
                         <!-- Price -->
                         <div class="c_item_price text-md-center">
                             <span class="label d-md-none">Цена:</span>
-                            <span class="val">{{ item?.priceAtAddition | number }} ₸</span>
+                            <div class="price_stack">
+                                <span class="old_val" *ngIf="item.discountPercent > 0">{{ item?.basePrice | number }}
+                                    ₸</span>
+                                <span class="val">{{ item?.priceAtAddition | number }} ₸</span>
+                                <span class="discount_badge" *ngIf="item.discountPercent > 0">-{{ item.discountPercent
+                                    }}%</span>
+                            </div>
                         </div>
 
                         <!-- Quantity Selector -->
@@ -77,7 +83,8 @@
 
                         <!-- Action (Desktop) -->
                         <div class="c_item_action d-none d-md-flex">
-                            <button class="btn_remove_item" (click)="removeItemFromCart(item.productId)" title="Удалить из корзины">
+                            <button class="btn_remove_item" (click)="removeItemFromCart(item.productId)"
+                                title="Удалить из корзины">
                                 <i class='bx bx-x'></i>
                             </button>
                         </div>
@@ -100,20 +107,23 @@
             <div class="col-lg-4">
                 <div class="cart_summary_card">
                     <h3>Детали заказа</h3>
-                    
+
                     <div class="summary_details">
                         <div class="s_row">
                             <span>Товары ({{ cartCount || 0 }})</span>
-                            <strong>{{ cart?.totalPrice | number }} ₸</strong>
+                            <strong [class.has_discount]="(cart?.totalDiscount || 0) > 0">
+                                {{ (cart?.totalBasePrice || cart?.totalPrice) | number }} ₸
+                            </strong>
                         </div>
-                        <div class="s_row">
+                        <div class="s_row" *ngIf="(cart?.totalDiscount || 0) > 0">
                             <span>Скидка</span>
-                            <span class="discount_val">0 ₸</span>
+                            <span class="discount_val">- {{ cart?.totalDiscount | number }} ₸</span>
                         </div>
                         <div class="s_row">
                             <span>Доставка</span>
                             <span [class.free_label]="(cart?.deliveryPrice || 0) === 0">
-                                {{ (cart?.deliveryPrice || 0) > 0 ? (cart?.deliveryPrice | number) + ' ₸' : 'Бесплатно' }}
+                                {{ (cart?.deliveryPrice || 0) > 0 ? (cart?.deliveryPrice | number) + ' ₸' : 'Бесплатно'
+                                }}
                             </span>
                         </div>
                     </div>
