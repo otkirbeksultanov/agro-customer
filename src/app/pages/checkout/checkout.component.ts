@@ -3,9 +3,8 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { CartService } from "../../core/services/cart.service";
 import { CustomerService } from "../../core/services/customer.service";
 import { PaymentMethod } from "../../models/PaymentMethod";
-import { Router, RouterLink } from "@angular/router";
-import { UnitLabelPipe } from "../../shared/pipe/unit-label.pipe";
-import { CommonModule, NgForOf, NgIf } from "@angular/common";
+import { Router } from "@angular/router";
+import { CommonModule } from "@angular/common";
 import { AddressSelectorComponent } from "../../shared/address-selector/address-selector.component";
 import { AddressDto } from "../../models/AddressDto";
 import { OrderService } from "../../core/services/order.service";
@@ -17,8 +16,6 @@ import { ModalService } from "../../core/services/modal.service";
   templateUrl: './checkout.component.html',
   standalone: true,
   imports: [
-    RouterLink,
-    UnitLabelPipe,
     FormsModule,
     CommonModule,
     AddressSelectorComponent,

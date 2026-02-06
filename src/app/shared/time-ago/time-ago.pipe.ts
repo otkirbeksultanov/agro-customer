@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   pure: false
 })
 export class TimeAgoPipe implements PipeTransform {
-  transform(value: string | Date): string {
+  transform(value: string | Date | undefined | null): string {
     if (!value) return '';
 
     const date = new Date(value);
