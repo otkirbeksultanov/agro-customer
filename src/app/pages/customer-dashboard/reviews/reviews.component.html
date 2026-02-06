@@ -11,14 +11,15 @@
         <p>Ваши отзывы о товарах помогут другим покупателям сделать правильный выбор.</p>
         <a routerLink="/products" class="btn_shop_now">Перейти в магазин</a>
     </div>
-    
+
     <div class="review_card_modern" *ngFor="let review of reviews">
         <div class="review_main_info">
             <!-- Product Thumb -->
             <div class="product_thumb">
                 <img [src]="review?.productDto?.mainImage || 'assets/images/default_product.png'" alt="Product">
                 <div class="product_overlay">
-                    <a [routerLink]="['/products/' + review?.productDto?.slug]" class="view_link" title="Перейти к товару">
+                    <a [routerLink]="['/products/' + review?.productDto?.slug]" class="view_link"
+                        title="Перейти к товару">
                         <i class="fas fa-eye"></i>
                     </a>
                 </div>
@@ -38,8 +39,8 @@
                     </div>
                     <div class="review_rating_box">
                         <div class="stars_modern">
-                            <i class='bx bxs-star' *ngFor="let star of [1,2,3,4,5]; let i = index" 
-                               [class.active]="i < (review?.rating || 0)"></i>
+                            <i class='bx bxs-star' *ngFor="let star of [1,2,3,4,5]; let i = index"
+                                [class.active]="i < (review?.rating || 0)"></i>
                         </div>
                         <span class="rating_digit">{{ review?.rating }}.0</span>
                     </div>
@@ -47,7 +48,7 @@
 
                 <div class="review_body">
                     <p class="comment_text">{{ review?.comment }}</p>
-                    
+
                     <!-- Gallery -->
                     <div class="review_gallery" *ngIf="review?.images?.length > 0">
                         <div class="gallery_item" *ngFor="let image of review?.images" (click)="openImageModal(image)">
@@ -57,6 +58,18 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Farmer Reply -->
+                    <div class="farmer_reply_box" *ngIf="review?.farmerReply">
+                        <div class="farmer_reply_header">
+                            <div class="farmer_badge">
+                                <i class='bx bxs-store'></i>
+                                <span>Ответ от продавца</span>
+                            </div>
+                            <span class="reply_date">{{ review?.farmerReplyAt | timeAgo }}</span>
+                        </div>
+                        <p class="farmer_reply_text">{{ review?.farmerReply }}</p>
+                    </div>
                 </div>
 
                 <div class="review_footer_modern">
@@ -64,6 +77,7 @@
                         Подробнее о товаре
                     </a>
                 </div>
+
             </div>
         </div>
     </div>
@@ -77,8 +91,8 @@
                 </button>
             </li>
 
-            <li *ngFor="let p of [].constructor(pageInfo.totalPages); let i = index"
-                class="page_item" [class.active]="i === currentPage">
+            <li *ngFor="let p of [].constructor(pageInfo.totalPages); let i = index" class="page_item"
+                [class.active]="i === currentPage">
                 <button class="page_link" (click)="goToPage(i)">
                     {{ i + 1 }}
                 </button>
@@ -104,4 +118,3 @@
         <img [src]="selectedImage" alt="Enlarged review image" />
     </div>
 </div>
-

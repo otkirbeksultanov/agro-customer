@@ -3,8 +3,9 @@ import { AuthService } from '../../../core/services/auth.service';
 import { Router, RouterLink } from '@angular/router';
 import { KeycloakProfile } from 'keycloak-js';
 import { FormsModule } from '@angular/forms';
-import {Location, NgForOf, NgIf} from '@angular/common';
+import { Location, NgForOf, NgIf } from '@angular/common';
 import { CustomerService } from '../../../core/services/customer.service';
+import { ModalService } from "../../../core/services/modal.service";
 
 declare var $: any;
 
@@ -62,8 +63,9 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
         private router: Router,
         private zone: NgZone,
         private customerService: CustomerService,
-        private location: Location
-    ) {}
+        private location: Location,
+        private modalService: ModalService
+    ) { }
 
     async ngOnInit() {
         this.userProfile = await this.authService.getUserProfile();
@@ -159,7 +161,7 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
             },
             error: (err) => {
                 console.error('Ошибка при обновлении профиля', err);
-                alert('Ошибка при обновлении профиля!');
+                this.modalService.showError('Ошибка при обновлении профиля!', 'Ошибка');
             },
         });
     }

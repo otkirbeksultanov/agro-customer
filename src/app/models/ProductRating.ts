@@ -5,4 +5,6 @@ export interface ProductRating {
     images?: string[];
     customer: any;
     createdAt: any;
+    farmerReply?: string;
+    farmerReplyAt?: string;
 }

@@ -1,29 +1,30 @@
-import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {CartService} from "../../core/services/cart.service";
-import {CustomerService} from "../../core/services/customer.service";
-import {PaymentMethod} from "../../models/PaymentMethod";
-import {Router, RouterLink} from "@angular/router";
-import {UnitLabelPipe} from "../../shared/pipe/unit-label.pipe";
-import {CommonModule, NgForOf, NgIf} from "@angular/common";
-import {AddressSelectorComponent} from "../../shared/address-selector/address-selector.component";
-import {AddressDto} from "../../models/AddressDto";
-import {OrderService} from "../../core/services/order.service";
-import {PageBreadcrumbComponent} from "../../shared/components/page-breadcrumb/page-breadcrumb.component";
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
+import { CartService } from "../../core/services/cart.service";
+import { CustomerService } from "../../core/services/customer.service";
+import { PaymentMethod } from "../../models/PaymentMethod";
+import { Router, RouterLink } from "@angular/router";
+import { UnitLabelPipe } from "../../shared/pipe/unit-label.pipe";
+import { CommonModule, NgForOf, NgIf } from "@angular/common";
+import { AddressSelectorComponent } from "../../shared/address-selector/address-selector.component";
+import { AddressDto } from "../../models/AddressDto";
+import { OrderService } from "../../core/services/order.service";
+import { PageBreadcrumbComponent } from "../../shared/components/page-breadcrumb/page-breadcrumb.component";
+import { ModalService } from "../../core/services/modal.service";
 
 @Component({
   selector: 'app-checkout',
   templateUrl: './checkout.component.html',
   standalone: true,
-    imports: [
-        RouterLink,
-        UnitLabelPipe,
-        FormsModule,
-        CommonModule,
-        AddressSelectorComponent,
-        PageBreadcrumbComponent,
-        ReactiveFormsModule
-    ],
+  imports: [
+    RouterLink,
+    UnitLabelPipe,
+    FormsModule,
+    CommonModule,
+    AddressSelectorComponent,
+    PageBreadcrumbComponent,
+    ReactiveFormsModule
+  ],
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent implements OnInit {
@@ -70,12 +71,13 @@ export class CheckoutComponent implements OnInit {
   selectedAddress: any;
 
   constructor(
-      private cartService: CartService,
-      private orderService: OrderService,
-      private customerService: CustomerService,
-      private fb: FormBuilder,
-      private router: Router
-  ) {}
+    private cartService: CartService,
+    private orderService: OrderService,
+    private customerService: CustomerService,
+    private fb: FormBuilder,
+    private router: Router,
+    private modalService: ModalService
+  ) { }
 
   ngOnInit(): void {
     this.checkoutForm = this.fb.group({
@@ -128,7 +130,7 @@ export class CheckoutComponent implements OnInit {
     let el = event.target;
     let pos = el.selectionStart;
 
-    let num = this.card.number.replace(/\D/g, '').substring(0,16);
+    let num = this.card.number.replace(/\D/g, '').substring(0, 16);
 
     let parts: string[] = [];
     for (let i = 0; i < num.length; i += 4) {
@@ -145,10 +147,10 @@ export class CheckoutComponent implements OnInit {
     let el = event.target;
     let pos = el.selectionStart;
 
-    let val = this.card.expiry.replace(/\D/g,'').substring(0,4);
+    let val = this.card.expiry.replace(/\D/g, '').substring(0, 4);
 
     if (val.length > 2) {
-      this.card.expiry = val.substring(0,2) + '/' + val.substring(2);
+      this.card.expiry = val.substring(0, 2) + '/' + val.substring(2);
     } else {
       this.card.expiry = val;
     }
@@ -189,7 +191,7 @@ export class CheckoutComponent implements OnInit {
   }
 
   allowOnlyDigits(event: KeyboardEvent) {
-    const allowedKeys = ['Backspace','Delete','ArrowLeft','ArrowRight','Tab'];
+    const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'];
     if (allowedKeys.includes(event.key)) return;
     if (!/^\d$/.test(event.key)) {
       event.preventDefault();
@@ -197,16 +199,18 @@ export class CheckoutComponent implements OnInit {
   }
 
   submitOrder() {
-    if (!this.checkoutForm.valid) {
-      alert('Выберите адрес и способ оплаты');
+    if (this.checkoutForm.invalid) {
+      this.modalService.showWarning('Выберите адрес и способ оплаты', 'Внимание');
       return;
     }
 
+    /*
     const pm = this.checkoutForm.value.paymentMethod;
     if ((pm === 'CREDIT_CARD' || pm === 'DEBIT_CARD') && this.card.invalid) {
-      alert('Введите корректные данные карты');
+      this.modalService.showWarning('Введите корректные данные карты', 'Ошибка карты');
       return;
     }
+    */
 
     const payload = {
       addressId: this.checkoutForm.value.addressId,
@@ -214,19 +218,29 @@ export class CheckoutComponent implements OnInit {
       paymentMethod: this.checkoutForm.value.paymentMethod
     };
 
+    console.log('Sending payload:', payload);
+
     this.orderService.createOrder(payload).subscribe({
       next: (res) => {
         console.log('Заказ создан', res);
-        alert('Заказ успешно создан!');
+
+        // Use modal with confirm action to navigate after closing
+        this.modalService.show({
+          message: 'Ваш заказ успешно принят!',
+          title: 'Заказ оформлен',
+          type: 'success',
+          confirmLabel: 'Перейти к заказам',
+          onConfirm: () => {
+            this.router.navigate(['/profile/orders']);
+          }
+        });
 
         this.cartService.refreshCartCount();
         this.cartService.refreshCart();
-
-        this.router.navigate(['/profile/orders']);
       },
       error: (err) => {
         console.error(err);
-        alert('Ошибка при создании заказа');
+        this.modalService.showError('Не удалось создать заказ. Попробуйте позже.', 'Ошибка');
       }
     });
   }

@@ -1,19 +1,20 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {BannerSliderComponent} from "../../core/components/banner-slider/banner-slider.component";
-import {CategorySliderComponent} from "../../core/components/category-slider/category-slider.component";
-import {PartnersSliderComponent} from "../../core/components/partners-slider/partners-slider.component";
-import {ProductService} from "../../core/services/product.service";
-import {map, Observable} from "rxjs";
-import {AsyncPipe, CurrencyPipe, NgForOf, NgIf} from "@angular/common";
-import {FavoriteService} from "../../core/services/favorite.service";
-import {ReviewService} from "../../core/services/review.service";
-import {RouterLink} from "@angular/router";
-import {ModalComponent} from "../../shared/modal/modal.component";
-import {FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {UnitType} from "../../models/UnitType";
-import {KeycloakService} from "keycloak-angular";
-import {AuthService} from "../../core/services/auth.service";
-import {CartService} from "../../core/services/cart.service";
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { BannerSliderComponent } from "../../core/components/banner-slider/banner-slider.component";
+import { CategorySliderComponent } from "../../core/components/category-slider/category-slider.component";
+import { PartnersSliderComponent } from "../../core/components/partners-slider/partners-slider.component";
+import { ProductService } from "../../core/services/product.service";
+import { map, Observable } from "rxjs";
+import { AsyncPipe, CurrencyPipe, NgForOf, NgIf } from "@angular/common";
+import { FavoriteService } from "../../core/services/favorite.service";
+import { ReviewService } from "../../core/services/review.service";
+import { RouterLink } from "@angular/router";
+import { ModalComponent } from "../../shared/modal/modal.component";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { UnitType } from "../../models/UnitType";
+import { KeycloakService } from "keycloak-angular";
+import { AuthService } from "../../core/services/auth.service";
+import { CartService } from "../../core/services/cart.service";
+import { ModalService } from "../../core/services/modal.service";
 
 @Component({
     selector: 'app-home',
@@ -64,11 +65,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     };
 
     constructor(productService: ProductService,
-                private keycloak: KeycloakService,
-                private cartService: CartService,
-                private authService: AuthService,
-                private favoriteService: FavoriteService,
-                private ratingService: ReviewService) {
+        private keycloak: KeycloakService,
+        private cartService: CartService,
+        private authService: AuthService,
+        private favoriteService: FavoriteService,
+        private ratingService: ReviewService,
+        private modalService: ModalService) {
 
         this.categoriesWithProducts$ = productService.getTopCategoriesWithProducts();
 
@@ -144,7 +146,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         if (this.quantity < this.selectedCartProduct.stockQuantity) {
             this.quantity++;
         } else {
-            alert(`❗ Нельзя заказать больше, чем ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+            this.modalService.showWarning(`❗ Нельзя заказать больше, чем ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`, 'Внимание');
         }
         this.calculateTotal();
     }
@@ -161,7 +163,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             this.quantity = 1;
         } else if (value > this.selectedCartProduct.stockQuantity) {
             this.quantity = this.selectedCartProduct.stockQuantity;
-            alert(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+            this.modalService.showWarning(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`, 'Внимание');
         } else {
             this.quantity = value;
         }

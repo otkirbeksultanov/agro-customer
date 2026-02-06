@@ -1,20 +1,21 @@
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {ActivatedRoute, Router, RouterLink} from "@angular/router";
-import {ProductService} from "../../../core/services/product.service";
-import {ProductListResponse} from "../../../models/ProductResponse";
-import {CurrencyPipe, NgForOf, NgIf} from "@angular/common";
-import {PageResponse} from "../../../models/PageResponse";
-import {FormsModule} from "@angular/forms";
-import {CategoryService} from "../../../core/services/category.service";
-import {FavoriteService} from "../../../core/services/favorite.service";
-import {AuthService} from "../../../core/services/auth.service";
-import {ModalComponent} from "../../../shared/modal/modal.component";
-import {UnitType} from "../../../models/UnitType";
-import {ReviewService} from "../../../core/services/review.service";
-import {KeycloakService} from "keycloak-angular";
-import {CartService} from "../../../core/services/cart.service";
-import {ProductCardComponent} from "../../../shared/components/product-card/product-card.component";
-import {PageBreadcrumbComponent} from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { ProductService } from "../../../core/services/product.service";
+import { ProductListResponse } from "../../../models/ProductResponse";
+import { CurrencyPipe, NgForOf, NgIf } from "@angular/common";
+import { PageResponse } from "../../../models/PageResponse";
+import { FormsModule } from "@angular/forms";
+import { CategoryService } from "../../../core/services/category.service";
+import { FavoriteService } from "../../../core/services/favorite.service";
+import { AuthService } from "../../../core/services/auth.service";
+import { ModalComponent } from "../../../shared/modal/modal.component";
+import { UnitType } from "../../../models/UnitType";
+import { ReviewService } from "../../../core/services/review.service";
+import { KeycloakService } from "keycloak-angular";
+import { CartService } from "../../../core/services/cart.service";
+import { ProductCardComponent } from "../../../shared/components/product-card/product-card.component";
+import { PageBreadcrumbComponent } from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
+import { ModalService } from "../../../core/services/modal.service";
 
 @Component({
   selector: 'app-main',
@@ -72,14 +73,15 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   };
 
   constructor(private el: ElementRef,
-              private productService: ProductService,
-              private categoryService: CategoryService,
-              private favoriteService: FavoriteService,
-              private ratingService: ReviewService,
-              private cartService: CartService,
-              private route: ActivatedRoute,
-              private authService: AuthService,
-              private keycloak: KeycloakService) {
+    private productService: ProductService,
+    private categoryService: CategoryService,
+    private favoriteService: FavoriteService,
+    private ratingService: ReviewService,
+    private cartService: CartService,
+    private route: ActivatedRoute,
+    private authService: AuthService,
+    private keycloak: KeycloakService,
+    private modalService: ModalService) {
   }
 
   async ngOnInit() {
@@ -101,7 +103,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     });
 
     this.loadProducts();
-    
+
     if (this.authorized) {
       this.cartService.cart$.subscribe(cart => {
         const newMap = new Map<number, number>();
@@ -220,26 +222,26 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     event.preventDefault();
 
     this.favoriteService.toggleFavorite(id)
-        .subscribe({
-          next: (res: any) => {
-            this.isFavorite = res.isFavorite;
-          },
-          error: (err) => console.error(err)
-        });
+      .subscribe({
+        next: (res: any) => {
+          this.isFavorite = res.isFavorite;
+        },
+        error: (err) => console.error(err)
+      });
   }
 
   onToggleFavorite(productId: number): void {
     this.favoriteService.toggleFavorite(productId)
-        .subscribe({
-          next: (res: any) => {
-            if (res.isFavorite) {
-              this.favorites.push(productId);
-            } else {
-              this.favorites = this.favorites.filter(id => id !== productId);
-            }
-          },
-          error: (err) => console.error(err)
-        });
+      .subscribe({
+        next: (res: any) => {
+          if (res.isFavorite) {
+            this.favorites.push(productId);
+          } else {
+            this.favorites = this.favorites.filter(id => id !== productId);
+          }
+        },
+        error: (err) => console.error(err)
+      });
   }
 
 
@@ -256,20 +258,20 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
 
   filterTree(categories: any[], term: string): any[] {
     return categories
-        .map(cat => {
-          const match = cat.name.toLowerCase().includes(term);
-          const filteredChildren = this.filterTree(cat.children, term);
+      .map(cat => {
+        const match = cat.name.toLowerCase().includes(term);
+        const filteredChildren = this.filterTree(cat.children, term);
 
-          if (match || filteredChildren.length) {
-            return {
-              ...cat,
-              expanded: true,
-              children: filteredChildren
-            };
-          }
-          return null;
-        })
-        .filter(cat => cat !== null);
+        if (match || filteredChildren.length) {
+          return {
+            ...cat,
+            expanded: true,
+            children: filteredChildren
+          };
+        }
+        return null;
+      })
+      .filter(cat => cat !== null);
   }
 
   collapseAll(categories: any[]) {
@@ -281,20 +283,20 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
 
   loadProducts(): void {
     this.productService
-        .getProducts(this.pageNumber, this.pageSize, this.filters)
-        .subscribe((res: PageResponse<ProductListResponse>) => {
-          this.products = res.content;
-          this.pageNumber = res.number;
-          this.pageSize = res.size;
-          this.totalElements = res.totalElements;
-          this.totalPages = res.totalPages;
+      .getProducts(this.pageNumber, this.pageSize, this.filters)
+      .subscribe((res: PageResponse<ProductListResponse>) => {
+        this.products = res.content;
+        this.pageNumber = res.number;
+        this.pageSize = res.size;
+        this.totalElements = res.totalElements;
+        this.totalPages = res.totalPages;
 
-          if(this.authorized) {
-            this.loadFavorites();
-          }
+        if (this.authorized) {
+          this.loadFavorites();
+        }
 
-          setTimeout(() => this.initNiceSelect());
-        });
+        setTimeout(() => this.initNiceSelect());
+      });
   }
 
   applyPriceFilter(): void {
@@ -433,9 +435,9 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
       next: (count: number) => {
         this.selectedCartProduct.ratingCount = count;
       },
-        error: (err) => {
-          console.error(err);
-        }
+      error: (err) => {
+        console.error(err);
+      }
     });
 
     console.log(this.selectedCartProduct)
@@ -456,7 +458,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     });
   }
 
-  onQuantityChangeFromCard(event: {productId: number, quantity: number}): void {
+  onQuantityChangeFromCard(event: { productId: number, quantity: number }): void {
     if (event.quantity <= 0) {
       this.cartService.removeItem(event.productId).subscribe({
         next: () => {
@@ -505,7 +507,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     if (this.quantity < this.selectedCartProduct.stockQuantity) {
       this.quantity++;
     } else {
-      alert(`❗ Нельзя заказать больше, чем ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+      this.modalService.showWarning(`❗ Нельзя заказать больше, чем ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`, 'Внимание');
     }
     this.calculateTotal();
   }
@@ -522,7 +524,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
       this.quantity = 1;
     } else if (value > this.selectedCartProduct.stockQuantity) {
       this.quantity = this.selectedCartProduct.stockQuantity;
-      alert(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`);
+      this.modalService.showWarning(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`, 'Внимание');
     } else {
       this.quantity = value;
     }
@@ -532,8 +534,8 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
 
   calculateTotal() {
     const price = this.selectedCartProduct.finalPrice && this.selectedCartProduct.finalPrice !== this.selectedCartProduct.price
-        ? this.selectedCartProduct.finalPrice
-        : this.selectedCartProduct.price;
+      ? this.selectedCartProduct.finalPrice
+      : this.selectedCartProduct.price;
 
     this.totalPrice = price * this.quantity;
   }

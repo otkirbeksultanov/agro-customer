@@ -7,6 +7,7 @@ import { CustomerService } from "../../core/services/customer.service";
 import { NgIf } from "@angular/common";
 import { ModalComponent } from "../../shared/modal/modal.component";
 import { PageBreadcrumbComponent } from '../../shared/components/page-breadcrumb/page-breadcrumb.component';
+import { ModalService } from "../../core/services/modal.service";
 
 @Component({
     selector: 'app-customer-dashboard',
@@ -33,8 +34,9 @@ export class CustomerDashboardComponent implements OnInit {
     constructor(
         private authService: AuthService,
         private router: Router,
-        private customerService: CustomerService
-    ) {}
+        private customerService: CustomerService,
+        private modalService: ModalService
+    ) { }
 
     async ngOnInit() {
         this.userProfile = await this.authService.getUserProfile();
@@ -57,7 +59,7 @@ export class CustomerDashboardComponent implements OnInit {
 
         const validFormats = ['image/jpeg', 'image/png'];
         if (!validFormats.includes(file.type)) {
-            alert('Допустимые форматы: JPG, PNG');
+            this.modalService.showWarning('Допустимые форматы: JPG, PNG', 'Неверный формат');
             return;
         }
 
@@ -68,7 +70,7 @@ export class CustomerDashboardComponent implements OnInit {
             img.src = e.target.result;
             img.onload = () => {
                 if (img.width < 300 || img.height < 300) {
-                    alert('Минимальный размер: 300×300 px');
+                    this.modalService.showWarning('Минимальный размер: 300×300 px', 'Маленькое изображение');
                     return;
                 }
                 this.previewImage = e.target.result;
@@ -86,21 +88,22 @@ export class CustomerDashboardComponent implements OnInit {
 
     confirmUpload() {
         if (!this.selectedFile) {
-            alert('Выберите изображение перед сохранением');
+            this.modalService.showWarning('Выберите изображение перед сохранением', 'Внимание');
             return;
         }
 
         const formData = new FormData();
         formData.append('avatar', this.selectedFile);
 
-        this.customerService. updateAvatar(formData).subscribe({
+        this.customerService.updateAvatar(formData).subscribe({
             next: () => {
                 this.previewImage = null;
                 this.cartModal.close();
+                this.modalService.showSuccess('Аватар успешно обновлен', 'Успешно');
             },
             error: (err) => {
                 console.error('Ошибка при обновлении аватара', err);
-                alert('Ошибка при обновлении аватара');
+                this.modalService.showError('Ошибка при обновлении аватара', 'Ошибка');
             }
         });
     }

@@ -1,5 +1,4 @@
-<app-page-breadcrumb 
-    [title]="product.title" 
+<app-page-breadcrumb [title]="product.title"
     [links]="[{label: 'Главная', url: '/'}, {label: 'Магазин', url: '/products'}, {label: product.title}]">
 </app-page-breadcrumb>
 
@@ -11,15 +10,15 @@
                 <div class="product_gallery_premium">
                     <div class="main_image_container">
                         <img [src]="selectedImage" alt="product" class="main_img">
-                        <div class="badge_discount" *ngIf="product.price && product.finalPrice && product.finalPrice < product.price">
-                            -{{ (((product.price || 0) - (product.finalPrice || 0)) / (product.price || 1) * 100) | number:'1.0-0' }}%
+                        <div class="badge_discount"
+                            *ngIf="product.price && product.finalPrice && product.finalPrice < product.price">
+                            -{{ (((product.price || 0) - (product.finalPrice || 0)) / (product.price || 1) * 100) |
+                            number:'1.0-0' }}%
                         </div>
                     </div>
                     <div class="thumbnails_grid" *ngIf="(product.images?.length || 0) > 1">
-                        <div class="thumb_item" 
-                             *ngFor="let image of product.images; let i = index"
-                             [class.active]="i === selectedIndex"
-                             (click)="selectImage(i)">
+                        <div class="thumb_item" *ngFor="let image of product.images; let i = index"
+                            [class.active]="i === selectedIndex" (click)="selectImage(i)">
                             <img [src]="image" alt="thumbnail">
                         </div>
                     </div>
@@ -33,22 +32,22 @@
                         <span class="category_tag" *ngFor="let cat of product.categories">{{ cat.name }}</span>
                         <div class="rating_summary">
                             <div class="stars_box">
-                                <i class='bx bxs-star' 
-                                   *ngFor="let star of [1,2,3,4,5]; let i = index" 
-                                   [class.active]="i < (product.averageRating || 0)"></i>
+                                <i class='bx bxs-star' *ngFor="let star of [1,2,3,4,5]; let i = index"
+                                    [class.active]="i < (product.averageRating || 0)"></i>
                             </div>
                             <span class="reviews_count">({{ productRatings.length }} отзывов)</span>
                         </div>
                     </div>
 
                     <h1 class="product_title_modern">{{ product.title }}</h1>
-                    
+
                     <div class="price_box_modern" *ngIf="product.unit">
                         <h2 class="current_price">
                             {{ (product.finalPrice || product.price) | number }} ₸
                             <span class="unit">/ {{ unitLabels[product.unit] }}</span>
                         </h2>
-                        <del class="old_price" *ngIf="product.finalPrice && product.price && product.finalPrice !== product.price">
+                        <del class="old_price"
+                            *ngIf="product.finalPrice && product.price && product.finalPrice !== product.price">
                             {{ product.price | number }} ₸
                         </del>
                     </div>
@@ -58,7 +57,8 @@
                     <div class="actions_modern">
                         <div class="qty_selector_premium">
                             <button (click)="decrease()" class="qty_btn"><i class='bx bx-minus'></i></button>
-                            <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)" min="1">
+                            <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)"
+                                min="1">
                             <button (click)="increase()" class="qty_btn"><i class='bx bx-plus'></i></button>
                         </div>
                         <div class="total_preview">
@@ -67,16 +67,14 @@
                     </div>
 
                     <div class="cart_actions_grid">
-                        <button class="btn_add_to_cart" 
-                                (click)="addToCart()" 
-                                [disabled]="alreadyInCart"
-                                [class.added]="alreadyInCart">
-                            <i class='bx' [class.bx-shopping-bag]="!alreadyInCart" [class.bx-check-double]="alreadyInCart"></i>
+                        <button class="btn_add_to_cart" (click)="addToCart()" [disabled]="alreadyInCart"
+                            [class.added]="alreadyInCart">
+                            <i class='bx' [class.bx-shopping-bag]="!alreadyInCart"
+                                [class.bx-check-double]="alreadyInCart"></i>
                             {{ alreadyInCart ? 'В корзине' : 'Добавить в корзину' }}
                         </button>
-                        <button class="btn_wishlist_modern" 
-                                (click)="toggleFavorite($event)" 
-                                [class.active]="isFavorite">
+                        <button class="btn_wishlist_modern" (click)="toggleFavorite($event)"
+                            [class.active]="isFavorite">
                             <i class='bx' [class.bxs-heart]="isFavorite" [class.bx-heart]="!isFavorite"></i>
                         </button>
                     </div>
@@ -97,8 +95,10 @@
                     <div class="vendor_content">
                         <div class="vendor_header">
                             <div class="vendor_avatar_box">
-                                <img [src]="product.productFarmer?.avatarUrl || 'assets/images/default_avatar.png'" alt="Farmer">
-                                <div class="verified_badge" *ngIf="product.productFarmer?.verified" title="Проверенный продавец">
+                                <img [src]="product.productFarmer?.avatarUrl || 'assets/images/default_avatar.png'"
+                                    alt="Farmer">
+                                <div class="verified_badge" *ngIf="product.productFarmer?.verified"
+                                    title="Проверенный продавец">
                                     <i class='bx bxs-check-shield'></i>
                                 </div>
                             </div>
@@ -127,7 +127,8 @@
                                 <i class='bx bx-map-pin'></i>
                                 <div class="v_info">
                                     <label>Адрес</label>
-                                    <span class="address_text">{{ product.productFarmer?.farmAddress || 'Не указан' }}</span>
+                                    <span class="address_text">{{ product.productFarmer?.farmAddress || 'Не указан'
+                                        }}</span>
                                 </div>
                             </div>
                         </div>
@@ -143,119 +144,153 @@
             </div>
         </div>
 
-    <div class="row mt-5">
-        <div class="col-12">
-            <div class="product_details_tabs">
-                <ul class="nav nav-tabs modern_tabs" id="productTab" role="tablist">
-                    <li class="nav-item">
-                        <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">Описание</button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link" id="spec-tab" data-bs-toggle="tab" data-bs-target="#spec" type="button" role="tab">Характеристики</button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#review" type="button" role="tab">Отзывы ({{ productRatings.length }})</button>
-                    </li>
-                </ul>
-                <div class="tab-content modern_tab_content" id="productTabContent">
-                    <!-- Description -->
-                    <div class="tab-pane fade show active" id="desc" role="tabpanel">
-                        <div class="description_long">
-                            <p>{{ product.description }}</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Specifications -->
-                    <div class="tab-pane fade" id="spec" role="tabpanel">
-                        <div class="specs_grid">
-                            <div class="spec_item" *ngFor="let item of allCharacteristics">
-                                <span class="label">{{ item.name }}</span>
-                                <span class="value">{{ item.value }}{{ item.unit ? ' ' + item.unit : '' }}</span>
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="product_details_tabs">
+                    <ul class="nav nav-tabs modern_tabs" id="productTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc"
+                                type="button" role="tab">Описание</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="spec-tab" data-bs-toggle="tab" data-bs-target="#spec"
+                                type="button" role="tab">Характеристики</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#review"
+                                type="button" role="tab">Отзывы ({{ productRatings.length }})</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content modern_tab_content" id="productTabContent">
+                        <!-- Description -->
+                        <div class="tab-pane fade show active" id="desc" role="tabpanel">
+                            <div class="description_long">
+                                <p>{{ product.description }}</p>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Reviews -->
-                    <div class="tab-pane fade" id="review" role="tabpanel">
-                        <div class="reviews_section_modern">
-                            <div class="row g-4">
-                                <div class="col-lg-8">
-                                    <div class="reviews_list">
-                                        <div class="review_item_premium" *ngFor="let review of productRatings">
-                                            <div class="customer_avatar">
-                                                <img [src]="review?.customer?.avatarUrl || 'assets/images/default_avatar.png'" alt="Avatar">
-                                            </div>
-                                            <div class="review_item_body">
-                                                <div class="review_item_header">
-                                                    <h5>{{ review?.customer?.firstName }} {{ review?.customer?.lastName }}</h5>
-                                                    <div class="stars_box small">
-                                                        <i class='bx bxs-star active' *ngFor="let s of [1,2,3,4,5]; let i = index" [class.active]="i < (review?.rating || 0)"></i>
+                        <!-- Specifications -->
+                        <div class="tab-pane fade" id="spec" role="tabpanel">
+                            <div class="specs_grid">
+                                <div class="spec_item" *ngFor="let item of allCharacteristics">
+                                    <span class="label">{{ item.name }}</span>
+                                    <span class="value">{{ item.value }}{{ item.unit ? ' ' + item.unit : '' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reviews -->
+                        <div class="tab-pane fade" id="review" role="tabpanel">
+                            <div class="reviews_section_modern">
+                                <div class="row g-4">
+                                    <div class="col-lg-8">
+                                        <div class="reviews_list">
+                                            <div class="review_item_premium" *ngFor="let review of productRatings">
+                                                <div class="customer_avatar">
+                                                    <img [src]="review?.customer?.avatarUrl || 'assets/images/default_avatar.png'"
+                                                        alt="Avatar">
+                                                </div>
+                                                <div class="review_item_body">
+                                                    <div class="review_item_header">
+                                                        <h5>{{ review?.customer?.firstName }} {{
+                                                            review?.customer?.lastName }}</h5>
+                                                        <div class="stars_box small">
+                                                            <i class='bx bxs-star active'
+                                                                *ngFor="let s of [1,2,3,4,5]; let i = index"
+                                                                [class.active]="i < (review?.rating || 0)"></i>
+                                                        </div>
+                                                    </div>
+                                                    <span class="review_date_modern">{{ review?.createdAt | timeAgo
+                                                        }}</span>
+                                                    <p class="review_text_modern">{{ review?.comment }}</p>
+                                                    <div class="review_images_grid"
+                                                        *ngIf="(review?.images?.length || 0) > 0">
+                                                        <div class="review_img_thumb" *ngFor="let img of review?.images"
+                                                            (click)="openImageModal(img)">
+                                                            <img [src]="img" alt="review attachment">
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Farmer Reply -->
+                                                    <div class="farmer_reply_box" *ngIf="review?.farmerReply">
+                                                        <div class="farmer_reply_header">
+                                                            <div class="farmer_badge">
+                                                                <i class='bx bxs-store'></i>
+                                                                <span>Ответ от продавца</span>
+                                                            </div>
+                                                            <span class="reply_date">{{ review?.farmerReplyAt | timeAgo
+                                                                }}</span>
+                                                        </div>
+                                                        <p class="farmer_reply_text">{{ review?.farmerReply }}</p>
                                                     </div>
                                                 </div>
-                                                <span class="review_date_modern">{{ review?.createdAt | timeAgo }}</span>
-                                                <p class="review_text_modern">{{ review?.comment }}</p>
-                                                <div class="review_images_grid" *ngIf="(review?.images?.length || 0) > 0">
-                                                    <div class="review_img_thumb" *ngFor="let img of review?.images" (click)="openImageModal(img)">
-                                                        <img [src]="img" alt="review attachment">
-                                                    </div>
-                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="no_reviews_modern" *ngIf="productRatings.length === 0">
-                                            <i class='bx bx-message-rounded-dots'></i>
-                                            <p>Отзывов пока нет. Станьте первым!</p>
-                                        </div>
 
-                                        <!-- Pagination -->
-                                        <div class="pagination_modern_wrapper mt-4" *ngIf="totalPages > 1">
-                                            <ul class="pagination_list">
-                                                <li class="page_item" [class.disabled]="page === 0">
-                                                    <button class="page_link" (click)="changePage(page - 1)"><i class='bx bx-chevron-left'></i></button>
-                                                </li>
-                                                <li class="page_item" *ngFor="let p of [].constructor(totalPages); let i = index" [class.active]="i === page">
-                                                    <button class="page_link" (click)="changePage(i)">{{ i + 1 }}</button>
-                                                </li>
-                                                <li class="page_item" [class.disabled]="page === totalPages - 1">
-                                                    <button class="page_link" (click)="changePage(page + 1)"><i class='bx bx-chevron-right'></i></button>
-                                                </li>
-                                            </ul>
+                                            <div class="no_reviews_modern" *ngIf="productRatings.length === 0">
+                                                <i class='bx bx-message-rounded-dots'></i>
+                                                <p>Отзывов пока нет. Станьте первым!</p>
+                                            </div>
+
+                                            <!-- Pagination -->
+                                            <div class="pagination_modern_wrapper mt-4" *ngIf="totalPages > 1">
+                                                <ul class="pagination_list">
+                                                    <li class="page_item" [class.disabled]="page === 0">
+                                                        <button class="page_link" (click)="changePage(page - 1)"><i
+                                                                class='bx bx-chevron-left'></i></button>
+                                                    </li>
+                                                    <li class="page_item"
+                                                        *ngFor="let p of [].constructor(totalPages); let i = index"
+                                                        [class.active]="i === page">
+                                                        <button class="page_link" (click)="changePage(i)">{{ i + 1
+                                                            }}</button>
+                                                    </li>
+                                                    <li class="page_item" [class.disabled]="page === totalPages - 1">
+                                                        <button class="page_link" (click)="changePage(page + 1)"><i
+                                                                class='bx bx-chevron-right'></i></button>
+                                                    </li>
+                                                </ul>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <!-- Review Form -->
-                                <div class="col-lg-4" *can="'review.create'; canContext: product">
-                                    <div class="review_form_sticky">
-                                        <h4>Оставить отзыв</h4>
-                                        <div class="rating_selector_modern">
-                                            <i class='bx bxs-star' 
-                                               *ngFor="let star of [1, 2, 3, 4, 5]" 
-                                               [class.active]="star <= rating" 
-                                               (click)="setRating(star)"></i>
-                                        </div>
-                                        <form (ngSubmit)="submitReview()" class="mt-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Ваш комментарий</label>
-                                                <textarea class="form-control modern_input" rows="4" [(ngModel)]="reviewText" name="reviewText" placeholder="Что вы думаете об этом товаре?"></textarea>
+                                    <!-- Review Form -->
+                                    <div class="col-lg-4" *can="'review.create'; canContext: product">
+                                        <div class="review_form_sticky">
+                                            <h4>Оставить отзыв</h4>
+                                            <div class="rating_selector_modern">
+                                                <i class='bx bxs-star' *ngFor="let star of [1, 2, 3, 4, 5]"
+                                                    [class.active]="star <= rating" (click)="setRating(star)"></i>
                                             </div>
-                                            <div class="mb-4">
-                                                <label class="form-label">Прикрепить фото</label>
-                                                <div class="file_upload_modern">
-                                                    <input type="file" id="r_files" (change)="onFileSelected($event)" multiple accept="image/*" class="d-none">
-                                                    <label for="r_files" class="file_drop_zone">
-                                                        <i class='bx bx-cloud-upload'></i>
-                                                        <span>Выберите файлы</span>
-                                                    </label>
+                                            <form (ngSubmit)="submitReview()" class="mt-3">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Ваш комментарий</label>
+                                                    <textarea class="form-control modern_input" rows="4"
+                                                        [(ngModel)]="reviewText" name="reviewText"
+                                                        placeholder="Что вы думаете об этом товаре?"></textarea>
                                                 </div>
-                                                <div class="selected_files_list mt-2" *ngIf="selectedFiles.length > 0">
-                                                    <div class="s_file_item" *ngFor="let file of selectedFiles; let i = index">
-                                                        <span>{{ file.name }}</span>
-                                                        <i class='bx bx-x' (click)="removeFile(i)"></i>
+                                                <div class="mb-4">
+                                                    <label class="form-label">Прикрепить фото</label>
+                                                    <div class="file_upload_modern">
+                                                        <input type="file" id="r_files"
+                                                            (change)="onFileSelected($event)" multiple accept="image/*"
+                                                            class="d-none">
+                                                        <label for="r_files" class="file_drop_zone">
+                                                            <i class='bx bx-cloud-upload'></i>
+                                                            <span>Выберите файлы</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="selected_files_list mt-2"
+                                                        *ngIf="selectedFiles.length > 0">
+                                                        <div class="s_file_item"
+                                                            *ngFor="let file of selectedFiles; let i = index">
+                                                            <span>{{ file.name }}</span>
+                                                            <i class='bx bx-x' (click)="removeFile(i)"></i>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <button type="submit" class="btn_submit_review">Отправить отзыв</button>
-                                        </form>
+                                                <button type="submit" class="btn_submit_review">Отправить отзыв</button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -265,7 +300,6 @@
             </div>
         </div>
     </div>
-</div>
 </section>
 
 
@@ -293,4 +327,3 @@
         <img [src]="reviewImage">
     </div>
 </div>
-

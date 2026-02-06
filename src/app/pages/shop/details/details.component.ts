@@ -1,21 +1,22 @@
-import {ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
-import {ActivatedRoute, RouterLink} from "@angular/router";
-import {ProductService} from "../../../core/services/product.service";
-import {CurrencyPipe, CommonModule} from "@angular/common";
-import {ProductDetail} from "../../../models/ProductDetail";
-import {FormsModule} from "@angular/forms";
-import {UnitType} from "../../../models/UnitType";
-import {ProductRating} from "../../../models/ProductRating";
-import {firstValueFrom, switchMap, tap} from "rxjs";
-import {ReviewService} from "../../../core/services/review.service";
-import {FavoriteService} from "../../../core/services/favorite.service";
-import {CanDirective} from "../../../shared/directive/can.directive";
-import {PolicyService} from "../../../core/services/policy.service";
-import {TimeAgoPipe} from "../../../shared/time-ago/time-ago.pipe";
-import {AuthService} from "../../../core/services/auth.service";
-import {CartService} from "../../../core/services/cart.service";
-import {KeycloakService} from "keycloak-angular";
-import {PageBreadcrumbComponent} from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterLink } from "@angular/router";
+import { ProductService } from "../../../core/services/product.service";
+import { CurrencyPipe, CommonModule } from "@angular/common";
+import { ProductDetail } from "../../../models/ProductDetail";
+import { FormsModule } from "@angular/forms";
+import { UnitType } from "../../../models/UnitType";
+import { ProductRating } from "../../../models/ProductRating";
+import { firstValueFrom, switchMap, tap } from "rxjs";
+import { ReviewService } from "../../../core/services/review.service";
+import { FavoriteService } from "../../../core/services/favorite.service";
+import { CanDirective } from "../../../shared/directive/can.directive";
+import { PolicyService } from "../../../core/services/policy.service";
+import { TimeAgoPipe } from "../../../shared/time-ago/time-ago.pipe";
+import { AuthService } from "../../../core/services/auth.service";
+import { CartService } from "../../../core/services/cart.service";
+import { KeycloakService } from "keycloak-angular";
+import { PageBreadcrumbComponent } from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
+import { ModalService } from "../../../core/services/modal.service";
 
 @Component({
   selector: 'app-details',
@@ -69,16 +70,17 @@ export class DetailsComponent implements OnInit, OnDestroy {
   };
 
   constructor(
-      private route: ActivatedRoute,
-      private productService: ProductService,
-      private reviewService: ReviewService,
-      private favoriteService: FavoriteService,
-      private cd: ChangeDetectorRef,
-      private policyService: PolicyService,
-      private authService: AuthService,
-      private cartService: CartService,
-      private keycloak: KeycloakService
-  ) {}
+    private route: ActivatedRoute,
+    private productService: ProductService,
+    private reviewService: ReviewService,
+    private favoriteService: FavoriteService,
+    private cd: ChangeDetectorRef,
+    private policyService: PolicyService,
+    private authService: AuthService,
+    private cartService: CartService,
+    private keycloak: KeycloakService,
+    private modalService: ModalService
+  ) { }
 
   async ngOnInit() {
     this.authorized = await this.authService.isAuthenticated();
@@ -101,7 +103,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
       }));
 
       const additionalInfoArray = Object.entries(data.additionalInfo || {}).map(
-          ([key, value]) => ({ name: key, value: String(value) })
+        ([key, value]) => ({ name: key, value: String(value) })
       );
 
       this.allCharacteristics = [
@@ -142,23 +144,23 @@ export class DetailsComponent implements OnInit, OnDestroy {
 
   checkIfFavorite(): void {
     this.favoriteService.isFavorite(this.product.id)
-        .subscribe({
-          next: (result) => this.isFavorite = result,
-          error: (err) => console.error(err)
-        });
+      .subscribe({
+        next: (result) => this.isFavorite = result,
+        error: (err) => console.error(err)
+      });
   }
 
   toggleFavorite(event: Event): void {
     event.preventDefault();
 
-    if(this.authorized) {
+    if (this.authorized) {
       this.favoriteService.toggleFavorite(this.product.id)
-          .subscribe({
-            next: (res: any) => {
-              this.isFavorite = res.isFavorite;
-            },
-            error: (err) => console.error(err)
-          });
+        .subscribe({
+          next: (res: any) => {
+            this.isFavorite = res.isFavorite;
+          },
+          error: (err) => console.error(err)
+        });
     } else {
       this.authService.login();
     }
@@ -192,7 +194,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
     if (this.quantity < this.product.stockQuantity) {
       this.quantity++;
     } else {
-      alert(`❗ Нельзя заказать больше, чем ${this.product.stockQuantity} ${this.unitLabels[this.product.unit]}.`);
+      this.modalService.showInfo(`❗ Нельзя заказать больше, чем ${this.product.stockQuantity} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
     }
     this.calculateTotal();
   }
@@ -209,7 +211,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
       this.quantity = 1;
     } else if (value > this.product.stockQuantity) {
       this.quantity = this.product.stockQuantity;
-      alert(`❗ Максимум ${this.product.stockQuantity} ${this.unitLabels[this.product.unit]}.`);
+      this.modalService.showInfo(`❗ Максимум ${this.product.stockQuantity} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
     } else {
       this.quantity = value;
     }
@@ -219,8 +221,8 @@ export class DetailsComponent implements OnInit, OnDestroy {
 
   calculateTotal() {
     const price = this.product.finalPrice && this.product.finalPrice !== this.product.price
-        ? this.product.finalPrice
-        : this.product.price;
+      ? this.product.finalPrice
+      : this.product.price;
 
     this.totalPrice = price * this.quantity;
   }
@@ -282,7 +284,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
 
   submitReview() {
     if (!this.reviewText || this.rating === 0) {
-      alert('Пожалуйста, выберите рейтинг и напишите отзыв');
+      this.modalService.showInfo('Пожалуйста, выберите рейтинг и напишите отзыв', 'Заполните поля');
       return;
     }
 
@@ -295,8 +297,8 @@ export class DetailsComponent implements OnInit, OnDestroy {
     const formData = new FormData();
 
     formData.append(
-        'createProductRatingRequest',
-        new Blob([JSON.stringify(reviewData)], { type: 'application/json' })
+      'createProductRatingRequest',
+      new Blob([JSON.stringify(reviewData)], { type: 'application/json' })
     );
 
     this.selectedFiles.forEach(file => {
@@ -305,14 +307,14 @@ export class DetailsComponent implements OnInit, OnDestroy {
 
     this.reviewService.submitReview(formData).subscribe({
       next: (res) => {
-        alert('Отзыв отправлен!');
+        this.modalService.showSuccess('Отзыв отправлен!');
         this.reviewText = '';
         this.selectedFiles = [];
         this.rating = 0;
       },
       error: (err) => {
         console.error(err);
-        alert('Ошибка при отправке отзыва');
+        this.modalService.showError('Ошибка при отправке отзыва');
       }
     });
   }

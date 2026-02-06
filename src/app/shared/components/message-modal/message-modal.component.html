@@ -1,0 +1,21 @@
+<div class="custom_modal_backdrop" *ngIf="isVisible">
+    <div class="custom_modal_box animate-in">
+        <div class="modal_header" [ngClass]="content?.type">
+            <i [class]="getIconClass(content?.type || 'info')"></i>
+            <h3>{{ content?.title }}</h3>
+        </div>
+
+        <div class="modal_body">
+            <p>{{ content?.message }}</p>
+        </div>
+
+        <div class="modal_footer">
+            <button class="btn_cancel" *ngIf="content?.cancelLabel" (click)="close()">
+                {{ content?.cancelLabel }}
+            </button>
+            <button class="btn_confirm" [ngClass]="content?.type" (click)="confirm()">
+                {{ content?.confirmLabel || 'ОК' }}
+            </button>
+        </div>
+    </div>
+</div>
