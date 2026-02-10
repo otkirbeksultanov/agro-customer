@@ -2,12 +2,23 @@
     [links]="[{label: 'Главная', url: '/'}, {label: 'Магазин', url: '/products'}, {label: product.title}]">
 </app-page-breadcrumb>
 
-<section class="shop_details_modern pt-5 pb-5">
+<section class="shop_details_modern pt-5 pb-5" [class.product_inactive]="!isPublished">
     <div class="container">
+        <!-- Inactive Product Alert -->
+        <div class="inactive_alert_banner animate-slide-up" *ngIf="!isPublished">
+            <div class="alert_content">
+                <i class='bx bx-error-circle'></i>
+                <div class="alert_text">
+                    <strong>Товар временно недоступен</strong>
+                    <span>Извините, сейчас этот товар нельзя заказать ({{ getStatusLabel }})</span>
+                </div>
+            </div>
+        </div>
+
         <div class="row g-5">
             <!-- Left Side: Gallery -->
             <div class="col-xl-5 col-lg-6">
-                <div class="product_gallery_premium">
+                <div class="product_gallery_premium" [class.grayscale_blur]="!isPublished">
                     <div class="main_image_container">
                         <img [src]="selectedImage" alt="product" class="main_img">
                         <div class="badge_discount"
@@ -54,7 +65,7 @@
 
                     <p class="description_short">{{ product.shortDescription }}</p>
 
-                    <div class="actions_modern">
+                    <div class="actions_modern" *ngIf="isPublished">
                         <div class="qty_selector_premium">
                             <button (click)="decrease()" class="qty_btn"><i class='bx bx-minus'></i></button>
                             <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)"
@@ -66,7 +77,7 @@
                         </div>
                     </div>
 
-                    <div class="cart_actions_grid">
+                    <div class="cart_actions_grid" *ngIf="isPublished">
                         <button class="btn_add_to_cart" (click)="addToCart()" [disabled]="alreadyInCart"
                             [class.added]="alreadyInCart">
                             <i class='bx' [class.bx-shopping-bag]="!alreadyInCart"
@@ -91,40 +102,40 @@
             <!-- Right: Farmer Sidebar -->
             <div class="col-xl-3 col-lg-12">
                 <div class="vendor_card_premium" *ngIf="product?.productFarmer">
-                    <div class="vendor_card_bg"></div>
                     <div class="vendor_content">
                         <div class="vendor_header">
-                            <div class="vendor_avatar_box">
+                            <div class="farmer_img_wrapper">
                                 <img [src]="product.productFarmer?.avatarUrl || 'assets/images/default_avatar.png'"
                                     alt="Farmer">
-                                <div class="verified_badge" *ngIf="product.productFarmer?.verified"
+                                <div class="verified_badge"
+                                    *ngIf="product.productFarmer?.verificationStatus === 'APPROVED'"
                                     title="Проверенный продавец">
                                     <i class='bx bxs-check-shield'></i>
                                 </div>
                             </div>
                             <h4 class="vendor_name">{{ product.productFarmer?.farmName }}</h4>
-                            <span class="vendor_status" [class.verified]="product.productFarmer?.verified">
-                                {{ product.productFarmer?.verified ? 'Верифицирован' : 'Ожидает проверки' }}
+                            <span class="vendor_status" [ngClass]="getFarmerStatusClass">
+                                {{ getFarmerStatusLabel }}
                             </span>
                         </div>
 
                         <div class="vendor_details_list">
                             <div class="v_detail">
-                                <i class='bx bx-phone-call'></i>
+                                <i class="fas fa-phone-alt"></i>
                                 <div class="v_info">
                                     <label>Телефон</label>
                                     <span>{{ product.productFarmer?.contactPhone || 'Не указан' }}</span>
                                 </div>
                             </div>
                             <div class="v_detail">
-                                <i class='bx bx-envelope'></i>
+                                <i class="fas fa-envelope"></i>
                                 <div class="v_info">
                                     <label>Email</label>
                                     <span>{{ product.productFarmer?.contactEmail || 'Не указан' }}</span>
                                 </div>
                             </div>
                             <div class="v_detail">
-                                <i class='bx bx-map-pin'></i>
+                                <i class="fas fa-map-marker-alt"></i>
                                 <div class="v_info">
                                     <label>Адрес</label>
                                     <span class="address_text">{{ product.productFarmer?.farmAddress || 'Не указан'
@@ -134,8 +145,12 @@
                         </div>
 
                         <div class="vendor_footer">
+                            <button (click)="openFarmerModal()" class="btn_vendor_details mb-2">
+                                <i class="fas fa-info-circle"></i>
+                                Подробнее о фермере
+                            </button>
                             <a [routerLink]="['/farm']" class="btn_vendor_store">
-                                <i class='bx bx-store'></i>
+                                <i class="fas fa-store"></i>
                                 Все товары продавца
                             </a>
                         </div>
@@ -325,5 +340,207 @@
     <div class="modal_content_box" (click)="$event.stopPropagation()">
         <button class="close_modal" (click)="closeImageModal()"><i class='bx bx-x'></i></button>
         <img [src]="reviewImage">
+    </div>
+</div>
+
+<!-- Modern Farmer Detail Modal -->
+<div class="modern_modal_overlay" *ngIf="showFarmerModal" (click)="closeFarmerModal()">
+    <div class="modern_farmer_modal animate-slide-up" (click)="$event.stopPropagation()">
+        <button class="modal_close_btn" (click)="closeFarmerModal()">
+            <i class='bx bx-x'></i>
+        </button>
+
+        <!-- Hero Section -->
+        <div class="modal_hero_premium">
+            <div class="hero_gradient_bg"></div>
+            <div class="hero_content_premium">
+                <div class="farmer_avatar_premium">
+                    <img [src]="product.productFarmer?.avatarUrl || 'assets/images/default_avatar.png'" alt="Farmer">
+                    <div class="verification_badge_premium"
+                        *ngIf="product.productFarmer?.verificationStatus === 'APPROVED'">
+                        <i class='bx bxs-check-shield'></i>
+                    </div>
+                </div>
+                <div class="hero_info_premium">
+                    <div class="badge_row">
+                        <span class="status_badge_premium" [ngClass]="getFarmerStatusClass">{{ getFarmerStatusLabel
+                            }}</span>
+                        <span class="status_badge_premium member_since" *ngIf="product.productFarmer?.memberSince">
+                            На Agro с {{ product.productFarmer?.memberSince | date:'yyyy' }}
+                        </span>
+                    </div>
+                    <h2 class="farm_title_premium">{{ product.productFarmer?.farmName }}</h2>
+                    <p class="owner_name_premium">{{ product.productFarmer?.officialContactFio }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal_body_premium">
+            <div class="row g-4">
+                <!-- Left Column: About & Gallery -->
+                <div class="col-lg-7">
+                    <div class="info_card_premium h-100">
+                        <!-- Description Section -->
+                        <section class="mb-5">
+                            <h4 class="section_title_premium">
+                                <i class="fas fa-info-circle"></i>
+                                О хозяйстве
+                            </h4>
+                            <div *ngIf="isModalLoading">
+                                <div class="skeleton_loading skeleton_text"></div>
+                                <div class="skeleton_loading skeleton_text"></div>
+                                <div class="skeleton_loading skeleton_text half"></div>
+                            </div>
+                            <p class="description_text_premium" *ngIf="!isModalLoading">
+                                {{ product.productFarmer?.description || 'Фермерское хозяйство заботится о качестве
+                                своей продукции, но пока не добавило подробное описание.' }}
+                            </p>
+                        </section>
+
+                        <!-- Gallery Section -->
+                        <section>
+                            <h4 class="section_title_premium">
+                                <i class="fas fa-images"></i>
+                                Галерея хозяйства
+                            </h4>
+                            <div class="premium_gallery_grid" *ngIf="isModalLoading">
+                                <div class="skeleton_loading skeleton_box" *ngFor="let i of [1,2,3,4,5,6]"></div>
+                            </div>
+                            <div class="premium_gallery_grid"
+                                *ngIf="!isModalLoading && product.productFarmer?.gallery?.length">
+                                <div class="premium_gallery_item" *ngFor="let img of product.productFarmer?.gallery">
+                                    <img [src]="img" alt="Farm photo">
+                                </div>
+                            </div>
+                            <p class="text-muted" *ngIf="!isModalLoading && !product.productFarmer?.gallery?.length">
+                                Галерея фотографий пока не заполнена.
+                            </p>
+                        </section>
+
+                        <!-- Stats Strip -->
+                        <div class="stats_strip_premium"
+                            *ngIf="!isModalLoading && product.productFarmer?.productsCount">
+                            <div class="stat_item">
+                                <span class="stat_val">{{ product.productFarmer?.productsCount }}</span>
+                                <span class="stat_label">Товары</span>
+                            </div>
+                            <div class="stat_divider"></div>
+                            <div class="stat_item">
+                                <span class="stat_val">{{ product.productFarmer?.rating || '5.0' }}</span>
+                                <span class="stat_label">Рейтинг</span>
+                            </div>
+                            <div class="stat_divider"></div>
+                            <div class="stat_item">
+                                <span class="stat_val">{{ product.productFarmer?.reviewsCount || 0 }}</span>
+                                <span class="stat_label">Отзывы</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Details & Contacts -->
+                <div class="col-lg-5">
+                    <div class="sticky_sidebar_premium">
+                        <!-- Characteristics Card -->
+                        <div class="info_card_premium mb-4">
+                            <h4 class="section_title_premium">
+                                <i class="fas fa-list-ul"></i>
+                                Характеристики
+                            </h4>
+                            <div class="specs_list_premium" *ngIf="isModalLoading">
+                                <div class="skeleton_loading" style="width: 60px; height: 60px; border-radius: 20px;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <div class="skeleton_loading skeleton_text" style="width: 40%; height: 12px;">
+                                    </div>
+                                    <div class="skeleton_loading skeleton_text" style="width: 70%; height: 16px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="specs_list_premium" *ngIf="!isModalLoading">
+                                <div class="spec_item_premium" *ngIf="product.productFarmer?.legalStatus">
+                                    <div class="spec_icon"><i class="fas fa-id-card"></i></div>
+                                    <div class="spec_text">
+                                        <label>Статус</label>
+                                        <span>{{ product.productFarmer?.legalStatus }}</span>
+                                    </div>
+                                </div>
+                                <div class="spec_item_premium" *ngIf="product.productFarmer?.yearsOfExperience">
+                                    <div class="spec_icon"><i class="fas fa-briefcase"></i></div>
+                                    <div class="spec_text">
+                                        <label>Опыт на рынке</label>
+                                        <span>{{ product.productFarmer?.yearsOfExperience }} лет</span>
+                                    </div>
+                                </div>
+                                <div class="spec_item_premium" *ngIf="product.productFarmer?.specialization">
+                                    <div class="spec_icon"><i class="fas fa-leaf"></i></div>
+                                    <div class="spec_text">
+                                        <label>Специализация</label>
+                                        <span>{{ product.productFarmer?.specialization }}</span>
+                                    </div>
+                                </div>
+                                <div class="spec_item_premium" *ngIf="product.productFarmer?.farmSize">
+                                    <div class="spec_icon"><i class="fas fa-map-marked-alt"></i></div>
+                                    <div class="spec_text">
+                                        <label>Территория</label>
+                                        <span>{{ product.productFarmer?.farmSize }}</span>
+                                    </div>
+                                </div>
+                                <div class="spec_item_premium" *ngIf="product.productFarmer?.workingHours">
+                                    <div class="spec_icon"><i class="fas fa-clock"></i></div>
+                                    <div class="spec_text">
+                                        <label>Режим работы</label>
+                                        <span>{{ product.productFarmer?.workingHours }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contacts Card -->
+                        <div class="info_card_premium">
+                            <h4 class="section_title_premium">
+                                <i class="fas fa-phone-alt"></i>
+                                Связаться
+                            </h4>
+                            <div class="contact_buttons_premium">
+                                <a [href]="'tel:' + product.productFarmer?.contactPhone" class="btn_contact_premium">
+                                    <div class="btn_icon_box"><i class="fas fa-phone"></i></div>
+                                    <div class="btn_text_box">
+                                        <small>Телефон</small>
+                                        <span>{{ product.productFarmer?.contactPhone }}</span>
+                                    </div>
+                                </a>
+                                <a [href]="'mailto:' + product.productFarmer?.contactEmail" class="btn_contact_premium">
+                                    <div class="btn_icon_box"><i class="fas fa-envelope"></i></div>
+                                    <div class="btn_text_box">
+                                        <small>Почта</small>
+                                        <span>{{ product.productFarmer?.contactEmail }}</span>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="social_footer_premium">
+                                <div class="social_divider_premium"><span>МЫ В СОЦСЕТЯХ</span></div>
+                                <div class="social_icons_premium">
+                                    <a *ngIf="product.productFarmer?.instagram"
+                                        [href]="product.productFarmer?.instagram" target="_blank"
+                                        class="social_btn instagram">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a *ngIf="product.productFarmer?.facebook" [href]="product.productFarmer?.facebook"
+                                        target="_blank" class="social_btn facebook">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a *ngIf="product.productFarmer?.linkedin" [href]="product.productFarmer?.linkedin"
+                                        target="_blank" class="social_btn linkedin">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

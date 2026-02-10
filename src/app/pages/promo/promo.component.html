@@ -4,41 +4,65 @@
 </div>
 } @else if (error()) {
 <div class="error-container">
-    <div class="card p-xl text-center">
-        <span class="material-symbols-outlined text-error" style="font-size: 64px;">error</span>
-        <h2 class="mt-md">{{ error() }}</h2>
-        <button class="btn btn-primary mt-lg" routerLink="/">На главную</button>
+    <div class="error-view animate-slide-up">
+        <div class="error-icon-box">
+            <span class="material-icons">error_outline</span>
+        </div>
+        <h2 class="error-title">Упс! Что-то пошло не так</h2>
+        <p class="error-message">{{ error() }}</p>
+        <a routerLink="/" class="btn-error-home">На главную</a>
     </div>
 </div>
 } @else if (campaign()) {
 <div class="promo-page animate-fade-in">
+    <!-- SVG Filters & Decorations (Hidden) -->
+    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;">
+        <filter id="grainy-noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncR type="linear" slope="0.15" />
+                <feFuncG type="linear" slope="0.15" />
+                <feFuncB type="linear" slope="0.15" />
+            </feComponentTransfer>
+            <feBlend in="SourceGraphic" mode="soft-light" />
+        </filter>
+    </svg>
+
     <!-- Banner Section -->
-    <div class="promo-banner-container green-banner">
+    <div class="promo-banner-container">
+        <div class="banner-decoration">
+            <!-- Layers of organic shapes for an "image-like" feel -->
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="grain-layer"></div>
+        </div>
+
         <div class="container banner-inner">
             <div class="banner-content animate-slide-up">
-                <span class="discount-pill animate-pulse">Скидка {{ campaign()?.discountPercent }}%</span>
+                <div class="discount-pill animate-pulse">Скидка {{ campaign()?.discountPercent }}%</div>
                 <h1 class="banner-title">{{ campaign()?.name }}</h1>
                 <p class="banner-desc">{{ campaign()?.shortDescription }}</p>
 
                 @if (timeLeft()) {
-                <div class="timer-wrapper mt-lg">
-                    <p class="timer-label">До конца акции осталось:</p>
+                <div class="timer-wrapper">
+                    <p class="timer-label">
+                        {{ isComingSoon() ? 'До начала акции осталось:' : 'До конца акции осталось:' }}
+                    </p>
                     <div class="timer-grid">
                         <div class="timer-box">
                             <span class="val">{{ timeLeft()?.days }}</span>
                             <span class="lbl">дней</span>
                         </div>
-                        <div class="timer-separator">:</div>
                         <div class="timer-box">
                             <span class="val">{{ timeLeft()?.hours | number:'2.0-0' }}</span>
                             <span class="lbl">часов</span>
                         </div>
-                        <div class="timer-separator">:</div>
                         <div class="timer-box">
                             <span class="val">{{ timeLeft()?.minutes | number:'2.0-0' }}</span>
                             <span class="lbl">мин</span>
                         </div>
-                        <div class="timer-separator">:</div>
                         <div class="timer-box">
                             <span class="val">{{ timeLeft()?.seconds | number:'2.0-0' }}</span>
                             <span class="lbl">сек</span>
@@ -47,30 +71,27 @@
                 </div>
                 }
             </div>
-
-            <div class="banner-decoration">
-                <span class="material-symbols-outlined dec-icon icon-1">eco</span>
-                <span class="material-symbols-outlined dec-icon icon-2">local_offer</span>
-                <div class="circle circle-1"></div>
-                <div class="circle circle-2"></div>
-            </div>
         </div>
     </div>
 
-    <div class="container mt-xl">
-        <div class="section-header mb-lg">
-            <h2>Товары, участвующие в акции</h2>
-            <div class="divider"></div>
+    <!-- Products Section -->
+    <div class="container products-section">
+        <div class="section-header-wrapper">
+            <div class="section-header-pill">
+                <span class="material-icons">inventory_2</span>
+                <h2>Товары акции</h2>
+            </div>
+            <p class="section-subtitle">Успейте купить по самой выгодной цене</p>
         </div>
 
         <div class="products-grid">
             @for (product of campaign()?.products; track product.id) {
             <app-product-card [product]="product" class="animate-fade-in"></app-product-card>
             } @empty {
-            <div class="empty-products text-center py-xl">
-                <span class="material-symbols-outlined"
-                    style="font-size: 48px; color: var(--color-text-tertiary);">inventory_2</span>
-                <p class="text-secondary mt-md">В данной акции пока нет товаров</p>
+            <div class="empty-products text-center">
+                <span class="material-icons" style="font-size: 64px; color: #cbd5e1;">inventory_2</span>
+                <h3 class="mt-md" style="color: #64748b;">В данной акции пока нет товаров</h3>
+                <p class="mt-sm text-secondary">Следите за обновлениями, новые предложения скоро появятся!</p>
             </div>
             }
         </div>

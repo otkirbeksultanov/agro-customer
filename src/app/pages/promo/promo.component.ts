@@ -22,6 +22,7 @@ export class PromoComponent implements OnInit, OnDestroy {
     error = signal<string | null>(null);
 
     timeLeft = signal<{ days: number, hours: number, minutes: number, seconds: number } | null>(null);
+    isComingSoon = signal(false);
     private timerInterval: any;
 
     ngOnInit(): void {
@@ -47,7 +48,7 @@ export class PromoComponent implements OnInit, OnDestroy {
             next: (data) => {
                 this.campaign.set(data);
                 this.loading.set(false);
-                this.startTimer(data.endDate);
+                this.startTimer(data.startDate, data.endDate);
             },
             error: (err) => {
                 console.error('Error loading campaign:', err);
@@ -57,18 +58,27 @@ export class PromoComponent implements OnInit, OnDestroy {
         });
     }
 
-    startTimer(endDateStr: string): void {
+    startTimer(startDateStr: string, endDateStr: string): void {
+        const startDate = new Date(startDateStr).getTime();
         const endDate = new Date(endDateStr).getTime();
 
         const updateTimer = () => {
             const now = new Date().getTime();
-            const distance = endDate - now;
+            let targetDate: number;
 
-            if (distance < 0) {
+            if (now < startDate) {
+                this.isComingSoon.set(true);
+                targetDate = startDate;
+            } else if (now < endDate) {
+                this.isComingSoon.set(false);
+                targetDate = endDate;
+            } else {
                 this.timeLeft.set(null);
                 if (this.timerInterval) clearInterval(this.timerInterval);
                 return;
             }
+
+            const distance = targetDate - now;
 
             this.timeLeft.set({
                 days: Math.floor(distance / (1000 * 60 * 60 * 24)),

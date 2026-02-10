@@ -20,10 +20,28 @@ export interface FarmerProfile {
     verificationStatus: VerificationStatus;
 
     description?: string;
+    avatarUrl?: string;
+
+    facebook?: string;
+    twitter?: string;
+    linkedin?: string;
+    instagram?: string;
+
+    yearsOfExperience?: number;
+    specialization?: string;
+    farmSize?: string;
+    productionVolume?: string;
+    certification?: string;
+    workingHours?: string;
+    gallery?: string[];
+
+    followersCount?: number;
+    reviewsCount?: number;
+    productsCount?: number;
+    rating?: number;
+    memberSince?: string;
 
     createdAt?: string;
-
-    avatarUrl?: string;
 }
 
 export enum LegalStatus {

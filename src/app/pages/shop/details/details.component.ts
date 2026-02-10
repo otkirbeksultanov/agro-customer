@@ -60,6 +60,21 @@ export class DetailsComponent implements OnInit, OnDestroy {
   selectedIndex = 0;
   private autoSlideInterval: any;
 
+  get isPublished(): boolean {
+    return this.product?.status === 'PUBLISHED';
+  }
+
+  statusLabels: Record<string, string> = {
+    'DRAFT': 'В разработке',
+    'ARCHIVED': 'Товар закончился',
+    'BLOCKED': 'Временно недоступен',
+    'PUBLISHED': 'Опубликован'
+  };
+
+  get getStatusLabel(): string {
+    return this.statusLabels[this.product?.status] || this.product?.status;
+  }
+
   unitLabels: Record<UnitType, string> = {
     [UnitType.PCS]: 'шт',
     [UnitType.KG]: 'кг',
@@ -68,6 +83,42 @@ export class DetailsComponent implements OnInit, OnDestroy {
     [UnitType.BOX]: 'коробка',
     [UnitType.PACK]: 'упаковка'
   };
+
+  showFarmerModal = false;
+  isModalLoading = false;
+
+  farmerStatusLabels: Record<string, string> = {
+    'PENDING': 'На проверке',
+    'APPROVED': 'Верифицирован',
+    'REJECTED': 'Отклонен'
+  };
+
+  get getFarmerStatusLabel(): string {
+    return this.farmerStatusLabels[this.product?.productFarmer?.verificationStatus] || 'Неизвестно';
+  }
+
+  get getFarmerStatusClass(): string {
+    const status = this.product?.productFarmer?.verificationStatus;
+    if (status === 'APPROVED') return 'status-verified';
+    if (status === 'REJECTED') return 'status-rejected';
+    return 'status-pending';
+  }
+
+  openFarmerModal() {
+    this.showFarmerModal = true;
+    this.isModalLoading = true;
+    document.body.style.overflow = 'hidden';
+
+    // Simulate loading time for gallery and info
+    setTimeout(() => {
+      this.isModalLoading = false;
+    }, 800);
+  }
+
+  closeFarmerModal() {
+    this.showFarmerModal = false;
+    document.body.style.overflow = 'auto';
+  }
 
   constructor(
     private route: ActivatedRoute,
@@ -230,6 +281,11 @@ export class DetailsComponent implements OnInit, OnDestroy {
   addToCart() {
     if (!this.authorized) {
       this.keycloak.login();
+      return;
+    }
+
+    if (!this.isPublished) {
+      this.modalService.showError('Этот товар в данный момент недоступен для покупки');
       return;
     }
 

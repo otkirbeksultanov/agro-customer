@@ -1,7 +1,7 @@
-import {ProductStatus} from "./ProductStatus";
-import {UnitType} from "./UnitType";
-import {ProductAttribute} from "./ProductAttribute";
-import {Category} from "./Category";
+import { ProductStatus } from "./ProductStatus";
+import { UnitType } from "./UnitType";
+import { ProductAttribute } from "./ProductAttribute";
+import { Category } from "./Category";
 
 export interface ProductDetail {
     id: number;
@@ -26,13 +26,33 @@ export interface ProductDetail {
     averageRating: number;
     productFarmer: {
         id: number;
-        verified: boolean;
         fullName: string;
-        description: string;
-        avatarUrl: string;
+        officialContactFio: string;
+        farmName: string;
         contactEmail: string;
         contactPhone: string;
         farmAddress: string;
-        farmName: string;
+        description: string;
+        avatarUrl: string;
+        isVerified: boolean;
+        verificationStatus: string;
+        legalStatus?: string;
+        iinBin?: string;
+        yearsOfExperience?: number;
+        specialization?: string;
+        farmSize?: string;
+        productionVolume?: string;
+        certification?: string;
+        workingHours?: string;
+        gallery?: string[];
+        rating?: number;
+        reviewsCount?: number;
+        followersCount?: number;
+        productsCount?: number;
+        facebook?: string;
+        twitter?: string;
+        linkedin?: string;
+        instagram?: string;
+        memberSince?: string;
     };
 }

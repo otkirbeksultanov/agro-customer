@@ -338,6 +338,11 @@
     font-size: 12px;
 }
 
+.farmer_badge span {
+    color: white;
+    font-size: 12px;
+}
+
 .reply_date {
     font-size: 11px;
     color: #94a3b8;
