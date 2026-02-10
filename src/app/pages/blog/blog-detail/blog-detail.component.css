@@ -10,6 +10,15 @@
     margin-bottom: 3.5rem;
 }
 
+.category-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 .agro-badge {
     background: #ecfdf5;
     color: #16a34a;
@@ -19,7 +28,8 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin: 0 5px;
+    display: inline-block;
+    white-space: nowrap;
 }
 
 .article-title {
