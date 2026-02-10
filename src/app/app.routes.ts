@@ -31,5 +31,6 @@ export const routes: Routes = [
   { path: 'partnership-form-documents', canActivate: [authGuard, partnershipStepGuard], data: { step: 3 }, loadComponent: () => import('./pages/partnership-step-form/partnership-step-3/partnership-step-3.component').then((m => m.PartnershipStep3Component)) },
   { path: 'success', canActivate: [authGuard], loadComponent: () => import('./pages/partnership-step-form/partnership-success/partnership-success.component').then(m => m.PartnershipSuccessComponent) },
   { path: 'blog', loadComponent: () => import('./pages/blog/blog-list/blog-list.component').then(m => m.BlogListComponent) },
-  { path: 'blog/:id', loadComponent: () => import('./pages/blog/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent) }
+  { path: 'blog/:id', loadComponent: () => import('./pages/blog/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent) },
+  { path: 'promo/:id', loadComponent: () => import('./pages/promo/promo.component').then(m => m.PromoComponent) }
 ];

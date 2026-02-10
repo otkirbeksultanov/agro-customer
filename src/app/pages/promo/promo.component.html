@@ -1,0 +1,79 @@
+@if (loading()) {
+<div class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+} @else if (error()) {
+<div class="error-container">
+    <div class="card p-xl text-center">
+        <span class="material-symbols-outlined text-error" style="font-size: 64px;">error</span>
+        <h2 class="mt-md">{{ error() }}</h2>
+        <button class="btn btn-primary mt-lg" routerLink="/">На главную</button>
+    </div>
+</div>
+} @else if (campaign()) {
+<div class="promo-page animate-fade-in">
+    <!-- Banner Section -->
+    <div class="promo-banner-container green-banner">
+        <div class="container banner-inner">
+            <div class="banner-content animate-slide-up">
+                <span class="discount-pill animate-pulse">Скидка {{ campaign()?.discountPercent }}%</span>
+                <h1 class="banner-title">{{ campaign()?.name }}</h1>
+                <p class="banner-desc">{{ campaign()?.shortDescription }}</p>
+
+                @if (timeLeft()) {
+                <div class="timer-wrapper mt-lg">
+                    <p class="timer-label">До конца акции осталось:</p>
+                    <div class="timer-grid">
+                        <div class="timer-box">
+                            <span class="val">{{ timeLeft()?.days }}</span>
+                            <span class="lbl">дней</span>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-box">
+                            <span class="val">{{ timeLeft()?.hours | number:'2.0-0' }}</span>
+                            <span class="lbl">часов</span>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-box">
+                            <span class="val">{{ timeLeft()?.minutes | number:'2.0-0' }}</span>
+                            <span class="lbl">мин</span>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-box">
+                            <span class="val">{{ timeLeft()?.seconds | number:'2.0-0' }}</span>
+                            <span class="lbl">сек</span>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+
+            <div class="banner-decoration">
+                <span class="material-symbols-outlined dec-icon icon-1">eco</span>
+                <span class="material-symbols-outlined dec-icon icon-2">local_offer</span>
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-xl">
+        <div class="section-header mb-lg">
+            <h2>Товары, участвующие в акции</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="products-grid">
+            @for (product of campaign()?.products; track product.id) {
+            <app-product-card [product]="product" class="animate-fade-in"></app-product-card>
+            } @empty {
+            <div class="empty-products text-center py-xl">
+                <span class="material-symbols-outlined"
+                    style="font-size: 48px; color: var(--color-text-tertiary);">inventory_2</span>
+                <p class="text-secondary mt-md">В данной акции пока нет товаров</p>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+}
