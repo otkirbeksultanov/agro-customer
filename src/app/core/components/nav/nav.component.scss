@@ -93,12 +93,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 15px;
+    padding: 12px 20px;
+    /* Increased padding for more air */
     color: #333;
     font-weight: 500;
     text-decoration: none !important;
     border-radius: 8px;
     transition: 0.2s;
+    cursor: pointer;
 }
 
 .cat_link_rebuilt:hover {
@@ -109,10 +111,11 @@
 .sub_menu_rebuilt {
     position: absolute;
     left: 100%;
-    top: -5px;
-    width: 250px;
+    /* Clear gap between menus */
+    top: -10px;
+    width: 270px;
     background: #fff;
-    box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.1);
     border: 1px solid #eee;
     border-radius: 12px;
     padding: 10px 0;
@@ -122,21 +125,48 @@
     z-index: 1001;
 }
 
-.cat_item_rebuilt:hover > .sub_menu_rebuilt {
+.cat_item_rebuilt:hover>.sub_menu_rebuilt {
     opacity: 1;
     visibility: visible;
     margin-left: 5px;
 }
 
-/* THE INVISIBLE BRIDGE */
+/* THE INVISIBLE BRIDGE - Expanded to cover the larger gap */
 .cat_item_rebuilt::after {
     content: '';
     position: absolute;
     top: 0;
-    right: -25px;
-    width: 25px;
+    right: -35px;
+    width: 35px;
     height: 100%;
     z-index: 1;
+}
+
+.cat_icon_box_rebuilt {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f9f2;
+    border-radius: 6px;
+    color: #2b9e4d;
+    font-size: 14px;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    &.sub {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+        background: transparent;
+    }
+
+    img {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+    }
 }
 
 /* Central Links - PURE CSS FOR HOVER LINE */
@@ -146,7 +176,8 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    height: 80px; /* Force center row height */
+    height: 80px;
+    /* Force center row height */
     gap: 30px;
 }
 
@@ -177,7 +208,8 @@
 .nav_links_rebuilt li a::after {
     content: '';
     position: absolute;
-    bottom: 25px; /* Adjust this to put the line in the right place */
+    bottom: 25px;
+    /* Adjust this to put the line in the right place */
     left: 0;
     width: 0;
     height: 2px;
@@ -249,10 +281,11 @@
     font-weight: 800;
     color: #1a1a1a;
 }
+
 /* Mini Cart Items Modernized */
 .cart_item_rebuilt {
     transition: all 0.3s ease;
-    
+
     .cart_img_rebuilt {
         width: 70px;
         height: 70px;
@@ -338,7 +371,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     transition: 0.2s;
 
     i {
@@ -348,7 +381,10 @@
 
     &:hover {
         background: #2b9e4d;
-        i { color: #fff; }
+
+        i {
+            color: #fff;
+        }
     }
 }
 
