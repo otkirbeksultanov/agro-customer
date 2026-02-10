@@ -1,0 +1,41 @@
+<div class="blog-card-premium">
+    <div class="card-img-container">
+        <img *ngIf="post.mainImageUrl" [src]="post.mainImageUrl" [alt]="post.title" class="premium-bg-img">
+        <div *ngIf="!post.mainImageUrl" class="premium-placeholder">
+            <i class="far fa-image"></i>
+        </div>
+        <div class="category-overlay" *ngIf="post.tags && post.tags.length > 0">
+            <span class="category-pill">{{ post.tags[0] }}</span>
+        </div>
+    </div>
+
+    <div class="card-premium-body">
+        <div class="premium-meta">
+            <span class="meta-icon-text">
+                <i class="far fa-user"></i>
+                {{ post.authorName }}
+            </span>
+            <span class="meta-icon-text">
+                <i class="far fa-calendar-alt"></i>
+                {{ post.createdAt | date:'dd.MM.yyyy' }}
+            </span>
+        </div>
+
+        <h3 class="premium-card-title">
+            <a [routerLink]="['/blog', post.id]">{{ post.title }}</a>
+        </h3>
+
+        <p class="premium-card-desc" *ngIf="post.description">
+            {{ post.description }}
+        </p>
+
+        <div class="premium-card-footer">
+            <a [routerLink]="['/blog', post.id]" class="premium-read-btn">
+                <span>Подробнее</span>
+                <div class="btn-icon">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

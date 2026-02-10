@@ -1,0 +1,96 @@
+/* Global Overrides for Rich Text Content (Quill) */
+
+/* 1. Resetting the aggressive vendor theme resets */
+.ql-editor {
+    padding: 0 !important;
+}
+
+/* 2. Compact Typography Spacing 
+   The user feels the previous spaces were too 'manual' and large. 
+   We reduce the margin-bottom to a more natural 0.75rem. */
+.ql-editor p {
+    margin-bottom: 0.75rem !important;
+    line-height: 1.6;
+    display: block !important;
+}
+
+/* Fix for empty lines: 
+   If a paragraph is empty or just has a break, we don't want a full margin. */
+.ql-editor p:empty,
+.ql-editor p:has(> br:only-child) {
+    margin-bottom: 0 !important;
+    min-height: 1rem;
+}
+
+/* 3. List Visibility FIX (Force markers to be visible) */
+.ql-editor ul,
+.ql-editor ol {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-left: 1.5rem !important;
+    display: block !important;
+    list-style-position: outside !important;
+}
+
+.ql-editor ul {
+    list-style-type: disc !important;
+}
+
+.ql-editor ol {
+    list-style-type: decimal !important;
+}
+
+.ql-editor li {
+    display: list-item !important;
+    list-style: inherit !important;
+    margin-bottom: 0.2rem !important;
+}
+
+/* Crucial: Kill any vendor styles that hide list markers */
+.ql-editor li::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* 4. Image Fix (Remove distortion) */
+.ql-editor img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    display: block;
+    margin: 1.5rem auto !important;
+    border-radius: 8px;
+}
+
+/* 5. Utility Classes */
+.ql-align-center {
+    text-align: center !important;
+}
+
+.ql-align-right {
+    text-align: right !important;
+}
+
+.ql-align-justify {
+    text-align: justify !important;
+}
+
+.ql-indent-1 {
+    padding-left: 2rem !important;
+}
+
+.ql-indent-2 {
+    padding-left: 4rem !important;
+}
+
+/* 6. Headings - make them more compact */
+.ql-editor h1,
+.ql-editor h2,
+.ql-editor h3 {
+    color: #064e3b;
+    font-weight: 800;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+    line-height: 1.2;
+}

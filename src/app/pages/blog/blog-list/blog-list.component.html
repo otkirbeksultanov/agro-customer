@@ -1,0 +1,53 @@
+<app-page-breadcrumb [title]="'Блог и Новости'"
+    [links]="[{label: 'Главная', url: '/'}, {label: 'Блог'}]"></app-page-breadcrumb>
+
+<section class="blog-listing-wrapper py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-xl-8 m-auto text-center">
+                <div class="premium-heading">
+                    <span class="sub-title">Наш Блог</span>
+                    <h2 class="main-title">Мир Живой Природы и Фермерства</h2>
+                    <div class="accent-line"></div>
+                    <p class="desc-text text-muted">Погрузитесь в истории наших фермеров, узнайте секреты выращивания
+                        натуральных продуктов и получите полезные советы для здорового образа жизни.</p>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="loading()" class="loading-container">
+            <div class="premium-loader"></div>
+            <p>Загружаем свежие новости...</p>
+        </div>
+
+        <div *ngIf="!loading() && posts().length === 0" class="empty-blog-state">
+            <div class="empty-icon">
+                <i class="far fa-newspaper"></i>
+            </div>
+            <h3>Статей пока нет</h3>
+            <p>Подпишитесь на наши новости, чтобы не пропустить обновления!</p>
+            <button class="common_btn mt-3" routerLink="/">На главную <span></span></button>
+        </div>
+
+        <div class="row g-4" *ngIf="!loading() && posts().length > 0">
+            <div class="col-xl-4 col-lg-6 col-md-6" *ngFor="let post of posts()">
+                <app-blog-card [post]="post"></app-blog-card>
+            </div>
+        </div>
+
+        <!-- Optional Pagination Placeholder -->
+        <div class="row mt-5" *ngIf="!loading() && posts().length > 0">
+            <div class="col-12 d-flex justify-content-center">
+                <nav class="premium-pagination">
+                    <ul class="pagination">
+                        <li class="page-item disabled"><a class="page-link" href="javascript:void(0)"><i
+                                    class="fas fa-arrow-left"></i></a></li>
+                        <li class="page-item active"><a class="page-link" href="javascript:void(0)">1</a></li>
+                        <li class="page-item disabled"><a class="page-link" href="javascript:void(0)"><i
+                                    class="fas fa-arrow-right"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>

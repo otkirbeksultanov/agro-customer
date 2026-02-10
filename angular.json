@@ -20,8 +20,8 @@
               "zone.js"
             ],
             "allowedCommonJsDependencies": [
-               "prismjs",
-               "polylabel"
+              "prismjs",
+              "polylabel"
             ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
@@ -31,7 +31,6 @@
             "styles": [
               "src/custom-theme.scss",
               "node_modules/jquery-nice-select/css/nice-select.css",
-              "src/styles.css",
               "@angular/material/prebuilt-themes/azure-blue.css",
               "src/assets/css/bootstrap.min.css",
               "src/assets/css/slick.css",
@@ -50,7 +49,8 @@
               "src/assets/css/responsive.css",
               "node_modules/slick-carousel/slick/slick.css",
               "node_modules/slick-carousel/slick/slick-theme.css",
-              "node_modules/leaflet/dist/leaflet.css"
+              "node_modules/leaflet/dist/leaflet.css",
+              "src/styles.css"
             ],
             "scripts": [
               "jquery/dist/jquery.min.js",

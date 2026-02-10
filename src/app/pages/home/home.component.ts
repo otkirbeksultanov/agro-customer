@@ -15,6 +15,9 @@ import { KeycloakService } from "keycloak-angular";
 import { AuthService } from "../../core/services/auth.service";
 import { CartService } from "../../core/services/cart.service";
 import { ModalService } from "../../core/services/modal.service";
+import { BlogService } from "../../core/services/blog.service";
+import { BlogCardComponent } from "../../shared/components/blog-card/blog-card.component";
+import { BlogPostListDto } from "../../models/Blog";
 
 @Component({
     selector: 'app-home',
@@ -28,7 +31,8 @@ import { ModalService } from "../../core/services/modal.service";
         CurrencyPipe,
         ModalComponent,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+        BlogCardComponent
     ],
     templateUrl: './home.component.html',
     styleUrl: './home.component.scss'
@@ -43,6 +47,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     quantity = 1;
     authenticated: any;
     alreadyInCart: any;
+    latestPosts: BlogPostListDto[] = [];
 
     targetDate = new Date();
     diff: number = 0;
@@ -101,7 +106,8 @@ export class HomeComponent implements OnInit, OnDestroy {
         private authService: AuthService,
         private favoriteService: FavoriteService,
         private ratingService: ReviewService,
-        private modalService: ModalService) {
+        private modalService: ModalService,
+        private blogService: BlogService) {
 
         this.categoriesWithProducts$ = productService.getTopCategoriesWithProducts();
 
@@ -116,6 +122,16 @@ export class HomeComponent implements OnInit, OnDestroy {
         }, 1000);
 
         this.updateCountdown();
+        this.loadLatestPosts();
+    }
+
+    loadLatestPosts() {
+        this.blogService.getAllPosts().subscribe({
+            next: (posts) => {
+                this.latestPosts = posts.slice(0, 3);
+            },
+            error: (err) => console.error('Error loading home posts:', err)
+        });
     }
 
     updateCountdown() {

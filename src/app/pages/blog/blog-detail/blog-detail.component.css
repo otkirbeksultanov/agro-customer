@@ -1,0 +1,333 @@
+.agro-blog-wrap {
+    background-color: #fafbf9;
+    /* Subtle organic off-white */
+    color: #2d3436;
+    font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+/* Article Header */
+.article-header {
+    margin-bottom: 3.5rem;
+}
+
+.agro-badge {
+    background: #ecfdf5;
+    color: #16a34a;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 5px;
+}
+
+.article-title {
+    font-size: 2.75rem;
+    color: #064e3b;
+    /* Deep forest green */
+    line-height: 1.25;
+}
+
+.article-meta-group {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    color: #64748b;
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+            color: #16a34a;
+        }
+    }
+}
+
+/* Image Handling (Controlled Size) */
+.featured-image-box {
+    max-width: 900px;
+    margin: 0 auto 4rem;
+
+    img {
+        max-height: 500px;
+        width: 100%;
+        object-fit: cover;
+        box-shadow: none !important;
+    }
+}
+
+/* Article Content Structure */
+.article-content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #334155;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+}
+
+/* Share Section */
+.share-card {
+    background: white;
+    padding: 1.5rem 2.5rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+}
+
+.share-label {
+    font-weight: 700;
+    color: #64748b;
+}
+
+.share-icons {
+    display: flex;
+    gap: 15px;
+
+    .share-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: transform 0.3s ease;
+        text-decoration: none;
+
+        &:hover {
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        &.fb {
+            background: #1877f2;
+        }
+
+        &.tw {
+            background: #1da1f2;
+        }
+
+        &.vk {
+            background: #4c75a3;
+        }
+
+        &.wa {
+            background: #25d366;
+        }
+    }
+}
+
+/* Discussion / Comments Tree */
+.discussion-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #064e3b;
+    position: relative;
+    padding-bottom: 15px;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: #16a34a;
+        border-radius: 2px;
+    }
+}
+
+.comment-node {
+    background: white;
+    border: 1px solid #f1f5f9;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: #16a34a;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+}
+
+.reply-node {
+    background: #f8fafc;
+    border-left: 4px solid #cbd5e1;
+}
+
+.user-avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+
+    &.sm {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+        border-radius: 10px;
+    }
+}
+
+.comment-time {
+    font-size: 0.8rem;
+    color: #94a3b8;
+
+    &.xsmall {
+        font-size: 0.7rem;
+    }
+}
+
+.btn-reply-link {
+    background: transparent;
+    border: none;
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+
+    &:hover {
+        color: #064e3b;
+    }
+}
+
+/* Comment Form Design */
+.comment-form-container {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(6, 78, 59, 0.1);
+    border: 1px solid #f1f5f9;
+}
+
+.form-header-box {
+    background: #f0fdf4;
+    border-bottom: 1px solid #dcfce7;
+
+    h4 {
+        color: #064e3b;
+    }
+}
+
+.reply-indicator-tag {
+    background: white;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #16a34a;
+    border: 1px solid #dcfce7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-close-reply {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    padding: 0;
+    margin-left: 5px;
+}
+
+.agro-field {
+    background: #f8fafc;
+    border: 2px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    transition: all 0.3s;
+
+    &:focus {
+        background: white;
+        border-color: #16a34a;
+        box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1);
+    }
+}
+
+.form-label {
+    font-weight: 700;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.btn-agro-submit {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    transition: all 0.3s;
+    box-shadow: 0 10px 15px -3px rgba(22, 163, 74, 0.3);
+
+    &:hover:not(:disabled) {
+        background: #064e3b;
+        transform: translateY(-2px);
+        box-shadow: 0 20px 25px -5px rgba(22, 163, 74, 0.4);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        box-shadow: none;
+    }
+}
+
+/* Spinner */
+.agro-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f0fdf4;
+    border-top: 4px solid #16a34a;
+    border-radius: 50%;
+    animation: agro-spin 1s linear infinite;
+}
+
+@keyframes agro-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Mobile Tweaks */
+@media (max-width: 768px) {
+    .article-title {
+        font-size: 2rem;
+    }
+
+    .featured-image-box img {
+        max-height: 300px;
+    }
+
+    .share-card {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .replies-indented {
+        margin-left: 1rem !important;
+    }
+
+    .form-body-box {
+        padding: 2rem;
+    }
+}

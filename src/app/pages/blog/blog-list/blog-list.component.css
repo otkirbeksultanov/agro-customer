@@ -1,0 +1,151 @@
+.blog-listing-wrapper {
+    background-color: #ffffff;
+    /* Changed from gray #f8fafc */
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-heading {
+    .sub-title {
+        display: inline-block;
+        background: rgba(22, 163, 74, 0.1);
+        color: #16a34a;
+        padding: 6px 20px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .main-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    .accent-line {
+        width: 60px;
+        height: 4px;
+        background: #16a34a;
+        margin: 0 auto 25px;
+        border-radius: 10px;
+    }
+
+    .desc-text {
+        font-size: 1.15rem;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    color: #64748b;
+
+    .premium-loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid #f1f5f9;
+        border-top: 3px solid #16a34a;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.empty-blog-state {
+    text-align: center;
+    padding: 120px 0;
+    background: #f8fafc;
+    border-radius: 30px;
+    border: 2px dashed #e2e8f0;
+
+    .empty-icon {
+        font-size: 5rem;
+        color: #cbd5e1;
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+}
+
+/* Pagination Styles */
+.premium-pagination {
+    .pagination {
+        gap: 10px;
+        border: none;
+
+        .page-item {
+            .page-link {
+                width: 45px;
+                height: 45px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px !important;
+                border: 1px solid #e2e8f0;
+                color: #64748b;
+                font-weight: 700;
+                transition: all 0.3s;
+
+                &:hover {
+                    background: #f8fafc;
+                    color: #16a34a;
+                    border-color: #16a34a;
+                }
+            }
+
+            &.active .page-link {
+                background: #16a34a;
+                color: white;
+                border-color: #16a34a;
+                box-shadow: 0 8px 15px rgba(22, 163, 74, 0.25);
+            }
+
+            &.disabled .page-link {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .premium-heading .main-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .premium-heading .main-title {
+        font-size: 1.8rem;
+    }
+}

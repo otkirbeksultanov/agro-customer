@@ -457,6 +457,35 @@
   </div>
 </section>
 
+<section class="blog_3 blog_2 pt_95 xs_pt_75">
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-6 m-auto">
+        <div class="section_heading mb_50">
+          <h4>Наш Блог</h4>
+          <h2>Последние Новости и Статьи</h2>
+          <p>Свежие истории от наших фермеров и полезные советы для здорового питания.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row" *ngIf="latestPosts.length > 0">
+      <div class="col-lg-4 col-md-6 mb-4" *ngFor="let post of latestPosts">
+        <app-blog-card [post]="post"></app-blog-card>
+      </div>
+    </div>
+    <div class="row" *ngIf="latestPosts.length === 0">
+      <div class="col-12 text-center py-5 text-muted">
+        Ни одной статьи пока не добавлено.
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 text-center">
+        <a routerLink="/blog" class="common_btn">Посмотреть все статьи <span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <app-modal #cartModal [width]="'800px'" [height]="'450px'">
   <div class="row align-items-center">
     <div class="col-xl-6">

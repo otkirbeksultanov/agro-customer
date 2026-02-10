@@ -1,0 +1,228 @@
+<app-page-breadcrumb [title]="post()?.title || 'Статья'"
+    [links]="[{label: 'Главная', url: '/'}, {label: 'Блог', url: '/blog'}, {label: 'Статья'}]"></app-page-breadcrumb>
+
+<section class="agro-blog-wrap pb-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-9 mx-auto">
+
+                <div *ngIf="loading()" class="detail-loading text-center py-5">
+                    <div class="agro-spinner"></div>
+                    <p class="mt-3 agro-text-muted">Собираем информацию...</p>
+                </div>
+
+                <div class="blog-main-content mt-5" *ngIf="post() as p">
+                    <!-- Article Header -->
+                    <div class="article-header text-center mb-5">
+                        <div class="category-badges mb-3" *ngIf="p.tags.length > 0">
+                            <span class="agro-badge" *ngFor="let tag of p.tags">{{ tag }}</span>
+                        </div>
+                        <h1 class="article-title fw-bold mb-4">{{ p.title }}</h1>
+
+                        <div class="article-meta-group">
+                            <div class="meta-item">
+                                <i class="far fa-calendar-alt"></i>
+                                <span>{{ p.createdAt | date:'dd.MM.yyyy' }}</span>
+                            </div>
+                            <div class="meta-item author">
+                                <i class="far fa-user"></i>
+                                <span>{{ p.authorName }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="far fa-comment"></i>
+                                <span>{{ comments().length }} {{ getCommentWord(comments().length) }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Image (Controlled Size, No Shadow) -->
+                    <div class="featured-image-box" *ngIf="p.mainImageUrl">
+                        <img [src]="p.mainImageUrl" [alt]="p.title" class="img-fluid rounded-4">
+                    </div>
+
+                    <!-- Article Body -->
+                    <div class="article-content mb-5 ql-editor" [innerHTML]="p.content"></div>
+
+                    <!-- Share Section -->
+                    <div class="agro-share-section mb-5">
+                        <div class="share-card">
+                            <span class="share-label">Поделиться записью:</span>
+                            <div class="share-icons">
+                                <a href="javascript:void(0)" class="share-link fb"><i class="fab fa-facebook-f"></i></a>
+                                <a href="javascript:void(0)" class="share-link tw"><i class="fab fa-twitter"></i></a>
+                                <a href="javascript:void(0)" class="share-link vk"><i class="fab fa-vk"></i></a>
+                                <a href="javascript:void(0)" class="share-link wa"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion Section -->
+                    <div class="discussion-wrap mt-5 pt-5 border-top">
+                        <h3 class="discussion-title mb-5">Обсуждение статьи</h3>
+
+                        <div class="comments-list-tree">
+                            <div *ngFor="let root of rootComments()" class="comment-branch mb-4">
+                                <!-- Root Comment -->
+                                <div class="comment-node main-node p-4">
+                                    <div class="node-header d-flex justify-content-between mb-3">
+                                        <div class="user-info d-flex align-items-center gap-3">
+                                            <div class="user-avatar-placeholder">
+                                                {{ (root.authorName[0] || 'A').toUpperCase() }}
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0 fw-bold">{{ root.authorName }}</h6>
+                                                <span class="comment-time">{{ root.createdAt | date:'dd.MM.yyyy HH:mm'
+                                                    }}</span>
+                                            </div>
+                                        </div>
+                                        <button class="btn-reply-link" (click)="setReply(root.id)">
+                                            <i class="fas fa-reply me-1"></i> Ответить
+                                        </button>
+                                    </div>
+                                    <div class="node-content text-secondary">
+                                        {{ root.content }}
+                                    </div>
+
+                                    <!-- In-line Reply Form for Root -->
+                                    <div *ngIf="activeReplyId() === root.id" class="inline-reply-form mt-4">
+                                        <form [formGroup]="commentForm" (ngSubmit)="submitComment(root.id)">
+                                            <div class="row" *ngIf="!isAuthenticated()">
+                                                <div class="col-md-6 mb-2">
+                                                    <input type="text" class="form-control form-control-sm agro-field"
+                                                        formControlName="guestName" placeholder="Ваше имя">
+                                                </div>
+                                                <div class="col-md-6 mb-2">
+                                                    <input type="email" class="form-control form-control-sm agro-field"
+                                                        formControlName="guestEmail" placeholder="Email">
+                                                </div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <textarea class="form-control form-control-sm agro-field"
+                                                    formControlName="content" rows="2"
+                                                    placeholder="Ответить..."></textarea>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-link btn-sm text-danger me-2"
+                                                    (click)="activeReplyId.set(null)">Отмена</button>
+                                                <button type="submit" class="btn btn-agro-submit btn-sm px-4"
+                                                    [disabled]="commentForm.invalid || submittingComment()">
+                                                    Отправить
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Replies -->
+                                <div class="replies-indented ms-5 mt-3">
+                                    <div *ngFor="let reply of getReplies(root.id)"
+                                        class="comment-node reply-node p-3 mb-3">
+                                        <div class="node-header d-flex justify-content-between mb-2">
+                                            <div class="user-info d-flex align-items-center gap-2">
+                                                <div class="user-avatar-placeholder sm">
+                                                    {{ (reply.authorName[0] || 'A').toUpperCase() }}
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-0 fw-bold small">{{ reply.authorName }}</h6>
+                                                    <span class="comment-time xsmall">{{ reply.createdAt |
+                                                        date:'dd.MM.yyyy HH:mm' }}</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-reply-link small" (click)="setReply(reply.id)">
+                                                <i class="fas fa-reply me-1"></i>
+                                            </button>
+                                        </div>
+                                        <div class="node-content small text-secondary">
+                                            {{ reply.content }}
+                                        </div>
+
+                                        <!-- In-line Reply Form for Reply -->
+                                        <div *ngIf="activeReplyId() === reply.id" class="inline-reply-form mt-3">
+                                            <form [formGroup]="commentForm" (ngSubmit)="submitComment(root.id)">
+                                                <div class="row" *ngIf="!isAuthenticated()">
+                                                    <div class="col-md-6 mb-2">
+                                                        <input type="text"
+                                                            class="form-control form-control-sm agro-field"
+                                                            formControlName="guestName" placeholder="Ваше имя">
+                                                    </div>
+                                                    <div class="col-md-6 mb-2">
+                                                        <input type="email"
+                                                            class="form-control form-control-sm agro-field"
+                                                            formControlName="guestEmail" placeholder="Email">
+                                                    </div>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <textarea class="form-control form-control-sm agro-field"
+                                                        formControlName="content" rows="2"
+                                                        placeholder="Ответить..."></textarea>
+                                                </div>
+                                                <div class="text-end">
+                                                    <button type="button" class="btn btn-link btn-sm text-danger me-2"
+                                                        (click)="activeReplyId.set(null)">Отмена</button>
+                                                    <button type="submit" class="btn btn-agro-submit btn-sm px-4"
+                                                        [disabled]="commentForm.invalid || submittingComment()">
+                                                        Отправить
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="comments().length === 0" class="empty-comments py-5 text-center">
+                                <div class="agro-icon-blob mb-3"><i class="far fa-comments"></i></div>
+                                <p class="text-muted">Пока нет комментариев. Начните беседу первым!</p>
+                            </div>
+                        </div>
+
+                        <!-- Main Comment Form -->
+                        <div id="commentFormSection" class="comment-form-container mt-5" *ngIf="!activeReplyId()">
+                            <div class="form-header-box p-4 rounded-top">
+                                <h4 class="mb-0 fw-bold">Оставить отзыв</h4>
+                            </div>
+
+                            <div class="form-body-box p-4 p-md-5">
+                                <form [formGroup]="commentForm" (ngSubmit)="submitComment()">
+                                    <div class="row" *ngIf="!isAuthenticated()">
+                                        <div class="col-md-6 mb-4">
+                                            <div class="agro-input-group">
+                                                <label class="form-label">Ваше имя</label>
+                                                <input type="text" class="form-control agro-field"
+                                                    formControlName="guestName" placeholder="Введите имя">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-4">
+                                            <div class="agro-input-group">
+                                                <label class="form-label">Email (не публикуется)</label>
+                                                <input type="email" class="form-control agro-field"
+                                                    formControlName="guestEmail" placeholder="example@mail.com">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <div class="agro-input-group">
+                                            <label class="form-label">Сообщение</label>
+                                            <textarea class="form-control agro-field" formControlName="content" rows="5"
+                                                placeholder="Что вы думаете об этом?"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-agro-submit px-5"
+                                            [disabled]="commentForm.invalid || submittingComment()">
+                                            <span *ngIf="submittingComment()"
+                                                class="spinner-grow spinner-grow-sm me-2"></span>
+                                            {{ submittingComment() ? 'Отправляем...' : 'Опубликовать' }}
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
