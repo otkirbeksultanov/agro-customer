@@ -153,11 +153,31 @@ export class DetailsComponent implements OnInit, OnDestroy {
         unit: attr.unit ?? null
       }));
 
-      const additionalInfoArray = Object.entries(data.additionalInfo || {}).map(
-        ([key, value]) => ({ name: key, value: String(value) })
-      );
+      let additionalInfoArray: { name: string; value: string }[] = [];
+      if (data.additionalInfo) {
+        try {
+          const addInfo = typeof data.additionalInfo === 'string'
+            ? JSON.parse(data.additionalInfo)
+            : data.additionalInfo;
+
+          if (Array.isArray(addInfo)) {
+            additionalInfoArray = addInfo.map((item: any) => ({
+              name: item.key || item.name,
+              value: String(item.value)
+            }));
+          } else if (typeof addInfo === 'object' && addInfo !== null) {
+            additionalInfoArray = Object.entries(addInfo).map(
+              ([key, value]) => ({ name: key, value: String(value) })
+            );
+          }
+        } catch (e) {
+          console.error('Failed to parse additionalInfo', e);
+        }
+      }
 
       this.allCharacteristics = [
+        ...(data.productType ? [{ name: 'Тип продукта', value: data.productType.name }] : []),
+        ...(data.listingType ? [{ name: 'Тип листинга', value: data.listingType.name }] : []),
         ...attributesArray,
         ...additionalInfoArray
       ];

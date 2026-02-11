@@ -23,6 +23,8 @@ export interface ProductDetail {
     additionalInfo: string;
     attributes: ProductAttribute[];
     categories: Category[];
+    productType?: { id: number, code: string, name: string };
+    listingType?: { id: number, code: string, name: string };
     averageRating: number;
     productFarmer: {
         id: number;
