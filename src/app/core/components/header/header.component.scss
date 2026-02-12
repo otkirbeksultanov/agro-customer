@@ -89,6 +89,102 @@ header {
     transform: rotate(15deg) scale(1.1);
 }
 
+/* Suggestions Dropdown */
+.search_suggestions_dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    border: 1px solid #f0f0f0;
+    overflow-y: auto;
+    max-height: 450px;
+    z-index: 2000;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.suggestion_item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f8f8f8;
+
+    &:hover {
+        background: #f0f9f2;
+
+        h6 {
+            color: #2b9e4d;
+        }
+    }
+
+    img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #f5f5f5;
+        flex-shrink: 0;
+        border: 1px solid #eee;
+    }
+
+    .suggestion_info {
+        flex: 1;
+
+        h6 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0 0 2px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+
+        span {
+            font-size: 14px;
+            color: #2b9e4d;
+            font-weight: 700;
+            display: block;
+            margin-top: 2px;
+        }
+    }
+}
+
+.suggestion_footer {
+    padding: 12px 20px;
+    background: #fafafa;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+        background: #f0f9f2;
+        color: #2b9e4d;
+    }
+}
+
 /* Premium Support Label */
 .header_action_support {
     display: flex;
@@ -162,12 +258,14 @@ header {
     header {
         padding: 12px 0;
     }
+
     .search_dynamic_box {
         margin: 0;
         margin-top: 15px;
         order: 3;
         max-width: 100%;
     }
+
     .header_wrapper {
         flex-wrap: wrap;
     }

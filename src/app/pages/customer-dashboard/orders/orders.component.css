@@ -2,6 +2,21 @@
   padding: 0;
 }
 
+.relative-box {
+  position: relative;
+}
+
+.fade-content {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.fade-content.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
 .orders-header {
   display: flex;
   align-items: center;
@@ -290,13 +305,13 @@
     align-items: flex-start;
     gap: 12px;
   }
-  
+
   .order-info {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
-  
+
   .order-summary {
     flex-direction: column;
     gap: 12px;

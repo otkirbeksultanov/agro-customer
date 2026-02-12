@@ -1,11 +1,8 @@
 <div class="profile-container">
     <!-- Loading Overlay -->
-    <div class="loading-overlay" *ngIf="isLoading">
-        <div class="spinner"></div>
-        <p>Загрузка профиля...</p>
-    </div>
+    <app-loading-spinner [isVisible]="isLoading" [fullPage]="true" text="Загрузка профиля..."></app-loading-spinner>
 
-    <ng-container *ngIf="!isLoading">
+    <div class="fade-content" [class.visible]="!isLoading">
         <!-- Header Section -->
         <div class="profile-header">
             <div class="header-content">
@@ -109,7 +106,7 @@
                 </div>
             </div>
         </div>
-    </ng-container>
+    </div>
 </div>
 
 <app-address-selector (addressSelected)="onAddressChosen($event)"></app-address-selector>

@@ -1,70 +1,75 @@
-<div class="edit-profile-container">
-    <div class="edit-card">
-        <div class="card-header">
-            <h2><i class="fas fa-user-edit"></i> Редактировать профиль</h2>
-            <a routerLink="/profile" class="btn-cancel">Отмена</a>
+<div class="edit-profile-container relative-box">
+    <app-loading-spinner [isVisible]="isLoading" [fullPage]="true"
+        text="Загрузка данных профиля..."></app-loading-spinner>
+
+    <div class="fade-content" [class.visible]="!isLoading">
+        <div class="edit-card">
+            <div class="card-header">
+                <h2><i class="fas fa-user-edit"></i> Редактировать профиль</h2>
+                <a routerLink="/profile" class="btn-cancel">Отмена</a>
+            </div>
+
+            <form (ngSubmit)="onSubmit()" *ngIf="customerProfile">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" placeholder="Ваше имя" [(ngModel)]="customerProfile.firstName"
+                            name="firstName" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Фамилия</label>
+                        <input type="text" placeholder="Ваша фамилия" [(ngModel)]="customerProfile.lastName"
+                            name="lastName" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Номер телефона</label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__" [(ngModel)]="customerProfile.phone"
+                            name="phone" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Область</label>
+                        <select [(ngModel)]="selectedRegion" (ngModelChange)="onRegionChange($event)" name="region">
+                            <option value="">Выберите область</option>
+                            <option *ngFor="let region of regions" [value]="region.key">
+                                {{ region.name }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Город</label>
+                        <select [(ngModel)]="selectedCity" [disabled]="!selectedRegion" name="city"
+                            (ngModelChange)="onCityChange($event)">
+                            <option value="">
+                                {{ selectedRegion ? 'Выберите город' : 'Сначала выберите область' }}
+                            </option>
+                            <option *ngFor="let city of cities" [value]="city">
+                                {{ city }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Адрес доставки</label>
+                    <textarea rows="4" placeholder="Улица, дом, квартира..." [(ngModel)]="customerProfile.address"
+                        name="address"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i>
+                        Сохранить изменения
+                    </button>
+                </div>
+            </form>
         </div>
-
-        <form (ngSubmit)="onSubmit()" *ngIf="customerProfile">
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Имя</label>
-                    <input type="text" placeholder="Ваше имя" [(ngModel)]="customerProfile.firstName"
-                        name="firstName" />
-                </div>
-
-                <div class="form-group">
-                    <label>Фамилия</label>
-                    <input type="text" placeholder="Ваша фамилия" [(ngModel)]="customerProfile.lastName"
-                        name="lastName" />
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Номер телефона</label>
-                    <input type="tel" placeholder="+7 (___) ___-__-__" [(ngModel)]="customerProfile.phone"
-                        name="phone" />
-                </div>
-
-                <div class="form-group">
-                    <label>Область</label>
-                    <select [(ngModel)]="selectedRegion" (ngModelChange)="onRegionChange($event)" name="region">
-                        <option value="">Выберите область</option>
-                        <option *ngFor="let region of regions" [value]="region.key">
-                            {{ region.name }}
-                        </option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Город</label>
-                    <select [(ngModel)]="selectedCity" [disabled]="!selectedRegion" name="city"
-                        (ngModelChange)="onCityChange($event)">
-                        <option value="">
-                            {{ selectedRegion ? 'Выберите город' : 'Сначала выберите область' }}
-                        </option>
-                        <option *ngFor="let city of cities" [value]="city">
-                            {{ city }}
-                        </option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-group full-width">
-                <label>Адрес доставки</label>
-                <textarea rows="4" placeholder="Улица, дом, квартира..." [(ngModel)]="customerProfile.address"
-                    name="address"></textarea>
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="btn-save">
-                    <i class="fas fa-save"></i>
-                    Сохранить изменения
-                </button>
-            </div>
-        </form>
     </div>
 </div>

@@ -1,0 +1,76 @@
+<app-page-breadcrumb title="Центр поддержки"
+    [links]="[{label: 'Главная', url: '/'}, {label: 'Поддержка'}]"></app-page-breadcrumb>
+
+<section class="support_section pt_70 xs_pt_50 pb_100">
+    <div class="container">
+        <!-- Contact Information Header -->
+        <div class="row mb-5">
+            <div class="col-xl-6 col-lg-6 wow fadeInLeft">
+                <div class="contact_info_box h-100">
+                    <div class="section_title">
+                        <h2>Свяжитесь с нами</h2>
+                        <p>Наши специалисты готовы помочь вам в любое время дня и ночи.</p>
+                    </div>
+                    <ul class="contact_list mt-4">
+                        <li>
+                            <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="text">
+                                <span>Телефон поддержки</span>
+                                <a href="tel:+77001234567">+7 (700) 123-45-67</a>
+                                <a href="tel:+77007654321">+7 (700) 765-43-21</a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon"><i class="fas fa-envelope"></i></div>
+                            <div class="text">
+                                <span>Электронная почта</span>
+                                <a href="mailto:support@freshmat.kz">support@freshmat.kz</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-6 col-lg-6 wow fadeInRight mt-4 mt-lg-0">
+                <div class="chat_support_card h-100">
+                    <div class="chat_content">
+                        <div class="chat_icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="text-white">Онлайн чат</h3>
+                        <p class="text-white opacity-100">Получите мгновенный ответ от нашей команды поддержки в режиме
+                            реального времени.</p>
+                        <button class="common_btn mt-4">Начать чат</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="row mt-5 pt-4">
+            <div class="col-12 text-center wow fadeInUp">
+                <div class="section_title mb-5">
+                    <h2>Часто задаваемые вопросы</h2>
+                    <p>Найдите быстрые ответы на самые популярные вопросы наших пользователей.</p>
+                </div>
+            </div>
+            <div class="col-xl-10 offset-xl-1 col-lg-12">
+                <div class="faq_accordion">
+                    <div class="faq_item" *ngFor="let item of faqs; let i = index" [class.active]="item.isOpen">
+                        <div class="faq_header" (click)="toggleFaq(i)">
+                            <h5>{{ item.question }}</h5>
+                            <span class="faq_icon">
+                                <i class="fas fa-plus" *ngIf="!item.isOpen"></i>
+                                <i class="fas fa-minus" *ngIf="item.isOpen"></i>
+                            </span>
+                        </div>
+                        <div class="faq_body" [style.maxHeight]="item.isOpen ? '500px' : '0'">
+                            <div class="inner_content">
+                                <p>{{ item.answer }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

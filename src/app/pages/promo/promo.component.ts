@@ -4,12 +4,11 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CampaignService } from '../../core/services/campaign.service';
 import { Campaign } from '../../models/Campaign';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
-import { PageBreadcrumbComponent } from '../../shared/components/page-breadcrumb/page-breadcrumb.component';
 
 @Component({
     selector: 'app-promo',
     standalone: true,
-    imports: [CommonModule, RouterModule, ProductCardComponent, PageBreadcrumbComponent],
+    imports: [CommonModule, RouterModule, ProductCardComponent],
     templateUrl: './promo.component.html',
     styleUrl: './promo.component.css'
 })

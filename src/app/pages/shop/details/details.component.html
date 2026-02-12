@@ -3,7 +3,11 @@
 </app-page-breadcrumb>
 
 <section class="shop_details_modern pt-5 pb-5" [class.product_inactive]="!isPublished">
-    <div class="container">
+    <div class="container relative_box">
+        <app-loading-spinner [isVisible]="isLoading" [fullPage]="true" text="Загрузка товара..."></app-loading-spinner>
+    </div>
+
+    <div class="container fade_content" [class.visible]="!isLoading">
         <!-- Inactive Product Alert -->
         <div class="inactive_alert_banner animate-slide-up" *ngIf="!isPublished">
             <div class="alert_content">
@@ -30,7 +34,7 @@
                     <div class="thumbnails_grid" *ngIf="(product.images?.length || 0) > 1">
                         <div class="thumb_item" *ngFor="let image of product.images; let i = index"
                             [class.active]="i === selectedIndex" (click)="selectImage(i)">
-                            <img [src]="image" alt="thumbnail">
+                            <img [src]="image.url" alt="thumbnail" class="thumb_img">
                         </div>
                     </div>
                 </div>
@@ -105,15 +109,15 @@
                     <div class="vendor_content">
                         <div class="vendor_header">
                             <div class="farmer_img_wrapper">
-                                <img [src]="product.productFarmer?.avatarUrl || 'assets/images/default_avatar.png'"
+                                <img [src]="product.productFarmer.avatarUrl || 'assets/images/default_avatar.png'"
                                     alt="Farmer">
                                 <div class="verified_badge"
-                                    *ngIf="product.productFarmer?.verificationStatus === 'APPROVED'"
+                                    *ngIf="product.productFarmer.verificationStatus === 'APPROVED'"
                                     title="Проверенный продавец">
                                     <i class='bx bxs-check-shield'></i>
                                 </div>
                             </div>
-                            <h4 class="vendor_name">{{ product.productFarmer?.farmName }}</h4>
+                            <h4 class="vendor_name">{{ product.productFarmer.farmName }}</h4>
                             <span class="vendor_status" [ngClass]="getFarmerStatusClass">
                                 {{ getFarmerStatusLabel }}
                             </span>
@@ -124,21 +128,21 @@
                                 <i class="fas fa-phone-alt"></i>
                                 <div class="v_info">
                                     <label>Телефон</label>
-                                    <span>{{ product.productFarmer?.contactPhone || 'Не указан' }}</span>
+                                    <span>{{ product.productFarmer.contactPhone || 'Не указан' }}</span>
                                 </div>
                             </div>
                             <div class="v_detail">
                                 <i class="fas fa-envelope"></i>
                                 <div class="v_info">
                                     <label>Email</label>
-                                    <span>{{ product.productFarmer?.contactEmail || 'Не указан' }}</span>
+                                    <span>{{ product.productFarmer.contactEmail || 'Не указан' }}</span>
                                 </div>
                             </div>
                             <div class="v_detail">
                                 <i class="fas fa-map-marker-alt"></i>
                                 <div class="v_info">
                                     <label>Адрес</label>
-                                    <span class="address_text">{{ product.productFarmer?.farmAddress || 'Не указан'
+                                    <span class="address_text">{{ product.productFarmer.farmAddress || 'Не указан'
                                         }}</span>
                                 </div>
                             </div>
@@ -186,10 +190,12 @@
 
                         <!-- Specifications -->
                         <div class="tab-pane fade" id="spec" role="tabpanel">
-                            <div class="specs_grid">
-                                <div class="spec_item" *ngFor="let item of allCharacteristics">
-                                    <span class="label">{{ item.name }}</span>
-                                    <span class="value">{{ item.value }}{{ item.unit ? ' ' + item.unit : '' }}</span>
+                            <div class="specs_list_modern">
+                                <div class="spec_row_modern" *ngFor="let item of allCharacteristics">
+                                    <span class="spec_label">{{ item.name }}</span>
+                                    <div class="spec_dots"></div>
+                                    <span class="spec_value">{{ item.value }}{{ item.unit ? ' ' + item.unit : ''
+                                        }}</span>
                                 </div>
                             </div>
                         </div>
@@ -355,9 +361,9 @@
             <div class="hero_gradient_bg"></div>
             <div class="hero_content_premium">
                 <div class="farmer_avatar_premium">
-                    <img [src]="product.productFarmer?.avatarUrl || 'assets/images/default_avatar.png'" alt="Farmer">
+                    <img [src]="product.productFarmer.avatarUrl || 'assets/images/default_avatar.png'" alt="Farmer">
                     <div class="verification_badge_premium"
-                        *ngIf="product.productFarmer?.verificationStatus === 'APPROVED'">
+                        *ngIf="product.productFarmer.verificationStatus === 'APPROVED'">
                         <i class='bx bxs-check-shield'></i>
                     </div>
                 </div>
@@ -365,12 +371,12 @@
                     <div class="badge_row">
                         <span class="status_badge_premium" [ngClass]="getFarmerStatusClass">{{ getFarmerStatusLabel
                             }}</span>
-                        <span class="status_badge_premium member_since" *ngIf="product.productFarmer?.memberSince">
-                            На Agro с {{ product.productFarmer?.memberSince | date:'yyyy' }}
+                        <span class="status_badge_premium member_since" *ngIf="product.productFarmer.memberSince">
+                            На Freshmat с {{ product.productFarmer.memberSince }}
                         </span>
                     </div>
-                    <h2 class="farm_title_premium">{{ product.productFarmer?.farmName }}</h2>
-                    <p class="owner_name_premium">{{ product.productFarmer?.officialContactFio }}</p>
+                    <h2 class="farm_title_premium">{{ product.productFarmer.farmName }}</h2>
+                    <p class="owner_name_premium">{{ product.productFarmer.officialContactFio }}</p>
                 </div>
             </div>
         </div>
@@ -392,7 +398,7 @@
                                 <div class="skeleton_loading skeleton_text half"></div>
                             </div>
                             <p class="description_text_premium" *ngIf="!isModalLoading">
-                                {{ product.productFarmer?.description || 'Фермерское хозяйство заботится о качестве
+                                {{ product.productFarmer.description || 'Фермерское хозяйство заботится о качестве
                                 своей продукции, но пока не добавило подробное описание.' }}
                             </p>
                         </section>
@@ -407,31 +413,30 @@
                                 <div class="skeleton_loading skeleton_box" *ngFor="let i of [1,2,3,4,5,6]"></div>
                             </div>
                             <div class="premium_gallery_grid"
-                                *ngIf="!isModalLoading && product.productFarmer?.gallery?.length">
-                                <div class="premium_gallery_item" *ngFor="let img of product.productFarmer?.gallery">
+                                *ngIf="!isModalLoading && product.productFarmer.gallery?.length">
+                                <div class="premium_gallery_item" *ngFor="let img of product.productFarmer.gallery">
                                     <img [src]="img" alt="Farm photo">
                                 </div>
                             </div>
-                            <p class="text-muted" *ngIf="!isModalLoading && !product.productFarmer?.gallery?.length">
+                            <p class="text-muted" *ngIf="!isModalLoading && !product.productFarmer.gallery?.length">
                                 Галерея фотографий пока не заполнена.
                             </p>
                         </section>
 
                         <!-- Stats Strip -->
-                        <div class="stats_strip_premium"
-                            *ngIf="!isModalLoading && product.productFarmer?.productsCount">
+                        <div class="stats_strip_premium" *ngIf="!isModalLoading && product.productFarmer.productsCount">
                             <div class="stat_item">
-                                <span class="stat_val">{{ product.productFarmer?.productsCount }}</span>
+                                <span class="stat_val">{{ product.productFarmer.productsCount }}</span>
                                 <span class="stat_label">Товары</span>
                             </div>
                             <div class="stat_divider"></div>
                             <div class="stat_item">
-                                <span class="stat_val">{{ product.productFarmer?.rating || '5.0' }}</span>
+                                <span class="stat_val">{{ product.productFarmer.rating || '5.0' }}</span>
                                 <span class="stat_label">Рейтинг</span>
                             </div>
                             <div class="stat_divider"></div>
                             <div class="stat_item">
-                                <span class="stat_val">{{ product.productFarmer?.reviewsCount || 0 }}</span>
+                                <span class="stat_val">{{ product.productFarmer.reviewsCount || 0 }}</span>
                                 <span class="stat_label">Отзывы</span>
                             </div>
                         </div>
@@ -458,39 +463,39 @@
                                 </div>
                             </div>
                             <div class="specs_list_premium" *ngIf="!isModalLoading">
-                                <div class="spec_item_premium" *ngIf="product.productFarmer?.legalStatus">
+                                <div class="spec_item_premium" *ngIf="product.productFarmer.legalStatus">
                                     <div class="spec_icon"><i class="fas fa-id-card"></i></div>
                                     <div class="spec_text">
                                         <label>Статус</label>
-                                        <span>{{ product.productFarmer?.legalStatus }}</span>
+                                        <span>{{ product.productFarmer.legalStatus }}</span>
                                     </div>
                                 </div>
-                                <div class="spec_item_premium" *ngIf="product.productFarmer?.yearsOfExperience">
+                                <div class="spec_item_premium" *ngIf="product.productFarmer.yearsOfExperience">
                                     <div class="spec_icon"><i class="fas fa-briefcase"></i></div>
                                     <div class="spec_text">
                                         <label>Опыт на рынке</label>
-                                        <span>{{ product.productFarmer?.yearsOfExperience }} лет</span>
+                                        <span>{{ product.productFarmer.yearsOfExperience }} лет</span>
                                     </div>
                                 </div>
-                                <div class="spec_item_premium" *ngIf="product.productFarmer?.specialization">
+                                <div class="spec_item_premium" *ngIf="product.productFarmer.specialization">
                                     <div class="spec_icon"><i class="fas fa-leaf"></i></div>
                                     <div class="spec_text">
                                         <label>Специализация</label>
-                                        <span>{{ product.productFarmer?.specialization }}</span>
+                                        <span>{{ product.productFarmer.specialization }}</span>
                                     </div>
                                 </div>
-                                <div class="spec_item_premium" *ngIf="product.productFarmer?.farmSize">
+                                <div class="spec_item_premium" *ngIf="product.productFarmer.farmSize">
                                     <div class="spec_icon"><i class="fas fa-map-marked-alt"></i></div>
                                     <div class="spec_text">
                                         <label>Территория</label>
-                                        <span>{{ product.productFarmer?.farmSize }}</span>
+                                        <span>{{ product.productFarmer.farmSize }}</span>
                                     </div>
                                 </div>
-                                <div class="spec_item_premium" *ngIf="product.productFarmer?.workingHours">
+                                <div class="spec_item_premium" *ngIf="product.productFarmer.workingHours">
                                     <div class="spec_icon"><i class="fas fa-clock"></i></div>
                                     <div class="spec_text">
                                         <label>Режим работы</label>
-                                        <span>{{ product.productFarmer?.workingHours }}</span>
+                                        <span>{{ product.productFarmer.workingHours }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -503,18 +508,18 @@
                                 Связаться
                             </h4>
                             <div class="contact_buttons_premium">
-                                <a [href]="'tel:' + product.productFarmer?.contactPhone" class="btn_contact_premium">
+                                <a [href]="'tel:' + product.productFarmer.contactPhone" class="btn_contact_premium">
                                     <div class="btn_icon_box"><i class="fas fa-phone"></i></div>
                                     <div class="btn_text_box">
                                         <small>Телефон</small>
-                                        <span>{{ product.productFarmer?.contactPhone }}</span>
+                                        <span>{{ product.productFarmer.contactPhone }}</span>
                                     </div>
                                 </a>
-                                <a [href]="'mailto:' + product.productFarmer?.contactEmail" class="btn_contact_premium">
+                                <a [href]="'mailto:' + product.productFarmer.contactEmail" class="btn_contact_premium">
                                     <div class="btn_icon_box"><i class="fas fa-envelope"></i></div>
                                     <div class="btn_text_box">
                                         <small>Почта</small>
-                                        <span>{{ product.productFarmer?.contactEmail }}</span>
+                                        <span>{{ product.productFarmer.contactEmail }}</span>
                                     </div>
                                 </a>
                             </div>
@@ -522,16 +527,15 @@
                             <div class="social_footer_premium">
                                 <div class="social_divider_premium"><span>МЫ В СОЦСЕТЯХ</span></div>
                                 <div class="social_icons_premium">
-                                    <a *ngIf="product.productFarmer?.instagram"
-                                        [href]="product.productFarmer?.instagram" target="_blank"
-                                        class="social_btn instagram">
+                                    <a *ngIf="product.productFarmer.instagram" [href]="product.productFarmer.instagram"
+                                        target="_blank" class="social_btn instagram">
                                         <i class="fab fa-instagram"></i>
                                     </a>
-                                    <a *ngIf="product.productFarmer?.facebook" [href]="product.productFarmer?.facebook"
+                                    <a *ngIf="product.productFarmer.facebook" [href]="product.productFarmer.facebook"
                                         target="_blank" class="social_btn facebook">
                                         <i class="fab fa-facebook-f"></i>
                                     </a>
-                                    <a *ngIf="product.productFarmer?.linkedin" [href]="product.productFarmer?.linkedin"
+                                    <a *ngIf="product.productFarmer.linkedin" [href]="product.productFarmer.linkedin"
                                         target="_blank" class="social_btn linkedin">
                                         <i class="fab fa-linkedin-in"></i>
                                     </a>

@@ -1,22 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CustomerService } from "../../../core/services/customer.service";
-import {NgClass, NgIf} from "@angular/common";
+import { NgClass, NgIf } from "@angular/common";
 import { ToastService } from '../../../core/services/toast.service';
+import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
-    imports: [
-        ReactiveFormsModule,
-        NgIf,
-        NgClass
-    ],
+  imports: [
+    ReactiveFormsModule,
+    NgIf,
+    NgClass,
+    LoadingSpinnerComponent
+  ],
   styleUrls: ['./change-password.component.scss']
 })
 export class ChangePasswordComponent implements OnInit {
   passwordForm!: FormGroup;
   loading = false;
+  isLoading = true;
 
   showOldPassword = false;
   showNewPassword = false;
@@ -34,6 +37,10 @@ export class ChangePasswordComponent implements OnInit {
       newPassword: ['', Validators.required],
       confirmPassword: ['', Validators.required]
     });
+
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 400);
   }
 
   onSubmit() {

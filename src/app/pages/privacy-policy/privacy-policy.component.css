@@ -1,0 +1,103 @@
+.legal_page_section {
+    background: #f8fafc;
+}
+
+.legal_card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 60px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f0f0f0;
+
+    @media (max-width: 767px) {
+        padding: 30px 20px;
+    }
+}
+
+.legal_content {
+    h3 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1a1a1a;
+        margin-top: 40px;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 15px;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 4px;
+            background: #2b9e4d;
+            border-radius: 2px;
+        }
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h5 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #2b9e4d;
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 20px;
+
+        b {
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px 0;
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #444;
+            line-height: 1.6;
+
+            &::before {
+                content: '\f00c';
+                font-family: 'Font Awesome 5 Pro';
+                position: absolute;
+                left: 0;
+                top: 2px;
+                color: #2b9e4d;
+                font-weight: 900;
+                font-size: 14px;
+            }
+
+            b {
+                color: #1a1a1a;
+            }
+        }
+    }
+
+    .last_update {
+        display: inline-block;
+        background: #f0f9f2;
+        color: #2b9e4d;
+        padding: 6px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+}

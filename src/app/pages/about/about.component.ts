@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { RouterLink } from "@angular/router";
 import { PageBreadcrumbComponent } from "../../shared/components/page-breadcrumb/page-breadcrumb.component";
 
 import { CommonModule } from "@angular/common";
@@ -7,7 +6,6 @@ import { CommonModule } from "@angular/common";
 @Component({
   selector: 'app-about',
   imports: [
-    RouterLink,
     PageBreadcrumbComponent,
     CommonModule
   ],

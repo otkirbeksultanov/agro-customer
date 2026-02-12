@@ -23,6 +23,21 @@ $card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 
     padding: 40px 15px;
 }
 
+.relative-box {
+    position: relative;
+}
+
+.fade-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
 .edit-card {
     background: white;
     border-radius: 24px;

@@ -1,16 +1,17 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Router} from "@angular/router";
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {PartnershipFormDataService} from "../services/partnership-form-data.service";
-import {KeycloakProfile} from "keycloak-js";
-import {AuthService} from "../../../core/services/auth.service";
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from "@angular/router";
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import { PartnershipFormDataService } from "../services/partnership-form-data.service";
+import { KeycloakProfile } from "keycloak-js";
+import { AuthService } from "../../../core/services/auth.service";
 import { debounceTime, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-partnership-step-1',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './partnership-step-1.component.html',
   styleUrl: './partnership-step-1.component.css'
 })
@@ -22,11 +23,11 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
   userProfile: KeycloakProfile | null = null;
 
   constructor(
-      private fb: FormBuilder,
-      private formData: PartnershipFormDataService,
-      private router: Router,
-      private authService: AuthService
-  ) {}
+    private fb: FormBuilder,
+    private formData: PartnershipFormDataService,
+    private router: Router,
+    private authService: AuthService
+  ) { }
 
   ngOnInit() {
     this.form = this.fb.group({
@@ -40,13 +41,13 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
     this.form.patchValue(saved, { emitEvent: false });
 
     this.form.valueChanges
-        .pipe(
-            debounceTime(400),
-            takeUntil(this.destroy$)
-        )
-        .subscribe(value => {
-          this.formData.update(value);
-        });
+      .pipe(
+        debounceTime(400),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(value => {
+        this.formData.update(value);
+      });
 
     this.setEmailFromProfile();
   }
@@ -56,8 +57,8 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
 
     if (!this.form.get('contactEmail')?.value) {
       this.form.patchValue(
-          { contactEmail: this.userProfile?.email },
-          { emitEvent: false }
+        { contactEmail: this.userProfile?.email },
+        { emitEvent: false }
       );
     }
   }
@@ -74,23 +75,23 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
 
   onPhoneInput(event: any) {
     let input = event.target.value;
-    
+
     // Remove all non-digits
     let digits = input.replace(/\D/g, '');
-    
+
     // If it starts with 8, change to 7
     if (digits.startsWith('8')) {
-        digits = '7' + digits.substring(1);
+      digits = '7' + digits.substring(1);
     }
-    
+
     // If it doesn't start with 7, prepend 7
     if (digits && !digits.startsWith('7')) {
-        digits = '7' + digits;
+      digits = '7' + digits;
     }
 
     // Always ensure it starts with 7 if not empty
     if (!digits && input.includes('+')) {
-        digits = '7';
+      digits = '7';
     }
 
     // Limit to 11 digits (7 + 10 digits)
@@ -99,19 +100,19 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
     // Format: +7 777 777 77 77
     let formatted = '';
     if (digits.length > 0) {
-        formatted += '+7';
-        if (digits.length > 1) {
-            formatted += ' ' + digits.substring(1, 4);
-        }
-        if (digits.length > 4) {
-            formatted += ' ' + digits.substring(4, 7);
-        }
-        if (digits.length > 7) {
-            formatted += ' ' + digits.substring(7, 9);
-        }
-        if (digits.length > 9) {
-            formatted += ' ' + digits.substring(9, 11);
-        }
+      formatted += '+7';
+      if (digits.length > 1) {
+        formatted += ' ' + digits.substring(1, 4);
+      }
+      if (digits.length > 4) {
+        formatted += ' ' + digits.substring(4, 7);
+      }
+      if (digits.length > 7) {
+        formatted += ' ' + digits.substring(7, 9);
+      }
+      if (digits.length > 9) {
+        formatted += ' ' + digits.substring(9, 11);
+      }
     }
 
     this.form.patchValue({ contactPhone: formatted }, { emitEvent: false });

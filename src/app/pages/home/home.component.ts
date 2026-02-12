@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { BannerSliderComponent } from "../../core/components/banner-slider/banner-slider.component";
 import { CategorySliderComponent } from "../../core/components/category-slider/category-slider.component";
-import { PartnersSliderComponent } from "../../core/components/partners-slider/partners-slider.component";
 import { ProductService } from "../../core/services/product.service";
 import { map, Observable } from "rxjs";
-import { AsyncPipe, CurrencyPipe, NgForOf, NgIf } from "@angular/common";
+import { CurrencyPipe, NgForOf, NgIf } from "@angular/common";
 import { FavoriteService } from "../../core/services/favorite.service";
 import { ReviewService } from "../../core/services/review.service";
 import { RouterLink } from "@angular/router";
@@ -23,9 +22,7 @@ import { BlogPostListDto } from "../../models/Blog";
     selector: 'app-home',
     imports: [
         BannerSliderComponent,
-        PartnersSliderComponent,
         NgForOf,
-        AsyncPipe,
         NgIf,
         RouterLink,
         CurrencyPipe,

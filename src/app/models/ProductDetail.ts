@@ -3,6 +3,12 @@ import { UnitType } from "./UnitType";
 import { ProductAttribute } from "./ProductAttribute";
 import { Category } from "./Category";
 
+export interface ProductImage {
+    id: number;
+    url: string;
+    isPrimary: boolean;
+}
+
 export interface ProductDetail {
     id: number;
     title: string;
@@ -19,7 +25,7 @@ export interface ProductDetail {
     stockQuantity: number;
     minOrderQuantity: number;
     unit: UnitType;
-    images: string[];
+    images: ProductImage[];
     additionalInfo: string;
     attributes: ProductAttribute[];
     categories: Category[];

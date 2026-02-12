@@ -1,15 +1,16 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {FormBuilder, Validators, ReactiveFormsModule, FormGroup} from '@angular/forms';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { FormBuilder, Validators, ReactiveFormsModule, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PartnershipFormDataService } from '../services/partnership-form-data.service';
-import {LegalStatus} from "../../../models/FarmerProfile";
+import { LegalStatus } from "../../../models/FarmerProfile";
 import { Subject } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-partnership-step-2',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './partnership-step-2.component.html',
   styleUrl: './partnership-step-2.component.css'
 })
@@ -22,10 +23,10 @@ export class PartnershipStep2Component implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   constructor(
-      private fb: FormBuilder,
-      private formData: PartnershipFormDataService,
-      private router: Router
-  ) {}
+    private fb: FormBuilder,
+    private formData: PartnershipFormDataService,
+    private router: Router
+  ) { }
 
   ngOnInit() {
     this.form = this.fb.group({
@@ -40,13 +41,13 @@ export class PartnershipStep2Component implements OnInit, OnDestroy {
     this.form.patchValue(saved, { emitEvent: false });
 
     this.form.valueChanges
-        .pipe(
-            debounceTime(400),
-            takeUntil(this.destroy$)
-        )
-        .subscribe(value => {
-          this.formData.update(value);
-        });
+      .pipe(
+        debounceTime(400),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(value => {
+        this.formData.update(value);
+      });
   }
 
   next() {

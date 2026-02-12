@@ -1,12 +1,11 @@
-import {Component, OnInit} from '@angular/core';
-import {FavoriteService} from "../../../core/services/favorite.service";
-import {CustomerService} from "../../../core/services/customer.service";
-import {CommonModule, NgForOf, NgIf} from "@angular/common";
-import {RouterLink} from "@angular/router";
-import {ProductCardComponent} from "../../../shared/components/product-card/product-card.component";
-import {CartService} from "../../../core/services/cart.service";
-import {AuthService} from "../../../core/services/auth.service";
-import {KeycloakService} from "keycloak-angular";
+import { Component, OnInit } from '@angular/core';
+import { FavoriteService } from "../../../core/services/favorite.service";
+import { CustomerService } from "../../../core/services/customer.service";
+import { CommonModule, NgForOf, NgIf } from "@angular/common";
+import { ProductCardComponent } from "../../../shared/components/product-card/product-card.component";
+import { CartService } from "../../../core/services/cart.service";
+import { AuthService } from "../../../core/services/auth.service";
+import { KeycloakService } from "keycloak-angular";
 
 @Component({
   selector: 'app-wishlist',
@@ -15,14 +14,13 @@ import {KeycloakService} from "keycloak-angular";
     CommonModule,
     NgForOf,
     NgIf,
-    RouterLink,
     ProductCardComponent
   ],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css'
 })
 
-export class WishlistComponent implements OnInit{
+export class WishlistComponent implements OnInit {
 
   customerProfile: any;
   products: any[] = [];
@@ -30,7 +28,7 @@ export class WishlistComponent implements OnInit{
   authorized: boolean = false;
 
   constructor(
-    private favoriteService: FavoriteService, 
+    private favoriteService: FavoriteService,
     private customerService: CustomerService,
     private cartService: CartService,
     private authService: AuthService,
@@ -101,7 +99,7 @@ export class WishlistComponent implements OnInit{
     });
   }
 
-  onQuantityChangeFromCard(event: {productId: number, quantity: number}): void {
+  onQuantityChangeFromCard(event: { productId: number, quantity: number }): void {
     if (event.quantity <= 0) {
       this.cartService.removeItem(event.productId).subscribe({
         next: () => {

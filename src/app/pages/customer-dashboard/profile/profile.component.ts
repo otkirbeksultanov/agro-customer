@@ -8,14 +8,15 @@ import { FarmerService } from "../../../core/services/farmer.service";
 import { NgIf, NgClass } from "@angular/common";
 import { AddressDto } from "../../../models/AddressDto";
 import { AddressSelectorComponent } from "../../../shared/address-selector/address-selector.component";
+import { LoadingSpinnerComponent } from "../../../shared/components/loading-spinner/loading-spinner.component";
 
 @Component({
     selector: 'app-profile',
     imports: [
         RouterLink,
-        NgIf,
         NgClass,
-        AddressSelectorComponent
+        AddressSelectorComponent,
+        LoadingSpinnerComponent
     ],
     templateUrl: './profile.component.html',
     styleUrl: './profile.component.scss'

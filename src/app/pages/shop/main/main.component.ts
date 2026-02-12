@@ -16,6 +16,7 @@ import { CartService } from "../../../core/services/cart.service";
 import { ProductCardComponent } from "../../../shared/components/product-card/product-card.component";
 import { PageBreadcrumbComponent } from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
 import { ModalService } from "../../../core/services/modal.service";
+import { LoadingSpinnerComponent } from "../../../shared/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-main',
@@ -27,7 +28,8 @@ import { ModalService } from "../../../core/services/modal.service";
     ModalComponent,
     CurrencyPipe,
     ProductCardComponent,
-    PageBreadcrumbComponent
+    PageBreadcrumbComponent,
+    LoadingSpinnerComponent
   ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
@@ -38,6 +40,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   authorized: any;
 
   products: ProductListResponse[] = [];
+  isLoading = true;
   selectedCategoryIds: number[] = [];
   pageNumber = 0;
   pageSize = 6;
@@ -99,6 +102,13 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
           this.expandSelectedCategories(this.treeCategories);
           this.applyCategoryFilter();
         }
+      }
+
+      const search = params['search'];
+      if (search) {
+        this.searchQuery = search;
+        this.filters.search = search;
+        this.loadProducts();
       }
     });
 
@@ -282,20 +292,28 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   loadProducts(): void {
+    this.isLoading = true;
     this.productService
       .getProducts(this.pageNumber, this.pageSize, this.filters)
-      .subscribe((res: PageResponse<ProductListResponse>) => {
-        this.products = res.content;
-        this.pageNumber = res.number;
-        this.pageSize = res.size;
-        this.totalElements = res.totalElements;
-        this.totalPages = res.totalPages;
+      .subscribe({
+        next: (res: PageResponse<ProductListResponse>) => {
+          this.products = res.content;
+          this.pageNumber = res.number;
+          this.pageSize = res.size;
+          this.totalElements = res.totalElements;
+          this.totalPages = res.totalPages;
 
-        if (this.authorized) {
-          this.loadFavorites();
+          if (this.authorized) {
+            this.loadFavorites();
+          }
+
+          setTimeout(() => this.initNiceSelect());
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.error(err);
+          this.isLoading = false;
         }
-
-        setTimeout(() => this.initNiceSelect());
       });
   }
 

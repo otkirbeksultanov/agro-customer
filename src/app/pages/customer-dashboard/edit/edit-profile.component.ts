@@ -7,10 +7,11 @@ import { Location, NgForOf, NgIf } from '@angular/common';
 import { CustomerService } from '../../../core/services/customer.service';
 import { ModalService } from "../../../core/services/modal.service";
 import { ToastService } from '../../../core/services/toast.service';
+import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 
 @Component({
     selector: 'app-edit-profile',
-    imports: [RouterLink, FormsModule, NgForOf, NgIf],
+    imports: [RouterLink, FormsModule, NgForOf, NgIf, LoadingSpinnerComponent],
     templateUrl: './edit-profile.component.html',
     styleUrl: './edit-profile.component.scss',
 })
@@ -56,6 +57,7 @@ export class EditProfileComponent implements OnInit {
     userRoles: any;
     customerProfile: any;
     message: any;
+    isLoading = true;
 
     constructor(
         private authService: AuthService,
@@ -93,6 +95,7 @@ export class EditProfileComponent implements OnInit {
     }
 
     loadCustomerProfile() {
+        this.isLoading = true;
         this.customerService.getProfile().subscribe({
             next: (data) => {
                 if (data) {
@@ -111,13 +114,16 @@ export class EditProfileComponent implements OnInit {
 
                     console.log('Profile loaded:', data);
                     console.log('Mapped region key:', this.selectedRegion);
+                    this.isLoading = false;
                 } else {
                     console.warn('Профиль пуст');
                     this.customerProfile = {};
+                    this.isLoading = false;
                 }
             },
             error: (err) => {
                 console.error('Ошибка при загрузке профиля:', err);
+                this.isLoading = false;
             }
         });
     }

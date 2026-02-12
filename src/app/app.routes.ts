@@ -32,5 +32,6 @@ export const routes: Routes = [
   { path: 'success', canActivate: [authGuard], loadComponent: () => import('./pages/partnership-step-form/partnership-success/partnership-success.component').then(m => m.PartnershipSuccessComponent) },
   { path: 'blog', loadComponent: () => import('./pages/blog/blog-list/blog-list.component').then(m => m.BlogListComponent) },
   { path: 'blog/:id', loadComponent: () => import('./pages/blog/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent) },
-  { path: 'promo/:id', loadComponent: () => import('./pages/promo/promo.component').then(m => m.PromoComponent) }
+  { path: 'promo/:id', loadComponent: () => import('./pages/promo/promo.component').then(m => m.PromoComponent) },
+  { path: 'support', loadComponent: () => import('./pages/support/support.component').then(m => m.SupportComponent) }
 ];

@@ -12,6 +12,21 @@
     overflow: hidden;
 }
 
+.relative_box {
+    position: relative;
+}
+
+.fade_content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.fade_content.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
 /* Gallery Styles */
 .product_gallery_premium {
     position: sticky;
@@ -41,6 +56,7 @@
     height: 100%;
     object-fit: contain;
     padding: 20px;
+    border-radius: 20px;
 }
 
 .badge_discount {
@@ -74,10 +90,12 @@
     padding: 5px;
 }
 
-.thumb_item img {
+.thumb_item img,
+.thumb_img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    border-radius: 8px;
 }
 
 .thumb_item.active {
@@ -549,29 +567,43 @@
     color: #555;
 }
 
-.specs_grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-    gap: 15px;
-}
-
-.spec_item {
+.specs_list_modern {
     display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spec_row_modern {
+    display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    padding: 15px 20px;
-    background: #fbfcfd;
-    border-radius: 12px;
-    border: 1px solid #eff2f5;
+    padding: 8px 0;
 }
 
-.spec_item .label {
+.spec_label {
     color: #888;
+    font-size: 15px;
     font-weight: 500;
+    white-space: nowrap;
+    position: relative;
+    background: #fff;
+    padding-right: 10px;
 }
 
-.spec_item .value {
+.spec_dots {
+    flex: 1;
+    border-bottom: 2px dotted #eff2f5;
+    margin: 0 5px;
+    height: 12px;
+}
+
+.spec_value {
     color: #1a1a1a;
+    font-size: 15px;
     font-weight: 700;
+    text-align: right;
+    padding-left: 10px;
+    background: #fff;
 }
 
 /* Review Styles */

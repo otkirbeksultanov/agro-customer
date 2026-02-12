@@ -1,12 +1,12 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { ProductService } from "../../../core/services/product.service";
-import { CurrencyPipe, CommonModule } from "@angular/common";
+import { CommonModule } from "@angular/common";
 import { ProductDetail } from "../../../models/ProductDetail";
 import { FormsModule } from "@angular/forms";
 import { UnitType } from "../../../models/UnitType";
 import { ProductRating } from "../../../models/ProductRating";
-import { firstValueFrom, switchMap, tap } from "rxjs";
+import { firstValueFrom } from "rxjs";
 import { ReviewService } from "../../../core/services/review.service";
 import { FavoriteService } from "../../../core/services/favorite.service";
 import { CanDirective } from "../../../shared/directive/can.directive";
@@ -17,17 +17,18 @@ import { CartService } from "../../../core/services/cart.service";
 import { KeycloakService } from "keycloak-angular";
 import { PageBreadcrumbComponent } from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
 import { ModalService } from "../../../core/services/modal.service";
+import { LoadingSpinnerComponent } from "../../../shared/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-details',
   imports: [
     CommonModule,
     FormsModule,
-    CurrencyPipe,
     RouterLink,
     CanDirective,
     TimeAgoPipe,
-    PageBreadcrumbComponent
+    PageBreadcrumbComponent,
+    LoadingSpinnerComponent
   ],
   templateUrl: './details.component.html',
   styleUrl: './details.component.css'
@@ -37,6 +38,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
 
   authorized: any;
   alreadyInCart: any;
+  isLoading: boolean = true;
 
   product: ProductDetail = {} as ProductDetail;
   productRatings: ProductRating[] = [];
@@ -134,6 +136,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
   ) { }
 
   async ngOnInit() {
+    this.isLoading = true;
     this.authorized = await this.authService.isAuthenticated();
 
     const slug = this.route.snapshot.paramMap.get('slug');
@@ -183,7 +186,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
       ];
 
       if (this.product.images?.length) {
-        this.selectedImage = this.product.images[0];
+        this.selectedImage = this.product.images[0].url;
         this.startAutoSlide();
       }
 
@@ -198,8 +201,10 @@ export class DetailsComponent implements OnInit, OnDestroy {
         this.canLeaveReview = await this.policyService.can('review.create', this.product);
       }
 
+      this.isLoading = false;
     } catch (err) {
       console.error('Ошибка загрузки продукта:', err);
+      this.isLoading = false;
     }
   }
 
@@ -239,7 +244,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
 
   selectImage(index: number): void {
     this.selectedIndex = index;
-    this.selectedImage = this.product.images[index];
+    this.selectedImage = this.product.images[index].url;
     this.restartAutoSlide();
   }
 
@@ -248,7 +253,7 @@ export class DetailsComponent implements OnInit, OnDestroy {
       if (!this.product.images || this.product.images.length === 0) return;
 
       this.selectedIndex = (this.selectedIndex + 1) % this.product.images.length;
-      this.selectedImage = this.product.images[this.selectedIndex];
+      this.selectedImage = this.product.images[this.selectedIndex].url;
     }, 3000);
   }
 

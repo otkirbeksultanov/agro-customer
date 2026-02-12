@@ -38,6 +38,21 @@
     color: #aaa;
 }
 
+.shop_page.pt_50 {
+    padding-top: 50px !important;
+}
+
+.fade-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.fade-content.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
 .filter_search_box input {
     width: 280px;
     padding: 12px 15px 12px 45px;
@@ -434,9 +449,12 @@
         flex-direction: column;
         align-items: stretch;
     }
-    .filter_bar_left, .filter_bar_right {
+
+    .filter_bar_left,
+    .filter_bar_right {
         justify-content: center;
     }
+
     .filter_search_box input {
         width: 100%;
     }
@@ -446,6 +464,7 @@
     .shop_filter_bar {
         padding: 15px;
     }
+
     .filter_sort_select select {
         min-width: 150px;
     }

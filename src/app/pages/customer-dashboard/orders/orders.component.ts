@@ -1,9 +1,10 @@
-import {Component, OnInit} from '@angular/core';
-import {RouterLink} from "@angular/router";
-import {OrderService} from "../../../core/services/order.service";
-import {DatePipe, NgClass, NgForOf, NgIf, DecimalPipe} from "@angular/common";
-import {OrderStatusPipe} from "../../../shared/pipe/order-status.pipe";
-import {CustomerService} from "../../../core/services/customer.service";
+import { Component, OnInit } from '@angular/core';
+import { RouterLink } from "@angular/router";
+import { OrderService } from "../../../core/services/order.service";
+import { DatePipe, NgClass, NgForOf, NgIf, DecimalPipe } from "@angular/common";
+import { OrderStatusPipe } from "../../../shared/pipe/order-status.pipe";
+import { CustomerService } from "../../../core/services/customer.service";
+import { LoadingSpinnerComponent } from "../../../shared/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-orders',
@@ -14,7 +15,8 @@ import {CustomerService} from "../../../core/services/customer.service";
     DatePipe,
     DecimalPipe,
     OrderStatusPipe,
-    NgClass
+    NgClass,
+    LoadingSpinnerComponent
   ],
   templateUrl: './orders.component.html',
   styleUrl: './orders.component.css'
@@ -23,10 +25,11 @@ export class OrdersComponent implements OnInit {
 
   orders: any;
   customerProfile: any;
+  isLoading = true;
 
   constructor(
-      private orderService: OrderService,
-      private customerService: CustomerService) {
+    private orderService: OrderService,
+    private customerService: CustomerService) {
   }
 
   ngOnInit() {
@@ -44,12 +47,15 @@ export class OrdersComponent implements OnInit {
   }
 
   loadOrders() {
+    this.isLoading = true;
     this.orderService.getMyOrders().subscribe({
       next: (res) => {
         this.orders = res;
+        this.isLoading = false;
       },
       error: (err) => {
         console.error(err);
+        this.isLoading = false;
       }
     })
   }

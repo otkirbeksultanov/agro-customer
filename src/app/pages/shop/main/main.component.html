@@ -1,7 +1,8 @@
 <app-page-breadcrumb title="Магазин" [links]="[{label: 'Главная', url: '/'}, {label: 'Магазин'}]"></app-page-breadcrumb>
+<app-loading-spinner [isVisible]="isLoading" [fullPage]="true" text="Загрузка товаров..."></app-loading-spinner>
 
 
-<section class="shop_page pt_100 xs_pt_80">
+<section class="shop_page pt_50 xs_pt_40 fade-content" [class.visible]="!isLoading">
     <div class="container">
         <!-- Modern Filter Bar -->
         <div class="shop_filter_bar">
@@ -9,10 +10,7 @@
                 <div class="filter_search_box">
                     <form (submit)="onSearch($event)">
                         <i class='bx bx-search'></i>
-                        <input type="text"
-                               placeholder="Поиск товаров..."
-                               [(ngModel)]="searchQuery"
-                               name="search" />
+                        <input type="text" placeholder="Поиск товаров..." [(ngModel)]="searchQuery" name="search" />
                     </form>
                 </div>
                 <p class="filter_results_text">{{ shownText }}</p>
@@ -44,20 +42,10 @@
                                 <span>{{ priceMax || 100000 }} ₸</span>
                             </div>
                             <div class="range_track">
-                                <input type="range"
-                                       class="range_input range_min"
-                                       min="0"
-                                       max="100000"
-                                       step="500"
-                                       [(ngModel)]="priceMin"
-                                       (input)="onPriceRangeChange()" />
-                                <input type="range"
-                                       class="range_input range_max"
-                                       min="0"
-                                       max="100000"
-                                       step="500"
-                                       [(ngModel)]="priceMax"
-                                       (input)="onPriceRangeChange()" />
+                                <input type="range" class="range_input range_min" min="0" max="100000" step="500"
+                                    [(ngModel)]="priceMin" (input)="onPriceRangeChange()" />
+                                <input type="range" class="range_input range_max" min="0" max="100000" step="500"
+                                    [(ngModel)]="priceMax" (input)="onPriceRangeChange()" />
                             </div>
                             <button class="price_apply_btn" (click)="applyPriceFilter()">
                                 <i class='bx bx-filter-alt'></i>
@@ -70,50 +58,39 @@
                     <div class="shop_sidebar_category shop_sidebar_item">
                         <h3>Категории</h3>
 
-                        <input
-                                type="text"
-                                class="category-search"
-                                placeholder="Поиск категории..."
-                                [(ngModel)]="searchTerm"
-                                (input)="onCategorySearch()"
-                        />
+                        <input type="text" class="category-search" placeholder="Поиск категории..."
+                            [(ngModel)]="searchTerm" (input)="onCategorySearch()" />
 
                         <ul class="category-list" style="margin-top: 10px;">
                             <ng-container *ngFor="let category of filteredTreeCategories">
                                 <li>
-                                    <div
-                                            class="category-item"
-                                            [class.selected]="isCategorySelected(category.id)"
-                                            (click)="onCategoryClick(category, $event)"
-                                    >
-        <span class="toggle-icon" *ngIf="category.children.length" (click)="toggleCategory(category, $event)">
-          {{ category.expanded ? '−' : '+' }}
-        </span>
+                                    <div class="category-item" [class.selected]="isCategorySelected(category.id)"
+                                        (click)="onCategoryClick(category, $event)">
+                                        <span class="toggle-icon" *ngIf="category.children.length"
+                                            (click)="toggleCategory(category, $event)">
+                                            {{ category.expanded ? '−' : '+' }}
+                                        </span>
                                         <span class="category-name">{{ category.name }}</span>
                                     </div>
 
                                     <ul class="subcategory-list" [class.expanded]="category.expanded">
                                         <ng-container *ngFor="let sub of category.children">
                                             <li>
-                                                <div
-                                                        class="category-item"
-                                                        [class.selected]="isCategorySelected(sub.id)"
-                                                        (click)="onCategoryClick(sub, $event)"
-                                                >
-              <span class="toggle-icon" *ngIf="sub.children.length" (click)="toggleCategory(sub, $event)">
-                {{ sub.expanded ? '−' : '+' }}
-              </span>
+                                                <div class="category-item" [class.selected]="isCategorySelected(sub.id)"
+                                                    (click)="onCategoryClick(sub, $event)">
+                                                    <span class="toggle-icon" *ngIf="sub.children.length"
+                                                        (click)="toggleCategory(sub, $event)">
+                                                        {{ sub.expanded ? '−' : '+' }}
+                                                    </span>
                                                     <span class="category-name">{{ sub.name }}</span>
                                                 </div>
 
                                                 <ul class="subcategory-list" [class.expanded]="sub.expanded">
                                                     <ng-container *ngFor="let child of sub.children">
                                                         <li>
-                                                            <div
-                                                                    class="category-item child"
-                                                                    [class.selected]="isCategorySelected(child.id)"
-                                                                    (click)="onCategoryClick(child, $event)"
-                                                            >
+                                                            <div class="category-item child"
+                                                                [class.selected]="isCategorySelected(child.id)"
+                                                                (click)="onCategoryClick(child, $event)">
                                                                 {{ child.name }}
                                                             </div>
                                                         </li>
@@ -131,11 +108,8 @@
             <div class="col-xl-9 order-lg-2 col-lg-8 xs_mb_50 shop_mb_margin">
                 <div class="row g-4" *ngIf="products && products.length > 0; else noProducts">
                     <div *ngFor="let product of products" class="col-xl-4 col-md-6">
-                        <app-product-card
-                            [product]="product"
-                            [isFavorite]="isFavorite(product.id)"
-                            [cartQuantity]="cartMap.get(product.id) || 0"
-                            (addToCart)="addToCartFromCard($event)"
+                        <app-product-card [product]="product" [isFavorite]="isFavorite(product.id)"
+                            [cartQuantity]="cartMap.get(product.id) || 0" (addToCart)="addToCartFromCard($event)"
                             (toggleFavorite)="onToggleFavorite($event)"
                             (changeQuantity)="onQuantityChangeFromCard($event)">
                         </app-product-card>
@@ -154,15 +128,20 @@
                     <div class="pagination mt_25 wow fadeInUp">
                         <ul class="pagination d-flex justify-content-center align-items-center">
                             <li class="page-item" [class.disabled]="pageNumber === 0">
-                                <a class="page-link" (click)="onPageChange({ pageIndex: pageNumber - 1, pageSize: pageSize })">
+                                <a class="page-link"
+                                    (click)="onPageChange({ pageIndex: pageNumber - 1, pageSize: pageSize })">
                                     <i class="far fa-angle-double-left"></i>
                                 </a>
                             </li>
-                            <li *ngFor="let page of [].constructor(totalPages); let i = index" class="page-item" style="padding: 0 !important; margin: 0 !important" [class.active]="i === pageNumber">
-                                <a class="page-link" (click)="onPageChange({ pageIndex: i, pageSize: pageSize })">{{ i + 1 }}</a>
+                            <li *ngFor="let page of [].constructor(totalPages); let i = index" class="page-item"
+                                style="padding: 0 !important; margin: 0 !important" [class.active]="i === pageNumber">
+                                <a class="page-link" (click)="onPageChange({ pageIndex: i, pageSize: pageSize })">{{ i +
+                                    1 }}</a>
                             </li>
-                            <li class="page-item" [class.disabled]="pageNumber + 1 >= totalPages" style="padding: 0 !important; margin: 0 !important">
-                                <a class="page-link" (click)="onPageChange({ pageIndex: pageNumber + 1, pageSize: pageSize })">
+                            <li class="page-item" [class.disabled]="pageNumber + 1 >= totalPages"
+                                style="padding: 0 !important; margin: 0 !important">
+                                <a class="page-link"
+                                    (click)="onPageChange({ pageIndex: pageNumber + 1, pageSize: pageSize })">
                                     <i class="far fa-angle-double-right"></i>
                                 </a>
                             </li>
@@ -193,8 +172,10 @@
                     <span>Отзывы ({{ this.selectedCartProduct?.ratingCount }})</span>
                 </p>
                 <p class="price">
-                    {{ this.selectedCartProduct?.finalPrice && selectedCartProduct?.finalPrice !== selectedCartProduct?.price ? selectedCartProduct?.finalPrice : selectedCartProduct?.price }} ₸
-                    <del *ngIf="selectedCartProduct?.finalPrice && selectedCartProduct?.finalPrice !== selectedCartProduct?.price">
+                    {{ this.selectedCartProduct?.finalPrice && selectedCartProduct?.finalPrice !==
+                    selectedCartProduct?.price ? selectedCartProduct?.finalPrice : selectedCartProduct?.price }} ₸
+                    <del
+                        *ngIf="selectedCartProduct?.finalPrice && selectedCartProduct?.finalPrice !== selectedCartProduct?.price">
                         {{ selectedCartProduct?.price }} ₸
                     </del>
                 </p>
@@ -211,12 +192,8 @@
                     <h3>= {{ totalPrice | currency:'KZT' }}</h3>
                 </div>
                 <div class="details_cart_btn">
-                    <a
-                            style="cursor:pointer;"
-                            class="common_btn"
-                            (click)="addToCart()"
-                            [class.disabled]="alreadyInCart"
-                    >
+                    <a style="cursor:pointer;" class="common_btn" (click)="addToCart()"
+                        [class.disabled]="alreadyInCart">
                         <i class="far fa-shopping-basket"></i>
                         {{ alreadyInCart ? 'Уже в корзине' : 'В корзину' }}
                         <span></span>
