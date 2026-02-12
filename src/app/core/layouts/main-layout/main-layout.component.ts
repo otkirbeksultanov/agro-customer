@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
-import {RouterOutlet} from "@angular/router";
-import {HeaderComponent} from "../../components/header/header.component";
-import {UtilityBarComponent} from "../../components/utility-bar/utility-bar.component";
-import {NavComponent} from "../../components/nav/nav.component";
-import {FooterComponent} from "../../components/footer/footer.component";
+import { RouterOutlet } from "@angular/router";
+import { HeaderComponent } from "../../components/header/header.component";
+import { UtilityBarComponent } from "../../components/utility-bar/utility-bar.component";
+import { NavComponent } from "../../components/nav/nav.component";
+import { FooterComponent } from "../../components/footer/footer.component";
+
+import { ToastNotificationComponent } from "../../../shared/components/toast-notification/toast-notification.component";
 
 @Component({
   selector: 'app-main-layout',
@@ -13,7 +15,8 @@ import {FooterComponent} from "../../components/footer/footer.component";
     HeaderComponent,
     UtilityBarComponent,
     NavComponent,
-    FooterComponent
+    FooterComponent,
+    ToastNotificationComponent
   ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss'

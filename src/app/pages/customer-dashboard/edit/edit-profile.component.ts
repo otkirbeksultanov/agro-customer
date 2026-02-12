@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, NgZone, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit } from '@angular/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { Router, RouterLink } from '@angular/router';
 import { KeycloakProfile } from 'keycloak-js';
@@ -6,8 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { Location, NgForOf, NgIf } from '@angular/common';
 import { CustomerService } from '../../../core/services/customer.service';
 import { ModalService } from "../../../core/services/modal.service";
-
-declare var $: any;
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
     selector: 'app-edit-profile',
@@ -15,7 +14,7 @@ declare var $: any;
     templateUrl: './edit-profile.component.html',
     styleUrl: './edit-profile.component.scss',
 })
-export class EditProfileComponent implements OnInit, AfterViewInit {
+export class EditProfileComponent implements OnInit {
     regions = [
         { name: 'Алматинская область', key: 'almaty' },
         { name: 'г. Астана', key: 'astana' },
@@ -64,7 +63,8 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
         private zone: NgZone,
         private customerService: CustomerService,
         private location: Location,
-        private modalService: ModalService
+        private modalService: ModalService,
+        private toastService: ToastService
     ) { }
 
     async ngOnInit() {
@@ -97,8 +97,20 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
             next: (data) => {
                 if (data) {
                     this.customerProfile = data;
-                    this.selectedRegion = data.province || '';
+
+                    // Map province name back to region key
+                    const region = this.regions.find(r => r.name === data.province);
+                    this.selectedRegion = region ? region.key : '';
                     this.selectedCity = data.town || '';
+
+                    // Map default address to flat address field if needed
+                    if (!data.address && data.addresses && data.addresses.length > 0) {
+                        const defaultAddr = data.addresses.find((a: any) => a.default) || data.addresses[0];
+                        this.customerProfile.address = defaultAddr.street;
+                    }
+
+                    console.log('Profile loaded:', data);
+                    console.log('Mapped region key:', this.selectedRegion);
                 } else {
                     console.warn('Профиль пуст');
                     this.customerProfile = {};
@@ -122,25 +134,6 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
         this.customerProfile.town = city;
     }
 
-    ngAfterViewInit() {
-        setTimeout(() => {
-            const selects = $('.select_2').select2();
-
-            selects.on('change', (event: any) => {
-                this.zone.run(() => {
-                    const selectName = event.target.name;
-
-                    if (selectName === 'region') {
-                        this.selectedRegion = event.target.value;
-                        this.selectedCity = '';
-                    } else if (selectName === 'city') {
-                        this.selectedCity = event.target.value;
-                    }
-                });
-            });
-        });
-    }
-
     get cities(): string[] {
         return this.selectedRegion ? this.citiesByRegion[this.selectedRegion] : [];
     }
@@ -157,11 +150,14 @@ export class EditProfileComponent implements OnInit, AfterViewInit {
         this.customerService.updateProfile(payload).subscribe({
             next: (updatedProfile) => {
                 this.customerProfile = updatedProfile;
-                this.router.navigate(['/profile']);
+                this.toastService.success('Профиль успешно обновлен!');
+                setTimeout(() => {
+                    this.router.navigate(['/profile']);
+                }, 1500);
             },
             error: (err) => {
                 console.error('Ошибка при обновлении профиля', err);
-                this.modalService.showError('Ошибка при обновлении профиля!', 'Ошибка');
+                this.toastService.error('Ошибка при обновлении профиля!');
             },
         });
     }

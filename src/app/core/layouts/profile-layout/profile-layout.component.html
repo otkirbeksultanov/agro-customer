@@ -1,6 +1,4 @@
-<app-page-breadcrumb 
-    title="Личная Информация" 
-    [links]="[
+<app-page-breadcrumb title="Личная Информация" [links]="[
         {label: 'Главная', url: '/', icon: 'fal fa-home-lg'},
         {label: 'Профиль', url: '/profile'}
     ]">
@@ -13,20 +11,24 @@
                 <div class="dashboard_sidebar_modern">
                     <div class="user_profile_card">
                         <div class="user_avatar">
-                            <img src="assets/images/dashboard_user_img.png" alt="user" class="img-fluid">
+                            <img [src]="customerProfile?.avatarUrl || 'assets/images/dashboard_user_img.png'" alt="user"
+                                class="img-fluid">
                             <label for="profile_photo" class="avatar_edit_btn"><i class="far fa-camera"></i></label>
                             <input type="file" id="profile_photo" hidden>
                         </div>
                         <div class="user_info">
-                            <h3>{{ userProfile?.firstName + ' ' + userProfile?.lastName }}</h3>
+                            <h3>{{ (customerProfile?.firstName && customerProfile?.lastName) ?
+                                (customerProfile.firstName + ' ' + customerProfile.lastName) : (userProfile?.firstName +
+                                ' ' + userProfile?.lastName) }}</h3>
                             <p>{{ userProfile?.email }}</p>
                         </div>
                     </div>
-                    
+
                     <nav class="sidebar_menu_modern">
                         <ul>
                             <li>
-                                <a routerLink="/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                                <a routerLink="/profile" routerLinkActive="active"
+                                    [routerLinkActiveOptions]="{ exact: true }">
                                     <span class="icon_box"><i class="fas fa-user"></i></span>
                                     <span>Личная информация</span>
                                 </a>

@@ -1,13 +1,13 @@
-import {Component, OnInit} from '@angular/core';
-import {AuthService} from "../../../core/services/auth.service";
-import {Router, RouterLink} from "@angular/router";
-import {KeycloakProfile} from "keycloak-js";
-import {CustomerService} from "../../../core/services/customer.service";
-import {OrderService} from "../../../core/services/order.service";
-import {FarmerService} from "../../../core/services/farmer.service";
-import {NgIf, NgClass} from "@angular/common";
-import {AddressDto} from "../../../models/AddressDto";
-import {AddressSelectorComponent} from "../../../shared/address-selector/address-selector.component";
+import { Component, OnInit } from '@angular/core';
+import { AuthService } from "../../../core/services/auth.service";
+import { Router, RouterLink } from "@angular/router";
+import { KeycloakProfile } from "keycloak-js";
+import { CustomerService } from "../../../core/services/customer.service";
+import { OrderService } from "../../../core/services/order.service";
+import { FarmerService } from "../../../core/services/farmer.service";
+import { NgIf, NgClass } from "@angular/common";
+import { AddressDto } from "../../../models/AddressDto";
+import { AddressSelectorComponent } from "../../../shared/address-selector/address-selector.component";
 
 @Component({
     selector: 'app-profile',
@@ -29,6 +29,7 @@ export class ProfileComponent implements OnInit {
     activeOrders = 0;
     deliveredOrders = 0;
     cancelledOrders = 0;
+    isLoading = true;
 
     selectedAddress: any;
 
@@ -38,17 +39,22 @@ export class ProfileComponent implements OnInit {
         private router: Router,
         private orderService: OrderService,
         private farmerService: FarmerService
-    ) {}
+    ) { }
 
     async ngOnInit() {
+        this.isLoading = true;
         this.userProfile = await this.authService.getUserProfile();
         this.roles = await this.authService.getUserRoles();
         this.customerService.profile$.subscribe({
             next: (profile) => {
                 this.customerProfile = profile;
+                if (profile) {
+                    this.isLoading = false;
+                }
             },
             error: (err) => {
                 console.error('Ошибка при загрузке профиля', err);
+                this.isLoading = false;
             }
         });
 

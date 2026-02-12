@@ -1,109 +1,115 @@
 <div class="profile-container">
-    <!-- Header Section -->
-    <div class="profile-header">
-        <div class="header-content">
-            <div class="avatar-wrapper">
-                {{ getInitials() }}
-            </div>
-            <div class="welcome-text">
-                <h2>Добро пожаловать, {{ customerProfile?.firstName || 'Пользователь' }}!</h2>
-                <p>Управляйте своими заказами и личными данными</p>
-            </div>
-        </div>
-        <div class="header-actions">
-            <a class="btn-farmer" 
-               [ngClass]="roles?.includes('FARMER') ? 'cabinet' : 'become'"
-               (click)="onFarmerAction()">
-                <i class="fas" [ngClass]="roles?.includes('FARMER') ? 'fa-tractor' : 'fa-seedling'"></i>
-                {{ roles?.includes('FARMER') ? 'Кабинет фермера' : 'Стать фермером' }}
-            </a>
-            <button class="btn-farmer cabinet" (click)="onLogout()">
-                <i class="fas fa-sign-out-alt"></i>
-                Выйти
-            </button>
-        </div>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Загрузка профиля...</p>
     </div>
 
-    <!-- Stats Grid -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="icon-box orange">
-                <i class="fas fa-shopping-basket"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ activeOrders }}</h3>
-                <p>Активных заказов</p>
-            </div>
-        </div>
-        <div class="stat-card">
-            <div class="icon-box green">
-                <i class="fas fa-check-circle"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ deliveredOrders }}</h3>
-                <p>Выполненных заказов</p>
-            </div>
-        </div>
-        <div class="stat-card">
-            <div class="icon-box blue">
-                <i class="fas fa-receipt"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ totalOrders }}</h3>
-                <p>Всего заказов</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Content Grid -->
-    <div class="content-grid">
-        <!-- Personal Info -->
-        <div class="content-card">
-            <div class="card-header">
-                <h3><i class="fas fa-user-circle"></i> Личная информация</h3>
-                <a [routerLink]="['edit']" class="btn-edit">Редактировать</a>
-            </div>
-            <ul class="info-list">
-                <li>
-                    <span class="label">ФИО</span>
-                    <span class="value">{{ (customerProfile?.firstName && customerProfile?.lastName) ? (customerProfile.firstName + ' ' + customerProfile.lastName) : 'Не указано' }}</span>
-                </li>
-                <li>
-                    <span class="label">Email</span>
-                    <span class="value">{{ userProfile?.email || 'Не указан' }}</span>
-                </li>
-                <li>
-                    <span class="label">Телефон</span>
-                    <span class="value">{{ customerProfile?.phone || 'Не указан' }}</span>
-                </li>
-                <li>
-                    <span class="label">Город</span>
-                    <span class="value">{{ customerProfile?.town || 'Не указан' }}</span>
-                </li>
-            </ul>
-        </div>
-
-        <!-- Address Section -->
-        <div class="content-card">
-            <div class="card-header">
-                <h3><i class="fas fa-map-marker-alt"></i> Адрес доставки</h3>
-            </div>
-            
-            <div class="address-preview">
-                <div class="current-address">
-                    <i class="fas fa-location-arrow"></i>
-                    <span>{{ selectedAddress || defaultAddress?.street || 'Адрес не выбран' }}</span>
+    <ng-container *ngIf="!isLoading">
+        <!-- Header Section -->
+        <div class="profile-header">
+            <div class="header-content">
+                <div class="avatar-wrapper">
+                    {{ getInitials() }}
                 </div>
-                
-                <button class="btn-change-address" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#selectAddressModal">
-                    <i class="fas fa-exchange-alt"></i>
-                    Выбрать другой адрес
+                <div class="welcome-text">
+                    <h2>Добро пожаловать, {{ customerProfile?.firstName || 'Пользователь' }}!</h2>
+                    <p>Управляйте своими заказами и личными данными</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a class="btn-farmer" [ngClass]="roles?.includes('FARMER') ? 'cabinet' : 'become'"
+                    (click)="onFarmerAction()">
+                    <i class="fas" [ngClass]="roles?.includes('FARMER') ? 'fa-tractor' : 'fa-seedling'"></i>
+                    {{ roles?.includes('FARMER') ? 'Кабинет фермера' : 'Стать фермером' }}
+                </a>
+                <button class="btn-farmer cabinet" (click)="onLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Выйти
                 </button>
             </div>
         </div>
-    </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon-box orange">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ activeOrders }}</h3>
+                    <p>Активных заказов</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ deliveredOrders }}</h3>
+                    <p>Выполненных заказов</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box blue">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ totalOrders }}</h3>
+                    <p>Всего заказов</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Personal Info -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-user-circle"></i> Личная информация</h3>
+                    <a [routerLink]="['edit']" class="btn-edit">Редактировать</a>
+                </div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">ФИО</span>
+                        <span class="value">{{ (customerProfile?.firstName && customerProfile?.lastName) ?
+                            (customerProfile.firstName + ' ' + customerProfile.lastName) : 'Не указано' }}</span>
+                    </li>
+                    <li>
+                        <span class="label">Email</span>
+                        <span class="value">{{ userProfile?.email || 'Не указан' }}</span>
+                    </li>
+                    <li>
+                        <span class="label">Телефон</span>
+                        <span class="value">{{ customerProfile?.phone || 'Не указан' }}</span>
+                    </li>
+                    <li>
+                        <span class="label">Город</span>
+                        <span class="value">{{ customerProfile?.town || 'Не указан' }}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Address Section -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Адрес доставки</h3>
+                </div>
+
+                <div class="address-preview">
+                    <div class="current-address">
+                        <i class="fas fa-location-arrow"></i>
+                        <span>{{ selectedAddress || defaultAddress?.street || 'Адрес не выбран' }}</span>
+                    </div>
+
+                    <button class="btn-change-address" data-bs-toggle="modal" data-bs-target="#selectAddressModal">
+                        <i class="fas fa-exchange-alt"></i>
+                        Выбрать другой адрес
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
 </div>
 
 <app-address-selector (addressSelected)="onAddressChosen($event)"></app-address-selector>

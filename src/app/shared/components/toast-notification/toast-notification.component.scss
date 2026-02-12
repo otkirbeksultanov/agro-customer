@@ -1,0 +1,119 @@
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  border-left: 4px solid #ccc;
+  min-width: 300px;
+
+  &.success {
+    border-color: #16a34a;
+    .toast-icon { color: #16a34a; background: #f0fdf4; }
+    .toast-progress { background: #16a34a; }
+  }
+
+  &.error {
+    border-color: #ef4444;
+    .toast-icon { color: #ef4444; background: #fef2f2; }
+    .toast-progress { background: #ef4444; }
+  }
+
+  &.warning {
+    border-color: #f59e0b;
+    .toast-icon { color: #f59e0b; background: #fffbeb; }
+    .toast-progress { background: #f59e0b; }
+  }
+
+  &.info {
+    border-color: #3b82f6;
+    .toast-icon { color: #3b82f6; background: #eff6ff; }
+    .toast-progress { background: #3b82f6; }
+  }
+
+  .toast-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .toast-content {
+    flex-grow: 1;
+    p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+  }
+
+  .toast-close {
+    color: #94a3b8;
+    font-size: 14px;
+    transition: color 0.2s;
+    &:hover { color: #64748b; }
+  }
+
+  .toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    animation: progress linear forwards;
+    transform-origin: left;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (max-width: 576px) {
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+  
+  .toast-item {
+    min-width: 0;
+  }
+}

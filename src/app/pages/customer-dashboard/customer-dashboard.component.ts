@@ -43,8 +43,9 @@ export class CustomerDashboardComponent implements OnInit {
 
         this.customerService.profile$.subscribe((profile: any) => {
             this.customerProfile = profile;
-            console.log(profile)
         });
+
+        this.customerService.getProfile().subscribe();
     }
 
     openModal() {

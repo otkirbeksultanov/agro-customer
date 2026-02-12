@@ -1,56 +1,48 @@
-<div class="dashboard_profile_info">
-    <div class="dashboard_profile_info_edit">
-        <h2>Редактировать профиль <a routerLink="/profile">Отмена</a></h2>
+<div class="edit-profile-container">
+    <div class="edit-card">
+        <div class="card-header">
+            <h2><i class="fas fa-user-edit"></i> Редактировать профиль</h2>
+            <a routerLink="/profile" class="btn-cancel">Отмена</a>
+        </div>
 
-        <form class="info_edit_form booking_info_form" (ngSubmit)="onSubmit()" *ngIf="customerProfile">
-            <div class="row">
-                <div class="col-xl-6">
-                    <input
-                            type="text"
-                            placeholder="Имя"
-                            [(ngModel)]="customerProfile.firstName"
-                            name="firstName"
-                    />
+        <form (ngSubmit)="onSubmit()" *ngIf="customerProfile">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" placeholder="Ваше имя" [(ngModel)]="customerProfile.firstName"
+                        name="firstName" />
                 </div>
 
-                <div class="col-xl-6">
-                    <input
-                            type="text"
-                            placeholder="Фамилия"
-                            [(ngModel)]="customerProfile.lastName"
-                            name="lastName"
-                    />
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" placeholder="Ваша фамилия" [(ngModel)]="customerProfile.lastName"
+                        name="lastName" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Номер телефона</label>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" [(ngModel)]="customerProfile.phone"
+                        name="phone" />
                 </div>
 
-                <div class="col-xl-6">
-                    <input
-                            type="number"
-                            placeholder="Номер телефона"
-                            [(ngModel)]="customerProfile.phone"
-                            name="phone"
-                    />
-                </div>
-
-                <div class="col-xl-6">
-                    <select
-                            [(ngModel)]="selectedRegion"
-                            (ngModelChange)="onRegionChange($event)"
-                            name="region"
-                    >
+                <div class="form-group">
+                    <label>Область</label>
+                    <select [(ngModel)]="selectedRegion" (ngModelChange)="onRegionChange($event)" name="region">
                         <option value="">Выберите область</option>
                         <option *ngFor="let region of regions" [value]="region.key">
                             {{ region.name }}
                         </option>
                     </select>
                 </div>
+            </div>
 
-                <div class="col-xl-6">
-                    <select
-                            [(ngModel)]="selectedCity"
-                            [disabled]="!selectedRegion"
-                            name="city"
-                            (ngModelChange)="onCityChange($event)"
-                    >
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Город</label>
+                    <select [(ngModel)]="selectedCity" [disabled]="!selectedRegion" name="city"
+                        (ngModelChange)="onCityChange($event)">
                         <option value="">
                             {{ selectedRegion ? 'Выберите город' : 'Сначала выберите область' }}
                         </option>
@@ -59,20 +51,19 @@
                         </option>
                     </select>
                 </div>
+            </div>
 
-                <div class="col-xl-12">
-          <textarea
-                  rows="6"
-                  placeholder="Введите адрес"
-                  [(ngModel)]="customerProfile.address"
-                  name="address"
-          ></textarea>
+            <div class="form-group full-width">
+                <label>Адрес доставки</label>
+                <textarea rows="4" placeholder="Улица, дом, квартира..." [(ngModel)]="customerProfile.address"
+                    name="address"></textarea>
+            </div>
 
-                    <button type="submit" class="common_btn">
-                        Сохранить профиль
-                        <span></span>
-                    </button>
-                </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i>
+                    Сохранить изменения
+                </button>
             </div>
         </form>
     </div>
