@@ -1,5 +1,4 @@
-
-name: Build & Deploy (frontend-client)
+name: Build & Push backend
 
 on:
   push:
@@ -9,16 +8,12 @@ permissions:
   contents: read
   packages: write
 
-concurrency:
-  group: deploy-production
-  cancel-in-progress: false
-
 jobs:
-  build-and-deploy:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Docker Buildx
@@ -29,25 +24,41 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          password: ${{ secrets.GHCR_PAT }}
 
-      - name: Build & Push frontend image
+      - name: Build & Push Docker Image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: |
-            ghcr.io/otkirbeksultanov/frontend-client:latest
-            ghcr.io/otkirbeksultanov/frontend-client:${{ github.sha }}
+            ghcr.io/otkirbeksultanov/agro-customer:latest
+            ghcr.io/otkirbeksultanov/agro-customer:${{ github.sha }}
 
-      - name: Deploy frontend on server
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          script: |
-            set -e
-            cd /var/www/marketplace
-            docker compose -p agro -f docker-compose.prod.yml pull frontend-client
-            docker compose -p agro -f docker-compose.prod.yml up -d --no-deps frontend-client
+      - name: Telegram success
+        if: success()
+        run: |
+          MESSAGE="✅ Deploy SUCCESS
+          Repo: ${{ github.repository }}
+          Branch: ${{ github.ref_name }}
+          By: ${{ github.actor }}
+          Commit: ${{ github.sha }}
+          Pipeline: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          
+                    curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+                      -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+                      -d text="$MESSAGE"
+
+      - name: Telegram failed
+        if: failure()
+        run: |
+          MESSAGE="❌ Deploy FAILED
+          Repo: ${{ github.repository }}
+          Branch: ${{ github.ref_name }}
+          By: ${{ github.actor }}
+          Commit: ${{ github.sha }}
+          Pipeline: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          
+                    curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+                      -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+                      -d text="$MESSAGE"
