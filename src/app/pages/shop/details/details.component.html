@@ -114,7 +114,7 @@
                                 <div class="verified_badge"
                                     *ngIf="product.productFarmer.verificationStatus === 'APPROVED'"
                                     title="Проверенный продавец">
-                                    <i class='bx bxs-check-shield'></i>
+                                    <i class='bx bxs-badge-check'></i>
                                 </div>
                             </div>
                             <h4 class="vendor_name">{{ product.productFarmer.farmName }}</h4>
@@ -364,7 +364,7 @@
                     <img [src]="product.productFarmer.avatarUrl || 'assets/images/default_avatar.png'" alt="Farmer">
                     <div class="verification_badge_premium"
                         *ngIf="product.productFarmer.verificationStatus === 'APPROVED'">
-                        <i class='bx bxs-check-shield'></i>
+                        <i class='bx bxs-badge-check'></i>
                     </div>
                 </div>
                 <div class="hero_info_premium">
