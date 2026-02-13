@@ -97,7 +97,7 @@ export class CheckoutComponent implements OnInit {
   }
 
   onAddressChosen(addr: AddressDto) {
-    this.selectedAddress = addr.street;
+    this.selectedAddress = addr;
     this.checkoutForm.patchValue({
       addressId: addr.id
     });
@@ -201,13 +201,40 @@ export class CheckoutComponent implements OnInit {
       return;
     }
 
-    /*
-    const pm = this.checkoutForm.value.paymentMethod;
-    if ((pm === 'CREDIT_CARD' || pm === 'DEBIT_CARD') && this.card.invalid) {
-      this.modalService.showWarning('Введите корректные данные карты', 'Ошибка карты');
+    if (!this.selectedAddress) {
+      this.modalService.showWarning('Выберите адрес доставки', 'Внимание');
       return;
     }
-    */
+
+    // Cross-city validation
+    const customerCity = this.selectedAddress.city?.trim().toLowerCase();
+
+    for (const item of this.cart.items) {
+      const farmerCity = item.farmerInfo?.address?.city?.trim().toLowerCase();
+      const deliveryType = item.logistics?.deliveryType;
+      const isPerishable = item.logistics?.isPerishable;
+
+      // If cities don't match
+      if (customerCity && farmerCity && customerCity !== farmerCity) {
+        // PERISHABLE MUST BE LOCAL
+        if (isPerishable) {
+          this.modalService.showError(
+            `Товар "${item.productTitle}" является скоропортящимся и доступен только для доставки в г. ${item.farmerInfo?.address?.city}.`,
+            'Ошибка доставки'
+          );
+          return;
+        }
+
+        // NON-INTERCITY products cannot be sent to other cities
+        if (deliveryType !== 'INTERCITY') {
+          this.modalService.showError(
+            `Товар "${item.productTitle}" доступен только для доставки внутри г. ${item.farmerInfo?.address?.city}.`,
+            'Ограничение доставки'
+          );
+          return;
+        }
+      }
+    }
 
     const payload = {
       addressId: this.checkoutForm.value.addressId,

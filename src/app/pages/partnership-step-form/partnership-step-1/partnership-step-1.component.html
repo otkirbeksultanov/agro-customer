@@ -15,7 +15,8 @@
             <!-- Header -->
             <header class="step_header">
                 <h1 class="step_title">Стать Продавцом</h1>
-                <p class="step_subtitle">Начните свой путь с Freshmat. Для начала нам нужны ваши базовые контактные данные.</p>
+                <p class="step_subtitle">Начните свой путь с Freshmat. Для начала нам нужны ваши базовые контактные
+                    данные.</p>
             </header>
 
             <form [formGroup]="form" (ngSubmit)="next()">
@@ -26,11 +27,9 @@
                             <label for="officialContactFio">ФИО Контактного лица (Официальное)</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-user-tie"></i>
-                                <input type="text" 
-                                       formControlName="officialContactFio" 
-                                       id="officialContactFio" 
-                                       placeholder="Иванов Иван Иванович"
-                                       [class.input_invalid]="isFieldInvalid('officialContactFio')">
+                                <input type="text" formControlName="officialContactFio" id="officialContactFio"
+                                    placeholder="Иванов Иван Иванович"
+                                    [class.input_invalid]="isFieldInvalid('officialContactFio')">
                             </div>
                             <div class="field_error" *ngIf="isFieldInvalid('officialContactFio')">
                                 <i class="fas fa-exclamation-circle"></i> Обязательное поле
@@ -44,11 +43,8 @@
                             <label for="contactEmail">Email для связи</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-envelope"></i>
-                                <input type="email" 
-                                       formControlName="contactEmail" 
-                                       id="contactEmail" 
-                                       style="background-color: #f1f5f9; color: #64748b; cursor: not-allowed;"
-                                       readonly>
+                                <input type="email" formControlName="contactEmail" id="contactEmail"
+                                    style="background-color: #f1f5f9; color: #64748b; cursor: not-allowed;" readonly>
                             </div>
                         </div>
                     </div>
@@ -59,12 +55,9 @@
                             <label for="contactPhone">Контактный телефон</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-phone-alt"></i>
-                                <input type="tel" 
-                                       formControlName="contactPhone" 
-                                       id="contactPhone" 
-                                       placeholder="+7 777 777 77 77"
-                                       (input)="onPhoneInput($event)"
-                                       [class.input_invalid]="isFieldInvalid('contactPhone')">
+                                <input type="tel" formControlName="contactPhone" id="contactPhone"
+                                    placeholder="+7 777 777 77 77" (input)="onPhoneInput($event)"
+                                    [class.input_invalid]="isFieldInvalid('contactPhone')">
                             </div>
                             <div class="field_error" *ngIf="isFieldInvalid('contactPhone')">
                                 <i class="fas fa-exclamation-circle"></i> Введите корректный номер
@@ -78,15 +71,61 @@
                             <label for="farmName">Название Хозяйства / Бренд</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-store"></i>
-                                <input type="text" 
-                                       formControlName="farmName" 
-                                       id="farmName" 
-                                       placeholder="Например: КХ 'Алма-Ата', Ферма 'Зеленый Луг'"
-                                       [class.input_invalid]="isFieldInvalid('farmName')">
+                                <input type="text" formControlName="farmName" id="farmName"
+                                    placeholder="Например: КХ 'Алма-Ата', Ферма 'Зеленый Луг'"
+                                    [class.input_invalid]="isFieldInvalid('farmName')">
                             </div>
                             <div class="field_error" *ngIf="isFieldInvalid('farmName')">
                                 <i class="fas fa-exclamation-circle"></i> Укажите название хозяйства
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Selector -->
+                    <div class="col-12">
+                        <div class="modern_field">
+                            <label>Адрес Хозяйства / Склада</label>
+                            <div class="address_selector_trigger" (click)="toggleMap()"
+                                [class.invalid]="isFieldInvalid('address')">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <div class="address_text_wrapper">
+                                    <span class="selected_address">{{ selectedAddressText }}</span>
+                                    <span class="change_btn">{{ form.get('address')?.value ? 'Изменить' : 'Выбрать на
+                                        карте' }}</span>
+                                </div>
+                                <i class="fas fa-chevron-right arrow"></i>
+                            </div>
+                            <div class="field_error" *ngIf="isFieldInvalid('address')">
+                                <i class="fas fa-exclamation-circle"></i> Выберите адрес на карте
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Modal -->
+                <div class="custom_modal_overlay" *ngIf="showMapModal" (click)="toggleMap()">
+                    <div class="modern_map_modal" (click)="$event.stopPropagation()">
+                        <div class="modal_header">
+                            <div class="title_group">
+                                <i class="fas fa-map-pin"></i>
+                                <h3>Укажите местоположение</h3>
+                            </div>
+                            <button type="button" class="close_map" (click)="toggleMap()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal_body">
+                            <app-address-map (addressSelected)="onAddressSelected($event)"></app-address-map>
+                            <div class="map_floating_info" *ngIf="form.get('address')?.value">
+                                <i class="fas fa-location-arrow"></i>
+                                <div class="info_text">{{ form.get('address')?.value.fullAddress }}</div>
+                            </div>
+                        </div>
+                        <div class="modal_footer">
+                            <button type="button" class="map_confirm_btn" (click)="toggleMap()"
+                                [disabled]="!form.get('address')?.value">
+                                Подтвердить адрес
+                            </button>
                         </div>
                     </div>
                 </div>

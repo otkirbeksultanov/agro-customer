@@ -1,20 +1,22 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { AddressDto } from '../../models/AddressDto';
 import { AddressService } from '../../core/services/address.service';
-import {AddressMapComponent} from "../address-map/address-map.component";
-import {FormsModule} from "@angular/forms";
-import {NgForOf, NgIf} from "@angular/common";
+import { AddressMapComponent } from "../address-map/address-map.component";
+import { FormsModule } from "@angular/forms";
+import { CommonModule, NgForOf, NgIf } from "@angular/common";
 
 declare var bootstrap: any;
 
 @Component({
   selector: 'app-address-selector',
+  standalone: true,
   templateUrl: './address-selector.component.html',
   imports: [
     AddressMapComponent,
     FormsModule,
     NgIf,
-    NgForOf
+    NgForOf,
+    CommonModule
   ],
   styleUrls: ['./address-selector.component.css']
 })
@@ -29,7 +31,7 @@ export class AddressSelectorComponent implements OnInit {
 
   tempAddr: Partial<AddressDto> = {};
 
-  constructor(private addressService: AddressService) {}
+  constructor(private addressService: AddressService) { }
 
   ngOnInit() {
     this.loadAddresses();

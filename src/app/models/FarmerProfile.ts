@@ -1,3 +1,5 @@
+import { AddressDto } from "./AddressDto";
+
 export interface FarmerProfile {
     id?: number;
     userId?: string;
@@ -12,6 +14,7 @@ export interface FarmerProfile {
 
     iinBin: string;
     farmAddress: string;
+    address?: AddressDto;
 
     bankName?: string;
     ibanNumber?: string;

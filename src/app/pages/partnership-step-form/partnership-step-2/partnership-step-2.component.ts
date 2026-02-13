@@ -32,7 +32,6 @@ export class PartnershipStep2Component implements OnInit, OnDestroy {
     this.form = this.fb.group({
       legalStatus: [null, Validators.required],
       iinBin: ['', [Validators.required, Validators.minLength(12), Validators.maxLength(12)]],
-      farmAddress: ['', Validators.required],
       bankName: ['', Validators.required],
       ibanNumber: ['', Validators.required]
     });

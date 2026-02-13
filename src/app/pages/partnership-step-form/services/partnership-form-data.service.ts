@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {FarmerProfile} from "../../../models/FarmerProfile";
+import { FarmerProfile } from "../../../models/FarmerProfile";
 
 @Injectable({ providedIn: 'root' })
 export class PartnershipFormDataService {
@@ -17,20 +17,20 @@ export class PartnershipFormDataService {
 
   isStep1Valid(): boolean {
     return !!(
-        this.profileData.officialContactFio &&
-        this.profileData.contactEmail &&
-        this.profileData.contactPhone &&
-        this.profileData.farmName
+      this.profileData.officialContactFio &&
+      this.profileData.contactEmail &&
+      this.profileData.contactPhone &&
+      this.profileData.farmName &&
+      this.profileData.address
     );
   }
 
   isStep2Valid(): boolean {
     return !!(
-        this.profileData.legalStatus &&
-        this.profileData.iinBin?.length === 12 &&
-        this.profileData.farmAddress &&
-        this.profileData.bankName &&
-        this.profileData.ibanNumber
+      this.profileData.legalStatus &&
+      this.profileData.iinBin?.length === 12 &&
+      this.profileData.bankName &&
+      this.profileData.ibanNumber
     );
   }
 

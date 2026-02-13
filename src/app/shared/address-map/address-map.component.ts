@@ -18,13 +18,14 @@ const shadowUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png
 
 @Component({
   selector: 'app-address-map',
+  standalone: true,
   templateUrl: './address-map.component.html',
   styleUrls: ['./address-map.component.css'],
   encapsulation: ViewEncapsulation.None
 })
 export class AddressMapComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef;
-  
+
   map: L.Map | null = null;
   addressLabel = 'Определяем адрес...';
   isDragging = false;
@@ -32,23 +33,23 @@ export class AddressMapComponent implements OnInit, AfterViewInit, OnDestroy {
   private resizeObserver: any = null;
 
   @Output() addressSelected = new EventEmitter<
-      {
-        fullAddress: string;
-        city: string | null;
-        district: string | null;
-        street: string | null;
-        house: string | null;
-        latitude: number;
-        longitude: number;
+    {
+      fullAddress: string;
+      city: string | null;
+      district: string | null;
+      street: string | null;
+      house: string | null;
+      latitude: number;
+      longitude: number;
 
-        apartment?: string;
-        entrance?: string;
-        floor?: string;
-        notes?: string;
-      }
+      apartment?: string;
+      entrance?: string;
+      floor?: string;
+      notes?: string;
+    }
   >();
 
-  constructor(private zone: NgZone) {}
+  constructor(private zone: NgZone) { }
 
   ngOnInit(): void {
     // OnInit is too early for DOM manipulation usually, but we can set up non-DOM things here
@@ -110,9 +111,9 @@ export class AddressMapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     // Initial invalidation to ensure tiles load correctly in modal
     setTimeout(() => {
-        if (this.map) {
-          this.map.invalidateSize();
-        }
+      if (this.map) {
+        this.map.invalidateSize();
+      }
     }, 10);
 
     // Multiple invalidations to catch different stages of modal opening

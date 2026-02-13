@@ -8,10 +8,12 @@ import { AuthService } from "../../../core/services/auth.service";
 import { debounceTime, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 
+import { AddressMapComponent } from "../../../shared/address-map/address-map.component";
+
 @Component({
   selector: 'app-partnership-step-1',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, AddressMapComponent],
   templateUrl: './partnership-step-1.component.html',
   styleUrl: './partnership-step-1.component.css'
 })
@@ -21,6 +23,7 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
 
   form!: FormGroup;
   userProfile: KeycloakProfile | null = null;
+  showMapModal = false;
 
   constructor(
     private fb: FormBuilder,
@@ -34,7 +37,8 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
       officialContactFio: ['', Validators.required],
       contactEmail: [{ value: '' }, Validators.required],
       contactPhone: ['', Validators.required],
-      farmName: ['', Validators.required]
+      farmName: ['', Validators.required],
+      address: [null, Validators.required]
     });
 
     const saved = this.formData.get();
@@ -61,6 +65,21 @@ export class PartnershipStep1Component implements OnInit, OnDestroy {
         { emitEvent: false }
       );
     }
+  }
+
+  toggleMap() {
+    this.showMapModal = !this.showMapModal;
+  }
+
+  onAddressSelected(address: any) {
+    this.form.patchValue({
+      address: address
+    });
+  }
+
+  get selectedAddressText(): string {
+    const addr = this.form.get('address')?.value;
+    return addr ? addr.fullAddress : 'Адрес не выбран';
   }
 
   next() {

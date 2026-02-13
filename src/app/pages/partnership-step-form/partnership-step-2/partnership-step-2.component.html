@@ -15,7 +15,8 @@
             <!-- Header -->
             <header class="step_header">
                 <h1 class="step_title">Юридические данные</h1>
-                <p class="step_subtitle">Нам необходима официальная информация для оформления договора купли-продажи.</p>
+                <p class="step_subtitle">Нам необходима официальная информация для оформления договора купли-продажи.
+                </p>
             </header>
 
             <form [formGroup]="form" (ngSubmit)="next()">
@@ -26,7 +27,8 @@
                             <label for="legalStatus">Юридический статус</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-balance-scale"></i>
-                                <select formControlName="legalStatus" id="legalStatus" [class.input_invalid]="isFieldInvalid('legalStatus')">
+                                <select formControlName="legalStatus" id="legalStatus"
+                                    [class.input_invalid]="isFieldInvalid('legalStatus')">
                                     <option [ngValue]="null">Выберите статус...</option>
                                     <option [ngValue]="legalStatusEnum.IP">ИП (Индивидуальный предприниматель)</option>
                                     <option [ngValue]="legalStatusEnum.KH">КХ (Крестьянское хозяйство)</option>
@@ -45,12 +47,8 @@
                             <label for="iinBin">ИИН / БИН (12 цифр)</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-id-card"></i>
-                                <input formControlName="iinBin" 
-                                       type="text" 
-                                       id="iinBin" 
-                                       placeholder="123456789012" 
-                                       maxlength="12"
-                                       [class.input_invalid]="isFieldInvalid('iinBin')">
+                                <input formControlName="iinBin" type="text" id="iinBin" placeholder="123456789012"
+                                    maxlength="12" [class.input_invalid]="isFieldInvalid('iinBin')">
                             </div>
                             <div class="field_error" *ngIf="isFieldInvalid('iinBin')">
                                 <i class="fas fa-exclamation-circle"></i> Минимум 12 символов
@@ -58,23 +56,6 @@
                         </div>
                     </div>
 
-                    <!-- Farm Address -->
-                    <div class="col-12">
-                        <div class="modern_field">
-                            <label for="farmAddress">Фактический адрес хозяйства / склада</label>
-                            <div class="input_wrapper">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <input type="text" 
-                                       formControlName="farmAddress" 
-                                       id="farmAddress" 
-                                       placeholder="Область, район, населенный пункт, улица, дом"
-                                       [class.input_invalid]="isFieldInvalid('farmAddress')">
-                            </div>
-                            <div class="field_error" *ngIf="isFieldInvalid('farmAddress')">
-                                <i class="fas fa-exclamation-circle"></i> Укажите адрес для логистики
-                            </div>
-                        </div>
-                    </div>
 
                     <!-- Bank Section -->
                     <div class="col-12">
@@ -87,11 +68,9 @@
                             <label for="bankName">Название банка</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-university"></i>
-                                <input type="text" 
-                                       formControlName="bankName" 
-                                       id="bankName" 
-                                       placeholder="Напр: Kaspi Bank, Halyk Bank"
-                                       [class.input_invalid]="isFieldInvalid('bankName')">
+                                <input type="text" formControlName="bankName" id="bankName"
+                                    placeholder="Напр: Kaspi Bank, Halyk Bank"
+                                    [class.input_invalid]="isFieldInvalid('bankName')">
                             </div>
                             <div class="field_error" *ngIf="isFieldInvalid('bankName')">
                                 <i class="fas fa-exclamation-circle"></i> Укажите название банка
@@ -105,11 +84,8 @@
                             <label for="ibanNumber">Номер IBAN счета</label>
                             <div class="input_wrapper">
                                 <i class="fas fa-credit-card"></i>
-                                <input type="text" 
-                                       formControlName="ibanNumber" 
-                                       id="ibanNumber" 
-                                       placeholder="KZ..."
-                                       [class.input_invalid]="isFieldInvalid('ibanNumber')">
+                                <input type="text" formControlName="ibanNumber" id="ibanNumber" placeholder="KZ..."
+                                    [class.input_invalid]="isFieldInvalid('ibanNumber')">
                             </div>
                             <div class="field_error" *ngIf="isFieldInvalid('ibanNumber')">
                                 <i class="fas fa-exclamation-circle"></i> Укажите IBAN номер
