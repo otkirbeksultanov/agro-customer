@@ -36,6 +36,86 @@
                             </div>
                         </div>
 
+                        <!-- Delivery Options Section -->
+                        <div class="checkout_section_card mb-4" *ngIf="selectedAddress">
+                            <div class="c_section_header">
+                                <div class="c_icon_box">
+                                    <i class='bx bx-package'></i>
+                                </div>
+                                <h3>Способ доставки</h3>
+                            </div>
+
+                            <div class="mt-3" *ngIf="loadingDelivery">
+                                <div class="d-flex align-items-center gap-2 text-muted">
+                                    <div class="spinner-border spinner-border-sm" role="status"></div>
+                                    <span>Рассчитываем варианты доставки...</span>
+                                </div>
+                            </div>
+
+                            <div class="delivery_options_container mt-3"
+                                *ngIf="!loadingDelivery && deliveryInfoByFarmer.length > 0">
+                                <div *ngFor="let farmerInfo of deliveryInfoByFarmer" class="farmer_delivery_block mb-3">
+                                    <!-- Farmer header -->
+                                    <div class="farmer_delivery_header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class='bx bx-store'
+                                                style="font-size: 18px; color: var(--primary-base);"></i>
+                                            <strong>{{ farmerInfo.farmerName }}</strong>
+                                        </div>
+                                        <span class="farmer_city_badge" *ngIf="farmerInfo.farmerCity">
+                                            <i class='bx bx-map-pin'></i> {{ farmerInfo.farmerCity }}
+                                            <span *ngIf="farmerInfo.distanceKm" class="distance_info"> &middot; {{
+                                                farmerInfo.distanceKm | number:'1.1-1' }} км</span>
+                                        </span>
+                                    </div>
+
+                                    <!-- Perishable warning -->
+                                    <div *ngIf="farmerInfo.perishableWarnings?.length > 0"
+                                        class="perishable_warning_box mt-2">
+                                        <i class='bx bx-error-circle'></i>
+                                        <span>{{ farmerInfo.perishableWarnings[0] }}</span>
+                                    </div>
+
+                                    <!-- Delivery options cards -->
+                                    <div class="delivery_options_grid mt-2">
+                                        <div *ngFor="let option of farmerInfo.deliveryOptions"
+                                            class="delivery_option_card"
+                                            [class.selected]="selectedDeliveryByFarmer[farmerInfo.farmerId] === option.type"
+                                            [class.disabled]="!option.available"
+                                            (click)="option.available && selectDeliveryForFarmer(farmerInfo.farmerId, option.type)">
+
+                                            <div class="d_option_icon">
+                                                <i class='bx' [ngClass]="{
+                                                    'bx-walk': option.type === 'PICKUP',
+                                                    'bx-car': option.type === 'LOCAL',
+                                                    'bx-building-house': option.type === 'EXPRESS',
+                                                    'bx-world': option.type === 'INTERCITY'
+                                                }"></i>
+                                            </div>
+                                            <div class="d_option_info">
+                                                <span class="d_option_label">{{ option.label }}</span>
+                                                <span class="d_option_desc">{{ option.description }}</span>
+                                            </div>
+                                            <div class="d_option_price">
+                                                <span *ngIf="option.price === 0" class="free_badge">Бесплатно</span>
+                                                <span *ngIf="option.price > 0">{{ option.price | number }} ₸</span>
+                                            </div>
+                                            <div class="d_option_check"
+                                                *ngIf="selectedDeliveryByFarmer[farmerInfo.farmerId] === option.type">
+                                                <i class='bx bx-check'></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-muted"
+                                *ngIf="!loadingDelivery && deliveryInfoByFarmer.length === 0 && selectedAddress">
+                                <i class='bx bx-info-circle'></i> Нет доступных вариантов доставки для выбранного
+                                адреса.
+                            </div>
+                        </div>
+
                         <!-- Payment Method Section -->
                         <div class="checkout_section_card mb-4">
                             <div class="c_section_header">
@@ -189,9 +269,8 @@
                         </div>
                         <div class="cost_row">
                             <span>Доставка</span>
-                            <span [class.free_ship]="(cart?.deliveryPrice || 0) === 0">
-                                {{ (cart?.deliveryPrice || 0) > 0 ? (cart?.deliveryPrice | number) + ' ₸' : 'Бесплатно'
-                                }}
+                            <span [class.free_ship]="totalDeliveryPrice === 0">
+                                {{ totalDeliveryPrice > 0 ? (totalDeliveryPrice | number) + ' ₸' : 'Бесплатно' }}
                             </span>
                         </div>
                     </div>
@@ -200,10 +279,10 @@
                         <div class="final_total_row">
                             <span>К оплате</span>
                             <div class="final_amount">
-                                {{ (cart?.totalPrice || 0) + (cart?.deliveryPrice || 0) | number }} ₸
+                                {{ (cart?.totalPrice || 0) + totalDeliveryPrice | number }} ₸
                             </div>
                         </div>
-                        <button class="btn_place_order mt-4" (click)="submitOrder()">
+                        <button class="btn_place_order mt-4" (click)="submitOrder()" [disabled]="hasPerishableWarnings">
                             Подтвердить заказ
                             <i class='bx bx-check-double'></i>
                         </button>

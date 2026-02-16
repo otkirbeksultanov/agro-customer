@@ -177,7 +177,7 @@
     border: 1px solid #e2e8f0;
     border-radius: 24px;
     padding: 24px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 .sub_methods_grid {
@@ -320,7 +320,7 @@
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -339,7 +339,7 @@
     left: 50%;
     width: 70%;
     height: 2px;
-    background: rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.1);
     transform: translate(-50%, -50%);
 }
 
@@ -424,8 +424,8 @@
     padding-bottom: 6px;
 }
 
-.modern_input_float input:focus + label,
-.modern_input_float input:not(:placeholder-shown) + label {
+.modern_input_float input:focus+label,
+.modern_input_float input:not(:placeholder-shown)+label {
     top: 14px;
     font-size: 0.75rem;
     font-weight: 700;
@@ -520,7 +520,7 @@
     border-radius: 24px;
     padding: 24px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(0,0,0,0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .checkout_summary_card h3 {
@@ -695,6 +695,165 @@
 /* Animations */
 .animate__fadeIn {
     animation-duration: 0.5s;
+}
+
+/* Delivery Options */
+.farmer_delivery_block {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.farmer_delivery_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.farmer_city_badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: #64748b;
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.distance_info {
+    color: #2b9e4d;
+    font-weight: 600;
+}
+
+.perishable_warning_box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #991b1b;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.perishable_warning_box i {
+    font-size: 20px;
+    color: #ef4444;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.delivery_options_grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.delivery_option_card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.delivery_option_card:hover:not(.disabled) {
+    border-color: #2b9e4d55;
+    box-shadow: 0 4px 12px rgba(43, 158, 77, 0.08);
+}
+
+.delivery_option_card.selected {
+    border-color: #2b9e4d;
+    background: #f0fdf4;
+    box-shadow: 0 4px 12px rgba(43, 158, 77, 0.12);
+}
+
+.delivery_option_card.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.d_option_icon {
+    width: 42px;
+    height: 42px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #64748b;
+    transition: all 0.3s;
+}
+
+.delivery_option_card.selected .d_option_icon {
+    background: #2b9e4d;
+    color: #fff;
+}
+
+.d_option_info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.d_option_label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+.d_option_desc {
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.3;
+}
+
+.d_option_price {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #1e293b;
+    white-space: nowrap;
+}
+
+.free_badge {
+    color: #2b9e4d;
+    font-weight: 700;
+}
+
+.d_option_check {
+    width: 28px;
+    height: 28px;
+    background: #2b9e4d;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.btn_place_order:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 991px) {

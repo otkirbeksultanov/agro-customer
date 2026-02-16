@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {ApiService} from "./api.service";
+import { ApiService } from "./api.service";
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +26,10 @@ export class OrderService {
 
   hasOrdered(productId: number) {
     return this.api.get<boolean>(`orders/has-ordered/${productId}`);
+  }
+
+  getDeliveryOptions(addressId: number) {
+    return this.api.get<any[]>(`orders/delivery-options?addressId=${addressId}`);
   }
 }
 

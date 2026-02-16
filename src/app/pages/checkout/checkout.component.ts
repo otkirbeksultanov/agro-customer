@@ -67,6 +67,12 @@ export class CheckoutComponent implements OnInit {
 
   selectedAddress: any;
 
+  // Delivery options
+  deliveryInfoByFarmer: any[] = [];
+  selectedDeliveryByFarmer: { [farmerId: number]: string } = {};
+  loadingDelivery = false;
+  totalDeliveryPrice = 0;
+
   constructor(
     private cartService: CartService,
     private orderService: OrderService,
@@ -101,6 +107,68 @@ export class CheckoutComponent implements OnInit {
     this.checkoutForm.patchValue({
       addressId: addr.id
     });
+
+    // Fetch delivery options when address changes
+    this.fetchDeliveryOptions(addr.id);
+  }
+
+  fetchDeliveryOptions(addressId: number) {
+    this.loadingDelivery = true;
+    this.deliveryInfoByFarmer = [];
+    this.selectedDeliveryByFarmer = {};
+    this.totalDeliveryPrice = 0;
+
+    this.orderService.getDeliveryOptions(addressId).subscribe({
+      next: (info) => {
+        this.deliveryInfoByFarmer = info;
+        this.loadingDelivery = false;
+
+        // Show perishable warnings
+        for (const farmerInfo of info) {
+          if (farmerInfo.perishableWarnings && farmerInfo.perishableWarnings.length > 0) {
+            for (const warning of farmerInfo.perishableWarnings) {
+              this.modalService.showError(warning, 'Ограничение доставки');
+            }
+          }
+          // Auto-select first available delivery option
+          const availableOption = farmerInfo.deliveryOptions?.find((opt: any) => opt.available);
+          if (availableOption) {
+            this.selectedDeliveryByFarmer[farmerInfo.farmerId] = availableOption.type;
+          }
+        }
+        this.recalcDeliveryTotal();
+      },
+      error: (err) => {
+        console.error('Error fetching delivery options', err);
+        this.loadingDelivery = false;
+      }
+    });
+  }
+
+  selectDeliveryForFarmer(farmerId: number, deliveryType: string) {
+    this.selectedDeliveryByFarmer[farmerId] = deliveryType;
+    this.recalcDeliveryTotal();
+  }
+
+  recalcDeliveryTotal() {
+    this.totalDeliveryPrice = 0;
+    for (const info of this.deliveryInfoByFarmer) {
+      const selectedType = this.selectedDeliveryByFarmer[info.farmerId];
+      if (selectedType) {
+        const option = info.deliveryOptions?.find((opt: any) => opt.type === selectedType);
+        if (option) {
+          this.totalDeliveryPrice += option.price || 0;
+        }
+      }
+    }
+  }
+
+  getSelectedDeliveryPrice(farmerId: number): number {
+    const info = this.deliveryInfoByFarmer.find((i: any) => i.farmerId === farmerId);
+    if (!info) return 0;
+    const selectedType = this.selectedDeliveryByFarmer[farmerId];
+    const option = info.deliveryOptions?.find((opt: any) => opt.type === selectedType);
+    return option?.price || 0;
   }
 
   selectCategory(categoryKey: string) {
@@ -195,6 +263,11 @@ export class CheckoutComponent implements OnInit {
     }
   }
 
+  get hasPerishableWarnings(): boolean {
+    return this.deliveryInfoByFarmer.some((info: any) =>
+      info.perishableWarnings && info.perishableWarnings.length > 0);
+  }
+
   submitOrder() {
     if (this.checkoutForm.invalid) {
       this.modalService.showWarning('Выберите адрес и способ оплаты', 'Внимание');
@@ -206,33 +279,20 @@ export class CheckoutComponent implements OnInit {
       return;
     }
 
-    // Cross-city validation
-    const customerCity = this.selectedAddress.city?.trim().toLowerCase();
+    // Check if all farmers have delivery selected
+    for (const info of this.deliveryInfoByFarmer) {
+      if (!this.selectedDeliveryByFarmer[info.farmerId]) {
+        this.modalService.showWarning(
+          `Выберите способ доставки для фермера "${info.farmerName}"`,
+          'Внимание'
+        );
+        return;
+      }
 
-    for (const item of this.cart.items) {
-      const farmerCity = item.farmerInfo?.address?.city?.trim().toLowerCase();
-      const deliveryType = item.logistics?.deliveryType;
-      const isPerishable = item.logistics?.isPerishable;
-
-      // If cities don't match
-      if (customerCity && farmerCity && customerCity !== farmerCity) {
-        // PERISHABLE MUST BE LOCAL
-        if (isPerishable) {
-          this.modalService.showError(
-            `Товар "${item.productTitle}" является скоропортящимся и доступен только для доставки в г. ${item.farmerInfo?.address?.city}.`,
-            'Ошибка доставки'
-          );
-          return;
-        }
-
-        // NON-INTERCITY products cannot be sent to other cities
-        if (deliveryType !== 'INTERCITY') {
-          this.modalService.showError(
-            `Товар "${item.productTitle}" доступен только для доставки внутри г. ${item.farmerInfo?.address?.city}.`,
-            'Ограничение доставки'
-          );
-          return;
-        }
+      // Check perishable warnings
+      if (info.perishableWarnings && info.perishableWarnings.length > 0) {
+        this.modalService.showError(info.perishableWarnings[0], 'Ошибка доставки');
+        return;
       }
     }
 
@@ -269,3 +329,4 @@ export class CheckoutComponent implements OnInit {
     });
   }
 }
+
