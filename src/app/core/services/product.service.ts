@@ -23,6 +23,7 @@ export class ProductService {
       minRating?: number;
       sortBy?: 'price' | 'rating' | 'orders' | 'newest';
       sortOrder?: 'asc' | 'desc';
+      farmerId?: number;
     }
   ) {
     const params = new URLSearchParams({
@@ -39,6 +40,7 @@ export class ProductService {
       if (filters.minRating != null) params.append('minRating', filters.minRating.toString());
       if (filters.sortBy) params.append('sortBy', filters.sortBy);
       if (filters.sortOrder) params.append('sortOrder', filters.sortOrder);
+      if (filters.farmerId != null) params.append('farmerId', filters.farmerId.toString());
     }
 
     return this.api.get<PageResponse<ProductListResponse>>(

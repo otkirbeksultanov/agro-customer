@@ -534,7 +534,7 @@
         <ul class="tags">
           <li>Категории:</li>
           <li *ngFor="let category of this.selectedCartProduct?.categories; let last = last">
-            <a [routerLink]="['/shop', category.id]">{{ category.name }}</a>{{ !last ? ', ' : '' }}
+            <a [routerLink]="['/products', category.id]">{{ category.name }}</a>{{ !last ? ', ' : '' }}
           </li>
         </ul>
         <p class="sku"><span>SKU:</span> {{ this.selectedCartProduct?.sku }}</p>

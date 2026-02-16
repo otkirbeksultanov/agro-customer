@@ -469,3 +469,286 @@
         min-width: 150px;
     }
 }
+
+/* ========== FARMER FILTER ========== */
+.selected_farmer_display {
+    margin-bottom: 15px;
+}
+
+.farmer_mini_card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8faf9;
+    border-radius: 12px;
+    border: 1px solid #eef2f0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.farmer_mini_card img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.farmer_mini_info {
+    display: flex;
+    flex-direction: column;
+}
+
+.farmer_mini_info .farmer_name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.2;
+}
+
+.farmer_mini_info .farmer_count {
+    font-size: 11px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.clear_farmer {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    height: 22px;
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(255, 77, 77, 0.3);
+    transition: all 0.2s ease;
+}
+
+.clear_farmer:hover {
+    transform: scale(1.1);
+    background: #e60000;
+}
+
+.btn_open_farmer_modal {
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    border: 2px dashed #2b9e4d;
+    color: #2b9e4d;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn_open_farmer_modal i {
+    font-size: 20px;
+}
+
+.btn_open_farmer_modal:hover {
+    background: #f0f9f2;
+    border-style: solid;
+    transform: translateY(-2px);
+}
+
+/* ========== FARMER MODAL ========== */
+.farmer_modal_content {
+    padding: 10px;
+}
+
+.modal_header_premium {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.modal_header_premium h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.farmer_search_modal {
+    position: relative;
+    flex: 1;
+    max-width: 450px;
+}
+
+.farmer_search_modal i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #aaa;
+}
+
+.farmer_search_modal input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    font-size: 14px;
+    background: #f9fafb;
+    transition: all 0.3s ease;
+}
+
+.farmer_search_modal input:focus {
+    border-color: #2b9e4d;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(43, 158, 77, 0.1);
+    outline: none;
+}
+
+.farmer_grid_modal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.farmer_grid_modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.farmer_grid_modal::-webkit-scrollbar-thumb {
+    background: #e5e5e5;
+    border-radius: 10px;
+}
+
+.farmer_card_modal {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+}
+
+.farmer_card_modal:hover {
+    border-color: #2b9e4d;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transform: translateY(-5px);
+}
+
+.farmer_card_top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.farmer_avatar_modal img {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.farmer_basic_info h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0 0 5px 0;
+}
+
+.verified_tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 2px 8px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+}
+
+.farmer_location {
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.farmer_location i {
+    font-size: 16px;
+    color: #2b9e4d;
+    margin-top: 2px;
+}
+
+.farmer_stats_modal {
+    display: flex;
+    gap: 15px;
+}
+
+.stat_item {
+    font-size: 12px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat_item strong {
+    color: #333;
+}
+
+.stat_item i {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.stat_item i.bxs-star {
+    color: #FFD700;
+}
+
+.farmer_card_action {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b9e4d;
+    padding-top: 10px;
+    border-top: 1px solid #f5F5F5;
+}
+
+.no_farmers_found {
+    text-align: center;
+    padding: 50px 0;
+    color: #999;
+}
+
+.no_farmers_found i {
+    font-size: 50px;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}

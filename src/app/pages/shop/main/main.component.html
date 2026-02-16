@@ -55,6 +55,26 @@
 
                     </div>
 
+                    <div class="shop_sidebar_farmer shop_sidebar_item">
+                        <h3>Фермер</h3>
+                        <div class="selected_farmer_display" *ngIf="selectedFarmer">
+                            <div class="farmer_mini_card">
+                                <img [src]="selectedFarmer.avatarUrl || 'assets/images/default_avatar.png'" alt="">
+                                <div class="farmer_mini_info">
+                                    <span class="farmer_name">{{ selectedFarmer.farmName }}</span>
+                                    <span class="farmer_count">{{ selectedFarmer.productsCount }} товаров</span>
+                                </div>
+                                <button class="clear_farmer" (click)="clearFarmerFilter()">
+                                    <i class='bx bx-x'></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button *ngIf="!selectedFarmer" class="btn_open_farmer_modal" (click)="openFarmerModal()">
+                            <i class='bx bx-user-circle'></i>
+                            Выбрать фермера
+                        </button>
+                    </div>
+
                     <div class="shop_sidebar_category shop_sidebar_item">
                         <h3>Категории</h3>
 
@@ -202,11 +222,63 @@
                 <ul class="tags">
                     <li>Категории:</li>
                     <li *ngFor="let category of this.selectedCartProduct?.categories; let last = last">
-                        <a [routerLink]="['/shop', category.id]">{{ category.name }}</a>{{ !last ? ', ' : '' }}
+                        <a [routerLink]="['/products', category.id]">{{ category.name }}</a>{{ !last ? ', ' : '' }}
                     </li>
                 </ul>
                 <p class="sku"><span>SKU:</span> {{ this.selectedCartProduct?.sku }}</p>
             </div>
+        </div>
+    </div>
+</app-modal>
+
+<app-modal #farmerModal [width]="'900px'" [height]="'600px'">
+    <div class="farmer_modal_content">
+        <div class="modal_header_premium">
+            <h2>Выбор фермера</h2>
+            <div class="farmer_search_modal">
+                <i class='bx bx-search'></i>
+                <input type="text" placeholder="Поиск фермера по названию или адресу..." [(ngModel)]="farmerSearchQuery"
+                    (input)="onFarmerSearch()">
+            </div>
+        </div>
+
+        <div class="farmer_grid_modal">
+            <div *ngFor="let farmer of filteredFarmers" class="farmer_card_modal" (click)="onFarmerSelect(farmer)">
+                <div class="farmer_card_top">
+                    <div class="farmer_avatar_modal">
+                        <img [src]="farmer.avatarUrl || 'assets/images/default_avatar.png'" alt="">
+                    </div>
+                    <div class="farmer_basic_info">
+                        <h3>{{ farmer.farmName }}</h3>
+                        <span class="verified_tag" *ngIf="farmer.verified">Проверен</span>
+                    </div>
+                </div>
+                <div class="farmer_card_details">
+                    <p class="farmer_location">
+                        <i class='bx bx-map'></i>
+                        {{ farmer.farmAddress || 'Адрес не указан' }}
+                    </p>
+                    <div class="farmer_stats_modal">
+                        <span class="stat_item">
+                            <i class='bx bx-shopping-bag'></i>
+                            <strong>{{ farmer.productsCount }}</strong> товаров
+                        </span>
+                        <span class="stat_item" *ngIf="farmer.rating">
+                            <i class='bx bxs-star'></i>
+                            <strong>{{ farmer.rating | number:'1.1-1' }}</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="farmer_card_action">
+                    <span>Выбрать товары</span>
+                    <i class='bx bx-chevron-right'></i>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="filteredFarmers.length === 0" class="no_farmers_found">
+            <i class='bx bx-search-alt'></i>
+            <p>Фермеры не найдены по вашему запросу</p>
         </div>
     </div>
 </app-modal>

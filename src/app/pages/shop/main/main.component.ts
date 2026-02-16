@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { ProductService } from "../../../core/services/product.service";
 import { ProductListResponse } from "../../../models/ProductResponse";
-import { CurrencyPipe, NgForOf, NgIf } from "@angular/common";
+import {CurrencyPipe, DecimalPipe, NgForOf, NgIf} from "@angular/common";
 import { PageResponse } from "../../../models/PageResponse";
 import { FormsModule } from "@angular/forms";
 import { CategoryService } from "../../../core/services/category.service";
@@ -17,20 +17,22 @@ import { ProductCardComponent } from "../../../shared/components/product-card/pr
 import { PageBreadcrumbComponent } from "../../../shared/components/page-breadcrumb/page-breadcrumb.component";
 import { ModalService } from "../../../core/services/modal.service";
 import { LoadingSpinnerComponent } from "../../../shared/components/loading-spinner/loading-spinner.component";
+import { FarmerService } from "../../../core/services/farmer.service";
 
 @Component({
   selector: 'app-main',
-  imports: [
-    RouterLink,
-    NgForOf,
-    FormsModule,
-    NgIf,
-    ModalComponent,
-    CurrencyPipe,
-    ProductCardComponent,
-    PageBreadcrumbComponent,
-    LoadingSpinnerComponent
-  ],
+    imports: [
+        RouterLink,
+        NgForOf,
+        FormsModule,
+        NgIf,
+        ModalComponent,
+        CurrencyPipe,
+        ProductCardComponent,
+        PageBreadcrumbComponent,
+        LoadingSpinnerComponent,
+        DecimalPipe
+    ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
 })
@@ -82,9 +84,72 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
     private ratingService: ReviewService,
     private cartService: CartService,
     private route: ActivatedRoute,
+    private router: Router,
     private authService: AuthService,
     private keycloak: KeycloakService,
+    private farmerService: FarmerService,
     private modalService: ModalService) {
+  }
+
+  farmers: any[] = [];
+  filteredFarmers: any[] = [];
+  farmerSearchQuery: string = '';
+  selectedFarmer: any = null;
+
+  @ViewChild('farmerModal') farmerModal!: ModalComponent;
+
+  loadFarmers() {
+    this.farmerService.getAllFarmers().subscribe({
+      next: (data) => {
+        this.farmers = data;
+        this.filteredFarmers = data;
+
+        // If farmerId is in query params, find the farmer object
+        const farmerId = this.filters.farmerId;
+        if (farmerId) {
+          this.selectedFarmer = this.farmers.find(f => f.id === farmerId);
+        }
+      },
+      error: (err) => console.error('Error loading farmers:', err)
+    });
+  }
+
+  onFarmerSelect(farmer: any) {
+    this.selectedFarmer = farmer;
+    this.filters.farmerId = farmer.id;
+    this.pageNumber = 0;
+    this.loadProducts();
+    this.farmerModal.close();
+  }
+
+  clearFarmerFilter() {
+    this.selectedFarmer = null;
+    delete this.filters.farmerId;
+    this.pageNumber = 0;
+    this.loadProducts();
+
+    // Also remove from query params without reloading
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { farmerId: null },
+      queryParamsHandling: 'merge'
+    });
+  }
+
+  onFarmerSearch() {
+    const term = this.farmerSearchQuery.toLowerCase().trim();
+    if (!term) {
+      this.filteredFarmers = this.farmers;
+      return;
+    }
+    this.filteredFarmers = this.farmers.filter(f =>
+      f.farmName.toLowerCase().includes(term) ||
+      (f.farmAddress && f.farmAddress.toLowerCase().includes(term))
+    );
+  }
+
+  openFarmerModal() {
+    this.farmerModal.open();
   }
 
   async ngOnInit() {
@@ -110,9 +175,16 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
         this.filters.search = search;
         this.loadProducts();
       }
+
+      const farmerId = +params['farmerId'];
+      if (farmerId) {
+        this.filters.farmerId = farmerId;
+        this.loadProducts();
+      }
     });
 
     this.loadProducts();
+    this.loadFarmers();
 
     if (this.authorized) {
       this.cartService.cart$.subscribe(cart => {

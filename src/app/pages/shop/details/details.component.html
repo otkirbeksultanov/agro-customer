@@ -58,13 +58,10 @@
 
                     <div class="price_box_modern" *ngIf="product.unit">
                         <h2 class="current_price">
-                            <div class="main-price">
-                                <span class="price">{{ (product.finalPrice || product.price) | number:'1.0-0' }}
-                                    ₸</span>
-                                <span class="badge preorder-badge" *ngIf="isPreorder">Готов: {{ product.availableFrom |
-                                    date:'dd.MM' }}</span>
-                            </div>
+                            <span class="price">{{ (product.finalPrice || product.price) | number:'1.0-0' }} ₸</span>
                             <span class="unit">/ {{ unitLabels[product.unit] }}</span>
+                            <span class="badge preorder-badge" *ngIf="isPreorder">Готов: {{ product.availableFrom |
+                                date:'dd.MM.yyyy' }}</span>
                         </h2>
                         <del class="old_price"
                             *ngIf="product.finalPrice && product.price && product.finalPrice !== product.price">
@@ -76,37 +73,29 @@
 
                     <!-- Pre-order Badge for quantity selector area if needed -->
 
-                    <div class="purchase-section" *ngIf="isPublished">
-                        <div class="quantity-wrapper" *ngIf="canAddToCart">
-                            <div class="quantity-selector">
-                                <button class="qty-btn minus" (click)="decrease()">-</button>
+                    <div class="actions_modern" *ngIf="isPublished">
+                        <div class="qty_wrapper" *ngIf="canAddToCart">
+                            <div class="qty_selector_premium">
+                                <button (click)="decrease()" class="qty_btn"><i class='bx bx-minus'></i></button>
                                 <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)"
-                                    [min]="product.minOrderQuantity" [max]="product.stockQuantity">
-                                <button class="qty-btn plus" (click)="increase()">+</button>
+                                    (blur)="validateQuantity()" (keyup.enter)="validateQuantity()"
+                                    [min]="product.minOrderQuantity || 1" [max]="product.stockQuantity">
+                                <button (click)="increase()" class="qty_btn"><i class='bx bx-plus'></i></button>
                             </div>
                         </div>
-
-                        <div class="moq-hint" *ngIf="product.minOrderQuantity > 1 && canAddToCart">
-                            Мин. заказ: {{ product.minOrderQuantity }} {{ unitLabels[product.unit] }}
-                        </div>
-
-                        <div class="actions">
-                            <button class="add-to-cart-btn" [class.disabled]="!canAddToCart" [disabled]="!canAddToCart"
-                                (click)="canAddToCart ? addToCart() : null">
-                                {{ availabilityText }}
-                            </button>
-                        </div>
-                        <div class="total_preview">
+                        <div class="total_preview" *ngIf="canAddToCart">
                             Итого: <strong>{{ totalPrice | number }} ₸</strong>
                         </div>
                     </div>
 
                     <div class="cart_actions_grid" *ngIf="isPublished">
-                        <button class="btn_add_to_cart" (click)="addToCart()" [disabled]="alreadyInCart"
-                            [class.added]="alreadyInCart">
-                            <i class='bx' [class.bx-shopping-bag]="!alreadyInCart"
+                        <button class="btn_add_to_cart" (click)="addToCart()"
+                            [disabled]="alreadyInCart || (!canAddToCart && !alreadyInCart)"
+                            [class.added]="alreadyInCart" [class.out_of_stock]="!canAddToCart && !alreadyInCart">
+                            <i class='bx' [class.bx-shopping-bag]="!alreadyInCart && !isPreorder"
+                                [class.bx-calendar-check]="!alreadyInCart && isPreorder"
                                 [class.bx-check-double]="alreadyInCart"></i>
-                            {{ alreadyInCart ? 'В корзине' : 'Добавить в корзину' }}
+                            {{ alreadyInCart ? 'В корзине' : availabilityText }}
                         </button>
                         <button class="btn_wishlist_modern" (click)="toggleFavorite($event)"
                             [class.active]="isFavorite">
@@ -115,6 +104,11 @@
                     </div>
 
                     <div class="extra_meta_list">
+                        <div class="meta_item" *ngIf="product.minOrderQuantity > 1">
+                            <i class='bx bx-info-circle'></i>
+                            <span>Мин. заказ: <strong>{{ product.minOrderQuantity }} {{ unitLabels[product.unit]
+                                    }}</strong></span>
+                        </div>
                         <div class="meta_item">
                             <i class='bx bx-barcode-reader'></i>
                             <span>Артикул: <strong>{{ product.sku }}</strong></span>
@@ -177,7 +171,8 @@
                                 <i class="fas fa-info-circle"></i>
                                 Подробнее о фермере
                             </button>
-                            <a [routerLink]="['/farm']" class="btn_vendor_store">
+                            <a [routerLink]="['/products']" [queryParams]="{ farmerId: product.productFarmer.id }"
+                                class="btn_vendor_store">
                                 <i class="fas fa-store"></i>
                                 Все товары продавца
                             </a>

@@ -308,15 +308,25 @@ export class DetailsComponent implements OnInit, OnDestroy {
   }
 
   onQuantityChange(value: number) {
-    const min = this.product.minOrderQuantity || 1;
-    if (value < min) {
-      this.quantity = min;
-      this.modalService.showInfo(`❗ Минимальный заказ ${min} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
-    } else if (value > this.product.stockQuantity) {
+    // Allow typing, only cap the max immediately to prevent overflow
+    if (value > this.product.stockQuantity) {
       this.quantity = this.product.stockQuantity;
       this.modalService.showInfo(`❗ Максимум ${this.product.stockQuantity} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
     } else {
       this.quantity = value;
+    }
+
+    this.calculateTotal();
+  }
+
+  validateQuantity() {
+    const min = this.product.minOrderQuantity || 1;
+
+    if (!this.quantity || this.quantity < min) {
+      this.quantity = min;
+      this.modalService.showInfo(`❗ Минимальный заказ для этого товара: ${min} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
+    } else if (this.quantity > this.product.stockQuantity) {
+      this.quantity = this.product.stockQuantity;
     }
 
     this.calculateTotal();
@@ -331,6 +341,8 @@ export class DetailsComponent implements OnInit, OnDestroy {
   }
 
   addToCart() {
+    this.validateQuantity();
+
     if (!this.authorized) {
       this.keycloak.login();
       return;

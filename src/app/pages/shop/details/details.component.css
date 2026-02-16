@@ -111,6 +111,7 @@
 .top_meta {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 15px;
     margin-bottom: 15px;
 }
@@ -166,6 +167,10 @@
     font-weight: 800;
     color: #4CAF50;
     margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .current_price .unit {
@@ -299,6 +304,18 @@
 .btn_add_to_cart.added {
     background: #1a1a1a;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn_add_to_cart.out_of_stock {
+    background: #f1f3f5;
+    color: #adb5bd;
+    box-shadow: none;
+    cursor: not-allowed;
+    border: 1px solid #e9ecef;
+}
+
+.btn_add_to_cart.out_of_stock i {
+    color: #adb5bd;
 }
 
 .btn_wishlist_modern {
@@ -657,14 +674,19 @@
 }
 
 .preorder-badge {
-    background: #e3f2fd;
-    color: #1976d2;
-    font-size: 0.75rem;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-left: 12px;
-    vertical-align: middle;
-    font-weight: 500;
+    background: #e1f5fe;
+    color: #0288d1;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    margin-left: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(2, 136, 209, 0.1);
+    border: 1px solid rgba(2, 136, 209, 0.1);
 }
 
 .main-price {
