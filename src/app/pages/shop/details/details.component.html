@@ -79,15 +79,15 @@
                     <div class="purchase-section" *ngIf="isPublished">
                         <div class="quantity-wrapper" *ngIf="canAddToCart">
                             <div class="quantity-selector">
-                                <button class="qty-btn minus" (click)="decreaseQuantity()">-</button>
-                                <input type="number" [(ngModel)]="quantity" (change)="onQuantityChange($event)"
+                                <button class="qty-btn minus" (click)="decrease()">-</button>
+                                <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)"
                                     [min]="product.minOrderQuantity" [max]="product.stockQuantity">
-                                <button class="qty-btn plus" (click)="increaseQuantity()">+</button>
+                                <button class="qty-btn plus" (click)="increase()">+</button>
                             </div>
                         </div>
 
                         <div class="moq-hint" *ngIf="product.minOrderQuantity > 1 && canAddToCart">
-                            Мин. заказ: {{ product.minOrderQuantity }} {{ product.unit.name }}
+                            Мин. заказ: {{ product.minOrderQuantity }} {{ unitLabels[product.unit] }}
                         </div>
 
                         <div class="actions">

@@ -61,7 +61,6 @@
         <div class="product_footer">
             <ng-container *ngIf="cartQuantity === 0; else quantitySelector">
                 <div class="product_footer_left"></div>
-                <div class="product_footer_left"></div>
                 <button class="product_cart_btn" [class.disabled]="!canAddToCart" [disabled]="!canAddToCart"
                     (click)="onAddToCart($event)" [title]="buttonText">
                     <i class='bx' [class.bx-shopping-bag]="!isPreorder" [class.bx-calendar-check]="isPreorder"></i>
