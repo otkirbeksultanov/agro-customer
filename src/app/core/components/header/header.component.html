@@ -20,14 +20,31 @@
 
           <!-- Suggestions Dropdown -->
           <div class="search_suggestions_dropdown" *ngIf="showSuggestions">
-            <div class="suggestion_item" *ngFor="let product of suggestions" (click)="selectProduct(product)">
-              <img [src]="product.mainImage" [alt]="product.title">
-              <div class="suggestion_info">
-                <h6>{{ product.title }}</h6>
-                <span>{{ product.price | currency:'KZT':'symbol-narrow':'1.0-0' }}</span>
-              </div>
+            <!-- Loading State -->
+            <div class="search_loading_state" *ngIf="isSearching">
+              <div class="search_spinner"></div>
+              <span>Поиск товаров...</span>
             </div>
-            <div class="suggestion_footer" (click)="navigateToSearch()">
+
+            <!-- Results -->
+            <ng-container *ngIf="!isSearching">
+              <div class="suggestion_item" *ngFor="let product of suggestions" (click)="selectProduct(product)">
+                <img [src]="product.mainImage" [alt]="product.title">
+                <div class="suggestion_info">
+                  <h6>{{ product.title }}</h6>
+                  <span>{{ product.price | currency:'KZT':'symbol-narrow':'1.0-0' }}</span>
+                </div>
+              </div>
+
+              <!-- No Results State -->
+              <div class="no_results_found" *ngIf="hasNoResults">
+                <i class='bx bx-search-alt'></i>
+                <p>По запросу «{{ searchQuery }}» ничего не найдено</p>
+                <span>Попробуйте изменить запрос или поискать в категориях</span>
+              </div>
+            </ng-container>
+
+            <div class="suggestion_footer" *ngIf="suggestions.length > 0" (click)="navigateToSearch()">
               Показать все результаты для "{{ searchQuery }}"
             </div>
           </div>
@@ -63,13 +80,26 @@
 
         <!-- Mobile Suggestions -->
         <div class="search_suggestions_dropdown" *ngIf="showSuggestions">
-          <div class="suggestion_item" *ngFor="let product of suggestions" (click)="selectProduct(product)">
-            <img [src]="product.mainImage" [alt]="product.title">
-            <div class="suggestion_info">
-              <h6>{{ product.title }}</h6>
-              <span>{{ product.price | currency:'KZT':'symbol-narrow':'1.0-0' }}</span>
-            </div>
+          <!-- Loading State -->
+          <div class="search_loading_state" *ngIf="isSearching">
+            <div class="search_spinner"></div>
           </div>
+
+          <!-- Results -->
+          <ng-container *ngIf="!isSearching">
+            <div class="suggestion_item" *ngFor="let product of suggestions" (click)="selectProduct(product)">
+              <img [src]="product.mainImage" [alt]="product.title">
+              <div class="suggestion_info">
+                <h6>{{ product.title }}</h6>
+                <span>{{ product.price | currency:'KZT':'symbol-narrow':'1.0-0' }}</span>
+              </div>
+            </div>
+
+            <!-- No Results State -->
+            <div class="no_results_found" *ngIf="hasNoResults">
+              <p>Ничего не найдено</p>
+            </div>
+          </ng-container>
         </div>
       </div>
     </div>

@@ -12,6 +12,8 @@ export interface ProductListResponse {
   categories: CategoryInfo[];
   farmName: string;
   farmerId: number;
+  listingType?: { id: number, code: string, name: string };
+  availableFrom?: string;
 }
 
 export interface CategoryInfo {

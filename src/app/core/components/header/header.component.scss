@@ -185,6 +185,61 @@ header {
     }
 }
 
+.search_loading_state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    gap: 12px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.search_spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #f0f0f0;
+    border-top: 3px solid #2b9e4d;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.no_results_found {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+
+    i {
+        font-size: 48px;
+        color: #e0e0e0;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    p {
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+        font-size: 15px;
+    }
+
+    span {
+        font-size: 13px;
+        color: #999;
+        display: block;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+}
+
 /* Premium Support Label */
 .header_action_support {
     display: flex;

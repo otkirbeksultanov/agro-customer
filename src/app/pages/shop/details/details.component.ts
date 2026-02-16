@@ -66,6 +66,25 @@ export class DetailsComponent implements OnInit, OnDestroy {
     return this.product?.status === 'PUBLISHED';
   }
 
+  get isPreorder(): boolean {
+    return this.product?.listingType?.code === 'PREORDER';
+  }
+
+  get availabilityText(): string {
+    if (this.product.stockQuantity <= 0) {
+      return this.isPreorder ? 'Бронь закрыта' : 'Нет в наличии';
+    }
+    return this.isPreorder ? 'Забронировать' : 'В корзину';
+  }
+
+  get canAddToCart(): boolean {
+    return this.product.stockQuantity > 0;
+  }
+
+  loadProductBySlug(slug: string) {
+    return this.productService.getProductBySlug(slug);
+  }
+
   statusLabels: Record<string, string> = {
     'DRAFT': 'В разработке',
     'ARCHIVED': 'Товар закончился',
@@ -190,6 +209,9 @@ export class DetailsComponent implements OnInit, OnDestroy {
         this.startAutoSlide();
       }
 
+      // Initialize quantity to minOrderQuantity
+      this.quantity = this.product.minOrderQuantity || 1;
+
       this.calculateTotal();
       this.loadRatings();
 
@@ -276,15 +298,20 @@ export class DetailsComponent implements OnInit, OnDestroy {
   }
 
   decrease() {
-    if (this.quantity > 1) {
+    const min = this.product.minOrderQuantity || 1;
+    if (this.quantity > min) {
       this.quantity--;
+    } else {
+      this.modalService.showInfo(`❗ Минимальный заказ для этого товара: ${min} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
     }
     this.calculateTotal();
   }
 
   onQuantityChange(value: number) {
-    if (value < 1) {
-      this.quantity = 1;
+    const min = this.product.minOrderQuantity || 1;
+    if (value < min) {
+      this.quantity = min;
+      this.modalService.showInfo(`❗ Минимальный заказ ${min} ${this.unitLabels[this.product.unit]}.`, 'Внимание');
     } else if (value > this.product.stockQuantity) {
       this.quantity = this.product.stockQuantity;
       this.modalService.showInfo(`❗ Максимум ${this.product.stockQuantity} ${this.unitLabels[this.product.unit]}.`, 'Внимание');

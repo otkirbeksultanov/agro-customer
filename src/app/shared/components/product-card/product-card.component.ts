@@ -14,13 +14,28 @@ export class ProductCardComponent {
   @Input() product!: ProductListResponse;
   @Input() isFavorite: boolean = false;
   @Input() cartQuantity: number = 0;
-  
+
   @Output() addToCart = new EventEmitter<ProductListResponse>();
   @Output() toggleFavorite = new EventEmitter<number>();
-  @Output() changeQuantity = new EventEmitter<{productId: number, quantity: number}>();
+  @Output() changeQuantity = new EventEmitter<{ productId: number, quantity: number }>();
 
   get hasDiscount(): boolean {
     return this.product?.finalPrice !== this.product?.price;
+  }
+
+  get isPreorder(): boolean {
+    return this.product?.listingType?.code === 'PREORDER';
+  }
+
+  get canAddToCart(): boolean {
+    return this.product?.stockQuantity > 0;
+  }
+
+  get buttonText(): string {
+    if (!this.canAddToCart) {
+      return this.isPreorder ? 'Бронь закрыта' : 'Нет в наличии';
+    }
+    return this.isPreorder ? 'Забронировать' : 'В корзину';
   }
 
   get discountPercent(): number {

@@ -3,6 +3,9 @@
     <div class="product_badge" *ngIf="hasDiscount">
         <span>-{{ discountPercent }}%</span>
     </div>
+    <div class="product_badge preorder_badge" *ngIf="isPreorder">
+        <span>Готов: {{ product.availableFrom | date:'dd.MM' }}</span>
+    </div>
 
     <!-- Favorite Button -->
     <button class="product_favorite" [class.active]="isFavorite" (click)="onToggleFavorite($event)">
@@ -58,8 +61,10 @@
         <div class="product_footer">
             <ng-container *ngIf="cartQuantity === 0; else quantitySelector">
                 <div class="product_footer_left"></div>
-                <button class="product_cart_btn" (click)="onAddToCart($event)">
-                    <i class='bx bx-shopping-bag'></i>
+                <div class="product_footer_left"></div>
+                <button class="product_cart_btn" [class.disabled]="!canAddToCart" [disabled]="!canAddToCart"
+                    (click)="onAddToCart($event)" [title]="buttonText">
+                    <i class='bx' [class.bx-shopping-bag]="!isPreorder" [class.bx-calendar-check]="isPreorder"></i>
                 </button>
             </ng-container>
 

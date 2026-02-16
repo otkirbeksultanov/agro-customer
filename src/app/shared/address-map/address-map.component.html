@@ -1,9 +1,29 @@
 <div class="map-wrapper">
-    <div id="leaflet-map" #mapContainer></div>
+    <div #mapContainer class="map-container"></div>
 
-    <div class="address-overlay">
+    <!-- Loading state -->
+    <div class="map-loading" *ngIf="isLoading">
+        <div class="loading-spinner"></div>
+        <span>Загрузка карты...</span>
+    </div>
+
+    <!-- Center pin (always fixed in center of map) -->
+    <div class="center-pin" [class.dragging]="isDragging">
+        <svg width="36" height="48" viewBox="0 0 36 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 0C8.059 0 0 8.059 0 18c0 13.2 18 30 18 30s18-16.8 18-30C36 8.059 27.941 0 18 0z"
+                fill="#2b9e4d" />
+            <circle cx="18" cy="18" r="7" fill="white" />
+        </svg>
+    </div>
+
+    <!-- Shadow under pin -->
+    <div class="center-pin-shadow" [class.dragging]="isDragging"></div>
+
+    <!-- Address display at bottom -->
+    <div class="address-bar">
         <div class="address-box" [class.dragging]="isDragging">
-            {{ addressLabel }}
+            <span class="address-icon">📍</span>
+            <span class="address-text">{{ addressLabel }}</span>
         </div>
     </div>
 </div>

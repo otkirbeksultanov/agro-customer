@@ -244,6 +244,19 @@
     margin: 0;
 }
 
+.qty_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.qty_hint {
+    font-size: 11px;
+    color: #ff9800;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
 .total_preview {
     font-size: 15px;
     color: #555;
@@ -356,59 +369,58 @@
     margin-top: 0;
 }
 
-.vendor_header {
-    text-align: center;
+.vendor_header_modern {
+    display: flex;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
-.vendor_avatar_box {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 15px;
+.vendor_avatar_premium {
+    width: 70px;
+    height: 70px;
     border-radius: 20px;
-    padding: 5px;
+    overflow: hidden;
     background: #fff;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
 }
 
-.vendor_avatar_box img {
+.vendor_avatar_premium img {
     width: 100%;
     height: 100%;
-    border-radius: 15px;
     object-fit: cover;
 }
 
-.verified_badge {
-    position: absolute;
-    bottom: -5px;
-    right: -5px;
-    width: 24px;
-    height: 24px;
-    background: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #2196F3;
-    font-size: 18px;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+.vendor_title_box {
+    text-align: left;
 }
 
 .vendor_name {
     font-size: 18px;
     font-weight: 700;
     color: #1a1a1a;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.2;
+}
+
+.verified_badge_inline {
+    display: inline-flex;
+    color: #2196F3;
+    font-size: 20px;
 }
 
 .vendor_status {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     padding: 3px 10px;
     border-radius: 50px;
     background: #eee;
     color: #888;
+    text-transform: uppercase;
 }
 
 .vendor_status.verified {
@@ -638,6 +650,31 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 5px;
+}
+
+.quantity-wrapper {
+    margin-bottom: 8px;
+}
+
+.preorder-badge {
+    background: #e3f2fd;
+    color: #1976d2;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 12px;
+    vertical-align: middle;
+    font-weight: 500;
+}
+
+.main-price {
+    display: flex;
+    align-items: center;
+}
+
+.add-to-cart-btn.disabled {
+    background: #ccc;
+    cursor: not-allowed;
 }
 
 .review_item_header h5 {

@@ -24,6 +24,7 @@ export interface ProductDetail {
     status: ProductStatus;
     stockQuantity: number;
     minOrderQuantity: number;
+    availableFrom?: string;
     unit: UnitType;
     images: ProductImage[];
     additionalInfo: string;

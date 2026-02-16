@@ -58,23 +58,43 @@
 
                     <div class="price_box_modern" *ngIf="product.unit">
                         <h2 class="current_price">
-                            {{ (product.finalPrice || product.price) | number }} ₸
+                            <div class="main-price">
+                                <span class="price">{{ (product.finalPrice || product.price) | number:'1.0-0' }}
+                                    ₸</span>
+                                <span class="badge preorder-badge" *ngIf="isPreorder">Готов: {{ product.availableFrom |
+                                    date:'dd.MM' }}</span>
+                            </div>
                             <span class="unit">/ {{ unitLabels[product.unit] }}</span>
                         </h2>
                         <del class="old_price"
                             *ngIf="product.finalPrice && product.price && product.finalPrice !== product.price">
-                            {{ product.price | number }} ₸
+                            {{ product.price | number:'1.0-0' }} ₸
                         </del>
                     </div>
 
                     <p class="description_short">{{ product.shortDescription }}</p>
 
-                    <div class="actions_modern" *ngIf="isPublished">
-                        <div class="qty_selector_premium">
-                            <button (click)="decrease()" class="qty_btn"><i class='bx bx-minus'></i></button>
-                            <input type="number" [(ngModel)]="quantity" (ngModelChange)="onQuantityChange($event)"
-                                min="1">
-                            <button (click)="increase()" class="qty_btn"><i class='bx bx-plus'></i></button>
+                    <!-- Pre-order Badge for quantity selector area if needed -->
+
+                    <div class="purchase-section" *ngIf="isPublished">
+                        <div class="quantity-wrapper" *ngIf="canAddToCart">
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" (click)="decreaseQuantity()">-</button>
+                                <input type="number" [(ngModel)]="quantity" (change)="onQuantityChange($event)"
+                                    [min]="product.minOrderQuantity" [max]="product.stockQuantity">
+                                <button class="qty-btn plus" (click)="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+
+                        <div class="moq-hint" *ngIf="product.minOrderQuantity > 1 && canAddToCart">
+                            Мин. заказ: {{ product.minOrderQuantity }} {{ product.unit.name }}
+                        </div>
+
+                        <div class="actions">
+                            <button class="add-to-cart-btn" [class.disabled]="!canAddToCart" [disabled]="!canAddToCart"
+                                (click)="canAddToCart ? addToCart() : null">
+                                {{ availabilityText }}
+                            </button>
                         </div>
                         <div class="total_preview">
                             Итого: <strong>{{ totalPrice | number }} ₸</strong>
@@ -107,20 +127,24 @@
             <div class="col-xl-3 col-lg-12">
                 <div class="vendor_card_premium" *ngIf="product?.productFarmer">
                     <div class="vendor_content">
-                        <div class="vendor_header">
-                            <div class="farmer_img_wrapper">
+                        <div class="vendor_header_modern">
+                            <div class="vendor_avatar_premium">
                                 <img [src]="product.productFarmer.avatarUrl || 'assets/images/default_avatar.png'"
                                     alt="Farmer">
-                                <div class="verified_badge"
-                                    *ngIf="product.productFarmer.verificationStatus === 'APPROVED'"
-                                    title="Проверенный продавец">
-                                    <i class='bx bxs-badge-check'></i>
-                                </div>
                             </div>
-                            <h4 class="vendor_name">{{ product.productFarmer.farmName }}</h4>
-                            <span class="vendor_status" [ngClass]="getFarmerStatusClass">
-                                {{ getFarmerStatusLabel }}
-                            </span>
+                            <div class="vendor_title_box">
+                                <h4 class="vendor_name">
+                                    {{ product.productFarmer.farmName }}
+                                    <span class="verified_badge_inline"
+                                        *ngIf="product.productFarmer.verificationStatus === 'APPROVED'"
+                                        title="Проверенный продавец">
+                                        <i class='bx bxs-badge-check'></i>
+                                    </span>
+                                </h4>
+                                <span class="vendor_status" [ngClass]="getFarmerStatusClass">
+                                    {{ getFarmerStatusLabel }}
+                                </span>
+                            </div>
                         </div>
 
                         <div class="vendor_details_list">

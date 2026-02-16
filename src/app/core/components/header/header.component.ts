@@ -21,6 +21,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     searchQuery: string = '';
     suggestions: ProductListResponse[] = [];
     showSuggestions: boolean = false;
+    isSearching: boolean = false;
+    hasNoResults: boolean = false;
     private searchSubject = new Subject<string>();
     private destroy$ = new Subject<void>();
 
@@ -35,11 +37,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
             distinctUntilChanged(),
             takeUntil(this.destroy$)
         ).subscribe(query => {
-            if (query.trim().length >= 2) {
+            if (query.trim().length >= 1) {
                 this.fetchSuggestions(query);
             } else {
                 this.suggestions = [];
                 this.showSuggestions = false;
+                this.hasNoResults = false;
             }
         });
     }
@@ -55,14 +58,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
 
     fetchSuggestions(query: string): void {
+        this.isSearching = true;
+        this.hasNoResults = false;
         this.productService.searchSuggestions(query).subscribe({
             next: (res) => {
                 this.suggestions = res.content;
-                this.showSuggestions = this.suggestions.length > 0;
+                this.showSuggestions = true;
+                this.hasNoResults = this.suggestions.length === 0;
+                this.isSearching = false;
             },
             error: (err) => {
                 console.error('Search error:', err);
                 this.showSuggestions = false;
+                this.isSearching = false;
             }
         });
     }
