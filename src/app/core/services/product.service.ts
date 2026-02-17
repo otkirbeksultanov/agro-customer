@@ -23,7 +23,7 @@ export class ProductService {
       minRating?: number;
       sortBy?: 'price' | 'rating' | 'orders' | 'newest';
       sortOrder?: 'asc' | 'desc';
-      farmerId?: number;
+      farmerIds?: number[];
     }
   ) {
     const params = new URLSearchParams({
@@ -40,7 +40,8 @@ export class ProductService {
       if (filters.minRating != null) params.append('minRating', filters.minRating.toString());
       if (filters.sortBy) params.append('sortBy', filters.sortBy);
       if (filters.sortOrder) params.append('sortOrder', filters.sortOrder);
-      if (filters.farmerId != null) params.append('farmerId', filters.farmerId.toString());
+      if (filters.farmerIds && filters.farmerIds.length)
+        params.append('farmerIds', filters.farmerIds.join(','));
     }
 
     return this.api.get<PageResponse<ProductListResponse>>(

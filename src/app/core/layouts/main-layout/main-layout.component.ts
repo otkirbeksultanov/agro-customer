@@ -6,6 +6,7 @@ import { NavComponent } from "../../components/nav/nav.component";
 import { FooterComponent } from "../../components/footer/footer.component";
 
 import { ToastNotificationComponent } from "../../../shared/components/toast-notification/toast-notification.component";
+import { SupportFloatingButtonComponent } from "../../../shared/components/support-floating-button/support-floating-button.component";
 
 @Component({
   selector: 'app-main-layout',
@@ -16,7 +17,8 @@ import { ToastNotificationComponent } from "../../../shared/components/toast-not
     UtilityBarComponent,
     NavComponent,
     FooterComponent,
-    ToastNotificationComponent
+    ToastNotificationComponent,
+    SupportFloatingButtonComponent
   ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss'

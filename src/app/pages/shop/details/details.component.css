@@ -382,7 +382,8 @@
 }
 
 .vendor_content {
-    padding: 30px 24px 24px 24px;
+    padding: 20px 18px;
+    /* Reduced padding */
     margin-top: 0;
 }
 
@@ -394,9 +395,11 @@
 }
 
 .vendor_avatar_premium {
-    width: 70px;
-    height: 70px;
-    border-radius: 20px;
+    width: 60px;
+    /* Reduced from 70px */
+    height: 60px;
+    /* Reduced from 70px */
+    border-radius: 16px;
     overflow: hidden;
     background: #fff;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
@@ -414,10 +417,11 @@
 }
 
 .vendor_name {
-    font-size: 18px;
+    font-size: 16px;
+    /* Reduced from 18px */
     font-weight: 700;
     color: #1a1a1a;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     display: flex;
     align-items: center;
     gap: 6px;

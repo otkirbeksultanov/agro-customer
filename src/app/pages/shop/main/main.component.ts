@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { ProductService } from "../../../core/services/product.service";
 import { ProductListResponse } from "../../../models/ProductResponse";
-import {CurrencyPipe, DecimalPipe, NgForOf, NgIf} from "@angular/common";
+import {CurrencyPipe, DecimalPipe, NgClass, NgForOf, NgIf} from "@angular/common";
 import { PageResponse } from "../../../models/PageResponse";
 import { FormsModule } from "@angular/forms";
 import { CategoryService } from "../../../core/services/category.service";
@@ -21,18 +21,19 @@ import { FarmerService } from "../../../core/services/farmer.service";
 
 @Component({
   selector: 'app-main',
-    imports: [
-        RouterLink,
-        NgForOf,
-        FormsModule,
-        NgIf,
-        ModalComponent,
-        CurrencyPipe,
-        ProductCardComponent,
-        PageBreadcrumbComponent,
-        LoadingSpinnerComponent,
-        DecimalPipe
-    ],
+  imports: [
+    RouterLink,
+    NgForOf,
+    FormsModule,
+    NgIf,
+    ModalComponent,
+    CurrencyPipe,
+    ProductCardComponent,
+    PageBreadcrumbComponent,
+    LoadingSpinnerComponent,
+    DecimalPipe,
+    NgClass
+  ],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
 })
@@ -94,7 +95,8 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   farmers: any[] = [];
   filteredFarmers: any[] = [];
   farmerSearchQuery: string = '';
-  selectedFarmer: any = null;
+  selectedFarmers: any[] = [];
+  farmerQuickFilter: 'all' | 'verified' | 'top' = 'all';
 
   @ViewChild('farmerModal') farmerModal!: ModalComponent;
 
@@ -104,10 +106,13 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
         this.farmers = data;
         this.filteredFarmers = data;
 
-        // If farmerId is in query params, find the farmer object
-        const farmerId = this.filters.farmerId;
-        if (farmerId) {
-          this.selectedFarmer = this.farmers.find(f => f.id === farmerId);
+        // Auto-select if farmerIds in URL
+        const farmerIdsStr = this.route.snapshot.queryParamMap.get('farmerIds');
+        if (farmerIdsStr) {
+          const ids = farmerIdsStr.split(',').map(Number);
+          this.selectedFarmers = this.farmers.filter(f => ids.includes(f.id));
+          this.filters.farmerIds = ids;
+          this.loadProducts();
         }
       },
       error: (err) => console.error('Error loading farmers:', err)
@@ -115,37 +120,73 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   onFarmerSelect(farmer: any) {
-    this.selectedFarmer = farmer;
-    this.filters.farmerId = farmer.id;
-    this.pageNumber = 0;
-    this.loadProducts();
-    this.farmerModal.close();
-  }
+    const index = this.selectedFarmers.findIndex(f => f.id === farmer.id);
+    if (index === -1) {
+      this.selectedFarmers.push(farmer);
+    } else {
+      this.selectedFarmers.splice(index, 1);
+    }
 
-  clearFarmerFilter() {
-    this.selectedFarmer = null;
-    delete this.filters.farmerId;
+    this.filters.farmerIds = this.selectedFarmers.map(f => f.id);
     this.pageNumber = 0;
     this.loadProducts();
 
-    // Also remove from query params without reloading
+    // Update query params
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { farmerId: null },
+      queryParams: { farmerIds: this.filters.farmerIds.length ? this.filters.farmerIds.join(',') : null },
       queryParamsHandling: 'merge'
     });
   }
 
+  isFarmerSelected(farmerId: number): boolean {
+    return this.selectedFarmers.some(f => f.id === farmerId);
+  }
+
+  clearFarmerFilter(farmerId?: number) {
+    if (farmerId) {
+      this.selectedFarmers = this.selectedFarmers.filter(f => f.id !== farmerId);
+    } else {
+      this.selectedFarmers = [];
+    }
+
+    this.filters.farmerIds = this.selectedFarmers.map(f => f.id);
+    this.pageNumber = 0;
+    this.loadProducts();
+
+    // Update query params
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { farmerIds: this.filters.farmerIds.length ? this.filters.farmerIds.join(',') : null },
+      queryParamsHandling: 'merge'
+    });
+  }
+
+  setFarmerQuickFilter(filter: 'all' | 'verified' | 'top') {
+    this.farmerQuickFilter = filter;
+    this.onFarmerSearch();
+  }
+
   onFarmerSearch() {
     const term = this.farmerSearchQuery.toLowerCase().trim();
-    if (!term) {
-      this.filteredFarmers = this.farmers;
-      return;
+    let result = this.farmers;
+
+    // Apply quick filter
+    if (this.farmerQuickFilter === 'verified') {
+      result = result.filter(f => f.verified);
+    } else if (this.farmerQuickFilter === 'top') {
+      result = result.filter(f => (f.rating || 0) >= 4.5);
     }
-    this.filteredFarmers = this.farmers.filter(f =>
-      f.farmName.toLowerCase().includes(term) ||
-      (f.farmAddress && f.farmAddress.toLowerCase().includes(term))
-    );
+
+    // Apply search term
+    if (term) {
+      result = result.filter(f =>
+        f.farmName.toLowerCase().includes(term) ||
+        (f.farmAddress && f.farmAddress.toLowerCase().includes(term))
+      );
+    }
+
+    this.filteredFarmers = result;
   }
 
   openFarmerModal() {

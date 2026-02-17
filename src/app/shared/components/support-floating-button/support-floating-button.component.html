@@ -1,0 +1,141 @@
+<div class="support-widget-container" [class.open]="isOpen">
+    <!-- FAB Button -->
+    <div class="support-fab" [class.open-state]="isOpen" (click)="toggleChat()"
+        [title]="isOpen ? 'Закрыть чат' : 'Служба поддержки'">
+        <div class="fab-icon">
+            <i class="bx" [class.bx-message-square-dots]="!isOpen" [class.bx-x]="isOpen"></i>
+        </div>
+        <span class="fab-label" *ngIf="!isOpen">Поддержка</span>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window shadow-lg" *ngIf="isOpen">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-info">
+                <button *ngIf="selectedTicket || showCreateForm" (click)="backToList()" class="back-btn">
+                    <i class="bx bx-left-arrow-alt"></i>
+                </button>
+                <div class="header-avatar">
+                    <i class="bx bx-support"></i>
+                </div>
+                <div class="header-text">
+                    <h6 class="m-0">Поддержка Freshmat</h6>
+                    <span class="status-dot">Онлайн</span>
+                </div>
+            </div>
+            <button (click)="toggleChat()" class="header-close-btn" title="Свернуть">
+                <i class="bx bx-chevron-down"></i>
+            </button>
+        </div>
+
+        <!-- Body: Ticket List -->
+        <div class="chat-body" *ngIf="!selectedTicket && !showCreateForm">
+            <div class="body-title">Мои обращения</div>
+
+            <div *ngIf="isLoadingTickets" class="loader-container">
+                <div class="spinner-border spinner-border-sm text-success"></div>
+            </div>
+
+            <div *ngIf="!isLoadingTickets && tickets.length === 0" class="empty-state-lux">
+                <div class="empty-icon">
+                    <i class="bx bxs-paper-plane"></i>
+                </div>
+                <h3>Нет активных вопросов</h3>
+                <p>Если у вас возникла проблема или вопрос, создайте новое обращение и мы поможем!</p>
+                <button (click)="showCreateForm = true" class="btn btn-success btn-lux">Создать обращение</button>
+            </div>
+
+            <div class="ticket-list">
+                <div *ngFor="let ticket of tickets" (click)="selectTicket(ticket)" class="ticket-item">
+                    <div class="ticket-top">
+                        <span class="ticket-subject">{{ticket.subject}}</span>
+                        <span class="badge"
+                            [ngClass]="getStatusClass(ticket.status)">{{getStatusText(ticket.status)}}</span>
+                    </div>
+                    <div class="ticket-desc">{{ticket.description}}</div>
+                    <div class="ticket-meta">
+                        <span>#{{ticket.id}}</span>
+                        <span>{{ticket.createdAt | date:'dd.MM HH:mm'}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="body-footer" *ngIf="isLoggedIn || tickets.length > 0">
+                <button (click)="showCreateForm = true" class="btn btn-outline-success btn-sm w-100">Новое
+                    обращение</button>
+            </div>
+        </div>
+
+        <!-- Body: Create Form -->
+        <div class="chat-body create-form" *ngIf="showCreateForm && !selectedTicket">
+            <div class="body-title">Новое обращение</div>
+
+            <div *ngIf="!isLoggedIn" class="guest-fields">
+                <div class="form-group mb-2">
+                    <label>Имя</label>
+                    <input [(ngModel)]="guestName" type="text" class="form-control form-control-sm" placeholder="Иван">
+                </div>
+                <div class="form-group mb-2">
+                    <label>Email</label>
+                    <input [(ngModel)]="guestEmail" type="email" class="form-control form-control-sm"
+                        placeholder="mail@example.com">
+                </div>
+            </div>
+
+            <div class="form-group mb-2">
+                <label>Тема</label>
+                <input [(ngModel)]="newTicketSubject" type="text" class="form-control form-control-sm"
+                    placeholder="Тема вопроса">
+            </div>
+            <div class="form-group mb-3">
+                <label>Описание</label>
+                <textarea [(ngModel)]="newTicketDescription" rows="3" class="form-control form-control-sm"
+                    placeholder="Опишите проблему..."></textarea>
+            </div>
+
+            <button (click)="createTicket()"
+                [disabled]="!newTicketSubject.trim() || !newTicketDescription.trim() || (!isLoggedIn && (!guestName.trim() || !isValidEmail(guestEmail)))"
+                class="btn btn-success btn-sm w-100">Отправить</button>
+        </div>
+
+        <!-- Body: Chat Messages -->
+        <div class="chat-body messaging" *ngIf="selectedTicket">
+            <div class="ticket-info-bar">
+                <span class="subject">{{selectedTicket.subject}}</span>
+                <span class="status"
+                    [ngClass]="getStatusClass(selectedTicket.status)">{{getStatusText(selectedTicket.status)}}</span>
+            </div>
+
+            <div #scrollMe class="messages-container">
+                <div *ngIf="isLoadingMessages" class="loader-container">
+                    <div class="spinner-border spinner-border-sm text-success"></div>
+                </div>
+
+                <div *ngFor="let msg of messages" class="message-wrapper" [class.user]="isUser(msg.senderType)">
+                    <div class="message-bubble shadow-sm">
+                        <div *ngIf="!isUser(msg.senderType)" class="sender-name">Поддержка</div>
+                        <div class="content">{{msg.content}}</div>
+                        <div class="time">{{msg.createdAt | date:'HH:mm'}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Footer: Input -->
+            <div class="chat-input-area"
+                *ngIf="selectedTicket.status !== 'CLOSED' && selectedTicket.status !== 'RESOLVED'">
+                <textarea [(ngModel)]="newMessageContent" (keydown.enter)="$event.preventDefault(); sendMessage()"
+                    placeholder="Ваше сообщение..." rows="1"></textarea>
+                <button (click)="sendMessage()" [disabled]="!newMessageContent.trim() || isSending" class="send-btn">
+                    <i *ngIf="!isSending" class="bx bxs-send"></i>
+                    <span *ngIf="isSending" class="spinner-border spinner-border-sm"></span>
+                </button>
+            </div>
+            <div class="chat-input-area status-info-bar"
+                *ngIf="selectedTicket.status === 'CLOSED' || selectedTicket.status === 'RESOLVED'">
+                <i class="bx bxs-lock-alt me-2"></i>
+                {{ selectedTicket.status === 'CLOSED' ? 'Обращение закрыто' : 'Вопрос решен' }}
+            </div>
+        </div>
+    </div>
+</div>

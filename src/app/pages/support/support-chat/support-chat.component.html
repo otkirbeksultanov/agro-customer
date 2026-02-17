@@ -1,0 +1,183 @@
+<app-page-breadcrumb title="Чат поддержки"
+    [links]="[{label: 'Главная', url: '/'}, {label: 'Поддержка', url: '/support'}, {label: 'Чат'}]"></app-page-breadcrumb>
+
+<section class="support_chat_page pt_70 xs_pt_50 pb_100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="support_chat_wrapper shadow-lg rounded-4 overflow-hidden bg-white border">
+                    <div class="d-flex" style="height: 700px;">
+                        <!-- Sidebar: Ticket List -->
+                        <div class="ticket_sidebar border-end" [class.d-none]="selectedTicket && isMobile">
+                            <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 font-bold">Мои обращения</h5>
+                                <button (click)="showCreateModal = true" class="btn btn-sm btn-success rounded-circle">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="ticket_list overflow-auto" style="height: calc(100% - 60px);">
+                                <div *ngIf="isLoadingTickets" class="p-4 text-center">
+                                    <div class="spinner-border spinner-border-sm text-success"></div>
+                                </div>
+                                <div *ngIf="!isLoadingTickets && tickets.length === 0"
+                                    class="p-4 text-center text-muted">
+                                    <p class="small">У вас пока нет обращений</p>
+                                    <button (click)="showCreateModal = true" class="btn btn-success btn-sm mt-2">Создать
+                                        тикет</button>
+                                </div>
+                                <div *ngFor="let ticket of tickets" (click)="selectTicket(ticket)"
+                                    [class.active_ticket]="selectedTicket?.id === ticket.id"
+                                    class="ticket_item p-3 border-bottom cursor-pointer hover-bg-light">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="small font-bold text-truncate"
+                                            style="max-width: 150px;">{{ticket.subject}}</span>
+                                        <span class="badge"
+                                            [ngClass]="getStatusClass(ticket.status)">{{getStatusText(ticket.status)}}</span>
+                                    </div>
+                                    <p class="small text-muted text-truncate mb-0">{{ticket.description}}</p>
+                                    <div class="d-flex justify-content-between mt-2">
+                                        <span class="xx-small text-muted">ID: #{{ticket.id}}</span>
+                                        <span class="xx-small text-muted">{{ticket.createdAt | date:'dd.MM
+                                            HH:mm'}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Area -->
+                        <div class="chat_container d-flex flex-column flex-grow-1 bg-light-subtle">
+                            <ng-container *ngIf="selectedTicket; else noTicketSelected">
+                                <!-- Chat Header -->
+                                <div
+                                    class="p-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <button *ngIf="isMobile" (click)="selectedTicket = null"
+                                            class="btn btn-sm btn-link text-dark me-2">
+                                            <i class="fas fa-arrow-left"></i>
+                                        </button>
+                                        <div class="avatar-sm bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 40px; height: 40px;">
+                                            <i class="fas fa-headset"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 font-bold">{{selectedTicket.subject}}</h6>
+                                            <span class="xx-small text-muted">
+                                                <ng-container *ngIf="selectedTicket.assignedAdminName">
+                                                    Оператор: <strong>{{selectedTicket.assignedAdminName}}</strong>
+                                                </ng-container>
+                                                <ng-container
+                                                    *ngIf="!selectedTicket.assignedAdminName && selectedTicket.status !== 'CLOSED'">
+                                                    <span class="text-warning">Ожидание оператора...</span>
+                                                </ng-container>
+                                                <ng-container
+                                                    *ngIf="!selectedTicket.assignedAdminName && selectedTicket.status === 'CLOSED'">
+                                                    Обращение закрыто
+                                                </ng-container>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class="badge rounded-pill"
+                                        [ngClass]="getStatusClass(selectedTicket.status)">{{getStatusText(selectedTicket.status)}}</span>
+                                </div>
+
+                                <!-- Messages -->
+                                <div #scrollMe class="chat_messages p-4 flex-grow-1 overflow-auto bg-white">
+                                    <div *ngIf="isLoadingMessages" class="text-center p-5">
+                                        <div class="spinner-border text-success"></div>
+                                    </div>
+                                    <div *ngFor="let msg of messages" class="mb-3 d-flex flex-column"
+                                        [class.align-items-end]="isUser(msg.senderType)"
+                                        [class.align-items-start]="!isUser(msg.senderType)">
+                                        <div class="message_bubble p-3 rounded-4 shadow-sm"
+                                            [class.bg-success]="isUser(msg.senderType)"
+                                            [class.text-white]="isUser(msg.senderType)"
+                                            [class.bg-light]="!isUser(msg.senderType)" style="max-width: 80%;">
+                                            <div *ngIf="!isUser(msg.senderType)"
+                                                class="xx-small font-bold text-success mb-1">Служба поддержки</div>
+                                            <p class="mb-1 small" style="white-space: pre-wrap;">{{msg.content}}</p>
+                                            <div class="text-end xx-small opacity-75">{{msg.createdAt | date:'HH:mm'}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Input -->
+                                <div class="p-3 bg-white border-top">
+                                    <div *ngIf="selectedTicket.status === 'CLOSED'"
+                                        class="alert alert-secondary py-2 px-3 small text-center rounded-3">
+                                        Обращение закрыто
+                                    </div>
+                                    <div *ngIf="selectedTicket.status !== 'CLOSED'" class="d-flex gap-2">
+                                        <textarea [(ngModel)]="newMessageContent"
+                                            (keydown.enter)="$event.preventDefault(); sendMessage()"
+                                            class="form-control rounded-4 border-0 bg-light py-2" rows="1"
+                                            placeholder="Ваше сообщение..."></textarea>
+                                        <button (click)="sendMessage()"
+                                            [disabled]="!newMessageContent.trim() || isSending"
+                                            class="btn btn-success rounded-circle d-flex align-items-center justify-content-center"
+                                            style="width: 45px; height: 45px;">
+                                            <i *ngIf="!isSending" class="fas fa-paper-plane"></i>
+                                            <span *ngIf="isSending" class="spinner-border spinner-border-sm"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-template #noTicketSelected>
+                                <div
+                                    class="d-flex flex-column align-items-center justify-content-center h-100 text-muted opacity-50 p-5 text-center">
+                                    <i class="fas fa-comments fa-4x mb-4"></i>
+                                    <h5>Выберите обращение</h5>
+                                    <p class="small">Выберите тикет из списка слева или создайте новое обращение</p>
+                                    <button (click)="showCreateModal = true" class="btn btn-success mt-3">Новый
+                                        тикет</button>
+                                </div>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Create Ticket Modal -->
+<div *ngIf="showCreateModal" class="custom_modal_backdrop d-flex align-items-center justify-content-center p-3">
+    <div class="custom_modal rounded-4 shadow-lg overflow-hidden bg-white" style="width: 100%; max-width: 500px;">
+        <div class="px-4 py-3 bg-success text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 font-bold">Новое обращение</h5>
+            <button (click)="showCreateModal = false" class="btn-close btn-close-white"></button>
+        </div>
+        <div class="p-4">
+            <!-- Guest Fields -->
+            <div *ngIf="!isLoggedIn" class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="small font-bold mb-1">Ваше имя</label>
+                    <input [(ngModel)]="guestName" type="text" class="form-control" placeholder="Иван Иванов">
+                </div>
+                <div class="col-md-6">
+                    <label class="small font-bold mb-1">Ваш Email</label>
+                    <input [(ngModel)]="guestEmail" type="email" class="form-control" placeholder="example@mail.com">
+                    <div class="xx-small text-muted mt-1">На этот адрес придут ответы</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="small font-bold mb-1">Тема вопроса</label>
+                <input [(ngModel)]="newTicketSubject" type="text" class="form-control"
+                    placeholder="Например: Проблема с корзиной">
+            </div>
+            <div class="mb-3">
+                <label class="small font-bold mb-1">Описание проблемы</label>
+                <textarea [(ngModel)]="newTicketDescription" rows="4" class="form-control"
+                    placeholder="Опишите ваш вопрос подробно..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button (click)="showCreateModal = false" class="btn btn-light flex-grow-1 rounded-3">Отмена</button>
+                <button (click)="createTicket()"
+                    [disabled]="!newTicketSubject.trim() || !newTicketDescription.trim() || (!isLoggedIn && (!guestName.trim() || !isValidEmail(guestEmail)))"
+                    class="btn btn-success flex-grow-2 rounded-3">Отправить</button>
+            </div>
+        </div>
+    </div>
+</div>

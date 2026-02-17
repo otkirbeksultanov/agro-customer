@@ -57,21 +57,27 @@
 
                     <div class="shop_sidebar_farmer shop_sidebar_item">
                         <h3>Фермер</h3>
-                        <div class="selected_farmer_display" *ngIf="selectedFarmer">
-                            <div class="farmer_mini_card">
-                                <img [src]="selectedFarmer.avatarUrl || 'assets/images/default_avatar.png'" alt="">
+                        <div class="selected_farmers_list" *ngIf="selectedFarmers.length > 0">
+                            <div *ngFor="let farmer of selectedFarmers" class="farmer_mini_card_multi">
+                                <img [src]="farmer.avatarUrl || 'assets/images/default_avatar.png'" alt="">
                                 <div class="farmer_mini_info">
-                                    <span class="farmer_name">{{ selectedFarmer.farmName }}</span>
-                                    <span class="farmer_count">{{ selectedFarmer.productsCount }} товаров</span>
+                                    <span class="farmer_name">{{ farmer.farmName }}</span>
                                 </div>
-                                <button class="clear_farmer" (click)="clearFarmerFilter()">
+                                <button class="remove_farmer_btn" (click)="clearFarmerFilter(farmer.id)">
                                     <i class='bx bx-x'></i>
                                 </button>
                             </div>
+                            <button class="clear_all_farmers" (click)="clearFarmerFilter()">Очистить всех</button>
                         </div>
-                        <button *ngIf="!selectedFarmer" class="btn_open_farmer_modal" (click)="openFarmerModal()">
-                            <i class='bx bx-user-circle'></i>
-                            Выбрать фермера
+                        <button class="btn_open_farmer_modal" (click)="openFarmerModal()"
+                            *ngIf="selectedFarmers.length === 0">
+                            <i class='bx bx-plus-circle'></i>
+                            Выбрать фермеров
+                        </button>
+                        <button class="btn_add_more_farmers" (click)="openFarmerModal()"
+                            *ngIf="selectedFarmers.length > 0">
+                            <i class='bx bx-user-plus'></i>
+                            Добавить фермера
                         </button>
                     </div>
 
@@ -231,54 +237,92 @@
     </div>
 </app-modal>
 
-<app-modal #farmerModal [width]="'900px'" [height]="'600px'">
-    <div class="farmer_modal_content">
-        <div class="modal_header_premium">
-            <h2>Выбор фермера</h2>
-            <div class="farmer_search_modal">
-                <i class='bx bx-search'></i>
-                <input type="text" placeholder="Поиск фермера по названию или адресу..." [(ngModel)]="farmerSearchQuery"
-                    (input)="onFarmerSearch()">
+<app-modal #farmerModal [width]="'950px'" [height]="'750px'">
+    <div class="farmer_modal_premium_wrapper">
+        <div class="modal_hero_header">
+            <div class="header_main_row">
+                <div class="title_area">
+                    <h2>Выбор фермеров</h2>
+                    <p>Найдите своих поставщиков</p>
+                </div>
+                <div class="header_search_box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Поиск фермера..." [(ngModel)]="farmerSearchQuery"
+                        (input)="onFarmerSearch()">
+                </div>
+            </div>
+            <div class="header_filters_row">
+                <div class="farmer_quick_filters">
+                    <button class="qf_btn" [class.active]="farmerQuickFilter === 'all'"
+                        (click)="setFarmerQuickFilter('all')">Все</button>
+                    <button class="qf_btn" [class.active]="farmerQuickFilter === 'verified'"
+                        (click)="setFarmerQuickFilter('verified')">
+                        <i class='bx bxs-badge-check'></i> Проверенные
+                    </button>
+                    <button class="qf_btn" [class.active]="farmerQuickFilter === 'top'"
+                        (click)="setFarmerQuickFilter('top')">
+                        <i class='bx bxs-star'></i> Топ
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="farmer_grid_modal">
-            <div *ngFor="let farmer of filteredFarmers" class="farmer_card_modal" (click)="onFarmerSelect(farmer)">
-                <div class="farmer_card_top">
-                    <div class="farmer_avatar_modal">
+        <div class="farmer_body_scroll">
+            <div class="farmer_list_horizontal" *ngIf="filteredFarmers.length > 0; else noFarmers">
+                <div *ngFor="let farmer of filteredFarmers" class="farmer_card_compact_h"
+                    [class.selected]="isFarmerSelected(farmer.id)" (click)="onFarmerSelect(farmer)">
+
+                    <div class="h_avatar_section">
                         <img [src]="farmer.avatarUrl || 'assets/images/default_avatar.png'" alt="">
+                        <div class="h_verified_badge" *ngIf="farmer.verified">
+                            <i class='bx bxs-badge-check'></i>
+                        </div>
                     </div>
-                    <div class="farmer_basic_info">
-                        <h3>{{ farmer.farmName }}</h3>
-                        <span class="verified_tag" *ngIf="farmer.verified">Проверен</span>
+
+                    <div class="h_info_section">
+                        <div class="h_title_wrap">
+                            <h3>{{ farmer.farmName }}</h3>
+                            <div class="h_rating_chip">
+                                <i class='bx bxs-star'></i>
+                                <span>{{ (farmer.rating || 0) | number:'1.1-1' }}</span>
+                            </div>
+                        </div>
+                        <p class="h_address">
+                            <i class='bx bx-map-pin'></i>
+                            {{ farmer.farmAddress || 'Адрес не указан' }}
+                        </p>
                     </div>
-                </div>
-                <div class="farmer_card_details">
-                    <p class="farmer_location">
-                        <i class='bx bx-map'></i>
-                        {{ farmer.farmAddress || 'Адрес не указан' }}
-                    </p>
-                    <div class="farmer_stats_modal">
-                        <span class="stat_item">
-                            <i class='bx bx-shopping-bag'></i>
-                            <strong>{{ farmer.productsCount }}</strong> товаров
-                        </span>
-                        <span class="stat_item" *ngIf="farmer.rating">
-                            <i class='bx bxs-star'></i>
-                            <strong>{{ farmer.rating | number:'1.1-1' }}</strong>
-                        </span>
+
+                    <div class="h_stats_section">
+                        <div class="h_stat">
+                            <span class="h_val">{{ farmer.productsCount }}</span>
+                            <span class="h_lab">Товары</span>
+                        </div>
+                        <div class="h_stat">
+                            <span class="h_val">{{ farmer.followersCount || 0 }}</span>
+                            <span class="h_lab">Подп.</span>
+                        </div>
                     </div>
-                </div>
-                <div class="farmer_card_action">
-                    <span>Выбрать товары</span>
-                    <i class='bx bx-chevron-right'></i>
+
+                    <div class="h_action_section">
+                        <button class="h_select_dot" [class.active]="isFarmerSelected(farmer.id)">
+                            <i class='bx' [ngClass]="isFarmerSelected(farmer.id) ? 'bx-check' : 'bx-plus'"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div *ngIf="filteredFarmers.length === 0" class="no_farmers_found">
-            <i class='bx bx-search-alt'></i>
-            <p>Фермеры не найдены по вашему запросу</p>
+            <ng-template #noFarmers>
+                <div class="farmer_not_found_premium">
+                    <div class="nf_icon">
+                        <i class='bx bx-search-alt'></i>
+                    </div>
+                    <h4>Мы никого не нашли</h4>
+                    <p>Попробуйте изменить поисковый запрос или фильтры</p>
+                    <button class="common_btn mt-3" (click)="farmerSearchQuery = ''; onFarmerSearch()">Сбросить
+                        поиск</button>
+                </div>
+            </ng-template>
         </div>
     </div>
 </app-modal>

@@ -34,6 +34,7 @@ export const routes: Routes = [
   { path: 'blog/:id', loadComponent: () => import('./pages/blog/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent) },
   { path: 'promo/:id', loadComponent: () => import('./pages/promo/promo.component').then(m => m.PromoComponent) },
   { path: 'support', loadComponent: () => import('./pages/support/support.component').then(m => m.SupportComponent) },
+  { path: 'support/chat', loadComponent: () => import('./pages/support/support-chat/support-chat.component').then(m => m.SupportChatComponent) },
   { path: 'delivery-logistics', loadComponent: () => import('./pages/delivery-logistics/delivery-logistics.component').then(m => m.DeliveryLogisticsComponent) },
   { path: 'quality-safety', loadComponent: () => import('./pages/quality-safety/quality-safety.component').then(m => m.QualitySafetyComponent) },
   { path: 'seller-verification', loadComponent: () => import('./pages/seller-verification/seller-verification.component').then(m => m.SellerVerificationComponent) }
