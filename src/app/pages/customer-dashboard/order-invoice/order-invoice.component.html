@@ -27,6 +27,29 @@
         </div>
       </div>
 
+      <!-- Return Request Info -->
+      <div class="return-request-info" *ngIf="returnRequest">
+        <div class="return-status-badge" [ngClass]="getReturnStatus(returnRequest.status).class">
+          <i class="fas fa-undo"></i>
+          Статус возврата: {{ getReturnStatus(returnRequest.status).text }}
+        </div>
+        <div class="return-details-preview">
+          <p><strong>Причина:</strong> {{ getReturnReasonLabel(returnRequest.reasonType) }}</p>
+          <p *ngIf="returnRequest.description"><strong>Описание:</strong> {{ returnRequest.description }}</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="order-actions" *ngIf="canCancelOrReturn()">
+        <button class="return-btn" (click)="openReturnModal()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 15v-1a4 4 0 00-4-4H8m0 0l3 3m-3-3l3-3m9 14V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16l4-2 4 2 4-2 4 2z" />
+          </svg>
+          {{ getReturnButtonLabel() }}
+        </button>
+      </div>
+
       <!-- Status Timeline -->
       <div class="status-timeline" *ngIf="order.status !== 'CANCELLED'">
         <div class="timeline-track">
@@ -198,6 +221,49 @@
       <div class="summary-row total">
         <span>Итого к оплате</span>
         <span class="total-amount">{{ order.totalAmount | number:'1.0-0' }} ₸</span>
+      </div>
+    </div>
+
+    <!-- Return/Cancellation Modal -->
+    <div class="modal_overlay" *ngIf="showReturnModal" (click)="closeReturnModal()">
+      <div class="modal_container" (click)="$event.stopPropagation()">
+        <div class="modal_header">
+          <h3>{{ getReturnButtonLabel() }}</h3>
+          <button class="close_btn" (click)="closeReturnModal()">&times;</button>
+        </div>
+        <div class="modal_body">
+          <div class="form_group">
+            <label>Причина</label>
+            <select [(ngModel)]="returnForm.reasonType" class="form_control">
+              <option value="" disabled selected>Выберите причину</option>
+              <option *ngFor="let reason of reasons" [value]="reason.value">{{ reason.label }}</option>
+            </select>
+          </div>
+          <div class="form_group">
+            <label>Описание (необязательно)</label>
+            <textarea [(ngModel)]="returnForm.description" class="form_control" rows="3"
+              placeholder="Опишите проблему подробнее..."></textarea>
+          </div>
+          <div class="form_group">
+            <label>Фото/Видео (необязательно)</label>
+            <div class="file_upload_wrapper">
+              <input type="file" (change)="onFileChange($event)" multiple accept="image/*,video/*" id="return_files"
+                class="file_input">
+              <label for="return_files" class="file_label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>{{ returnForm.files.length > 0 ? 'Выбрано файлов: ' + returnForm.files.length : 'Нажмите для
+                  загрузки' }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal_footer">
+          <button class="btn_cancel" (click)="closeReturnModal()">Отмена</button>
+          <button class="btn_submit" [disabled]="!returnForm.reasonType || submittingReturn" (click)="submitReturn()">
+            <span *ngIf="!submittingReturn">Отправить запрос</span>
+            <span *ngIf="submittingReturn" class="mini-spinner"></span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
