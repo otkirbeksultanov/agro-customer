@@ -270,8 +270,8 @@
 
 .map_overlay_hint {
     position: absolute;
-    bottom: 15px;
-    left: 50%;
+    top: 15px;
+    left: 15%;
     transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.8);
     backdrop-filter: blur(4px);
