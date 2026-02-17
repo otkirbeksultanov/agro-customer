@@ -72,7 +72,9 @@ export class OrdersComponent implements OnInit {
       'KASPI': 'Kaspi',
       'CARD': 'Банковская карта',
       'CASH': 'Наличные',
+      'CASH_ON_DELIVERY': 'Оплата при получении',
+      'ONLINE': 'Онлайн оплата'
     };
-    return methods[method] || method || 'Не указан';
+    return methods[method?.toUpperCase()] || method || 'Не указан';
   }
 }
