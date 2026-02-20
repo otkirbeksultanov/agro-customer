@@ -299,7 +299,8 @@ export class CheckoutComponent implements OnInit {
     const payload = {
       addressId: this.checkoutForm.value.addressId,
       comment: this.checkoutForm.value.comment,
-      paymentMethod: this.checkoutForm.value.paymentMethod
+      paymentMethod: this.checkoutForm.value.paymentMethod,
+      deliverySelections: this.selectedDeliveryByFarmer
     };
 
     console.log('Sending payload:', payload);

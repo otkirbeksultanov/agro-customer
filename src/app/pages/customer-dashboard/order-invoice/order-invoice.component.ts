@@ -79,33 +79,38 @@ export class OrderInvoiceComponent implements OnInit {
         this.loading = false;
         this.loadReturnRequest();
 
-        // Adjust status steps based on order type
+        // Adjust status steps based on delivery type and pre-order
         const isPreorder = this.order.subOrders?.[0]?.items?.[0]?.isPreorder || this.order.listingType === 'PREORDER';
+        const deliveryType = this.order.deliveryType || this.order.subOrders?.[0]?.deliveryType;
+        const isHub = deliveryType === 'EXPRESS' || deliveryType === 'INTERCITY' || this.order.subOrders?.[0]?.isHubDelivery;
+        const isPickup = deliveryType === 'PICKUP';
+        const isLocal = deliveryType === 'LOCAL';
 
+        let steps: StatusStep[] = [];
+
+        // 1. Initial status
         if (isPreorder) {
-          // For preorder, WAITING_FOR_HARVEST comes first
-          this.statusSteps = [
-            { status: 'WAITING_FOR_HARVEST', label: 'Ожидает урожая', icon: 'eco' },
-            { status: 'CREATED', label: 'Заказ создан', icon: 'receipt' },
-            { status: 'PROCESSING', label: 'В обработке', icon: 'settings' },
-            { status: 'SHIPPED', label: 'Отправлен', icon: 'flight_takeoff' },
-            { status: 'IN_SORTING_CENTER', label: 'На сортировке', icon: 'warehouse' },
-            { status: 'IN_TRANSIT', label: 'В пути', icon: 'truck' },
-            { status: 'DELIVERED', label: 'Доставлен', icon: 'check' },
-            { status: 'COMPLETED', label: 'Завершён', icon: 'verified' }
-          ];
-        } else {
-          // For regular orders, no WAITING_FOR_HARVEST
-          this.statusSteps = [
-            { status: 'CREATED', label: 'Заказ создан', icon: 'receipt' },
-            { status: 'PROCESSING', label: 'В обработке', icon: 'settings' },
-            { status: 'SHIPPED', label: 'Отправлен', icon: 'flight_takeoff' },
-            { status: 'IN_SORTING_CENTER', label: 'На сортировке', icon: 'warehouse' },
-            { status: 'IN_TRANSIT', label: 'В пути', icon: 'truck' },
-            { status: 'DELIVERED', label: 'Доставлен', icon: 'check' },
-            { status: 'COMPLETED', label: 'Завершён', icon: 'verified' }
-          ];
+          steps.push({ status: 'WAITING_FOR_HARVEST', label: 'Ожидает урожая', icon: 'eco' });
         }
+        steps.push({ status: 'CREATED', label: 'Создан', icon: 'receipt' });
+        steps.push({ status: 'PROCESSING', label: 'В обработке', icon: 'settings' });
+
+        // 2. Delivery path
+        if (isHub) {
+          steps.push({ status: 'SHIPPED', label: 'Отправлен', icon: 'flight_takeoff' });
+          steps.push({ status: 'IN_SORTING_CENTER', label: 'В сорт. центре', icon: 'warehouse' });
+          steps.push({ status: 'IN_TRANSIT', label: 'В пути', icon: 'truck' });
+        } else if (isLocal) {
+          steps.push({ status: 'IN_TRANSIT', label: 'В пути', icon: 'truck' });
+        } else if (isPickup) {
+          steps.push({ status: 'READY_FOR_PICKUP', label: 'Готов к выдаче', icon: 'storefront' });
+        }
+
+        // 3. Final steps
+        steps.push({ status: 'DELIVERED', label: 'Доставлен', icon: 'check' });
+        steps.push({ status: 'COMPLETED', label: 'Завершён', icon: 'verified' });
+
+        this.statusSteps = steps;
       },
       error: (err) => {
         console.error('Error loading order:', err);
