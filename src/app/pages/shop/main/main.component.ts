@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { ProductService } from "../../../core/services/product.service";
 import { ProductListResponse } from "../../../models/ProductResponse";
-import {CurrencyPipe, DecimalPipe, NgClass, NgForOf, NgIf} from "@angular/common";
+import { CurrencyPipe, DecimalPipe, NgClass, NgForOf, NgIf } from "@angular/common";
 import { PageResponse } from "../../../models/PageResponse";
 import { FormsModule } from "@angular/forms";
 import { CategoryService } from "../../../core/services/category.service";
@@ -561,6 +561,7 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
 
   openCartModal(product: any) {
     this.selectedCartProduct = product;
+    this.quantity = product.minOrderQuantity || 1;
     this.calculateTotal();
     this.ratingService.getProductRatingCount(product.id).subscribe({
       next: (count: number) => {
@@ -581,7 +582,16 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
       return;
     }
 
-    this.cartService.addProductToCart(product.id, 1).subscribe({
+    const qty = product.minOrderQuantity || 1;
+
+    if (qty > 1) {
+      this.modalService.showInfo(
+        `Минимальный заказ для этого товара: ${qty} ${this.unitLabels[product.unit]}. Добавлено ${qty} ${this.unitLabels[product.unit]}.`,
+        'Минимальный заказ'
+      );
+    }
+
+    this.cartService.addProductToCart(product.id, qty).subscribe({
       next: () => {
         // Subscription will update cartMap automatically
       },
@@ -590,6 +600,17 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   onQuantityChangeFromCard(event: { productId: number, quantity: number }): void {
+    const product = this.products.find(p => p.id === event.productId);
+    const minQty = product?.minOrderQuantity || 1;
+
+    if (event.quantity > 0 && event.quantity < minQty) {
+      this.modalService.showInfo(
+        `Минимальный заказ для этого товара: ${minQty} ${this.unitLabels[product?.unit || '']}.`,
+        'Внимание'
+      );
+      return; // Prevent decreasing below minQty (except for 0/remove)
+    }
+
     if (event.quantity <= 0) {
       this.cartService.removeItem(event.productId).subscribe({
         next: () => {
@@ -644,15 +665,26 @@ export class MainComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   decrease() {
-    if (this.quantity > 1) {
+    const min = this.selectedCartProduct?.minOrderQuantity || 1;
+    if (this.quantity > min) {
       this.quantity--;
+    } else {
+      this.modalService.showInfo(
+        `Минимальный заказ для этого товара: ${min} ${this.unitLabels[this.selectedCartProduct?.unit]}.`,
+        'Внимание'
+      );
     }
     this.calculateTotal();
   }
 
   onQuantityChange(value: number) {
-    if (value < 1) {
-      this.quantity = 1;
+    const min = this.selectedCartProduct?.minOrderQuantity || 1;
+    if (value < min) {
+      this.quantity = min;
+      this.modalService.showInfo(
+        `Минимальный заказ для этого товара: ${min} ${this.unitLabels[this.selectedCartProduct?.unit]}.`,
+        'Внимание'
+      );
     } else if (value > this.selectedCartProduct.stockQuantity) {
       this.quantity = this.selectedCartProduct.stockQuantity;
       this.modalService.showWarning(`❗ Максимум ${this.selectedCartProduct.stockQuantity} ${this.unitLabels[this.selectedCartProduct.unit]}.`, 'Внимание');

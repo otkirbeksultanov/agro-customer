@@ -9,6 +9,7 @@ export interface ProductListResponse {
   unit: string;
   sku: string;
   stockQuantity: number;
+  minOrderQuantity: number;
   categories: CategoryInfo[];
   farmName: string;
   farmerId: number;

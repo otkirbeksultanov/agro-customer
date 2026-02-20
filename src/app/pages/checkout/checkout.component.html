@@ -313,3 +313,26 @@
 </section>
 
 <app-address-selector (addressSelected)="onAddressChosen($event)"></app-address-selector>
+
+<!-- Payment Processing Overlay -->
+<div class="payment_processing_overlay" *ngIf="isPaying">
+    <div class="p_processing_content animate__animated animate__zoomIn">
+        <div class="payment_loader_wrapper">
+            <div class="p_spinner">
+                <div class="double-bounce1"></div>
+                <div class="double-bounce2"></div>
+            </div>
+            <div class="p_shield_icon">
+                <i class='bx bxs-shield-alt-2'></i>
+            </div>
+        </div>
+        <div class="p_status_text">{{ paymentStatus }}</div>
+        <div class="p_progress_bar">
+            <div class="p_progress_fill"></div>
+        </div>
+        <div class="p_security_note">
+            <i class='bx bxs-lock-alt'></i>
+            <span>Безопасное соединение. Пожалуйста, не закрывайте вкладку.</span>
+        </div>
+    </div>
+</div>

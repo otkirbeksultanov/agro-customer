@@ -73,6 +73,8 @@ export class CheckoutComponent implements OnInit {
   loadingDelivery = false;
   totalDeliveryPrice = 0;
   isSubmitting = false;
+  isPaying = false;
+  paymentStatus = 'Инициализация оплаты...';
 
   constructor(
     private cartService: CartService,
@@ -304,15 +306,44 @@ export class CheckoutComponent implements OnInit {
       deliverySelections: this.selectedDeliveryByFarmer
     };
 
+    console.log('Final Payload before payment simulation:', payload);
+
+    if (this.checkoutForm.value.paymentMethod !== 'CASH_ON_DELIVERY') {
+      this.simulatePayment(payload);
+    } else {
+      this.proceedToCreateOrder(payload);
+    }
+  }
+
+  simulatePayment(payload: any) {
+    this.isPaying = true;
     this.isSubmitting = true;
-    console.log('Sending payload:', payload);
+    this.paymentStatus = 'Подключение к платежному шлюзу...';
+
+    setTimeout(() => {
+      this.paymentStatus = 'Авторизация транзакции...';
+      setTimeout(() => {
+        this.paymentStatus = 'Проверка безопасности 3D Secure...';
+        setTimeout(() => {
+          this.paymentStatus = 'Платеж успешно подтвержден!';
+          setTimeout(() => {
+            this.isPaying = false;
+            this.proceedToCreateOrder(payload);
+          }, 1000);
+        }, 1500);
+      }, 1500);
+    }, 1500);
+  }
+
+  proceedToCreateOrder(payload: any) {
+    this.isSubmitting = true;
+    console.log('Sending order payload:', payload);
 
     this.orderService.createOrder(payload).subscribe({
       next: (res) => {
         this.isSubmitting = false;
         console.log('Заказ создан', res);
 
-        // Use modal with confirm action to navigate after closing
         this.modalService.show({
           message: 'Ваш заказ успешно принят!',
           title: 'Заказ оформлен',

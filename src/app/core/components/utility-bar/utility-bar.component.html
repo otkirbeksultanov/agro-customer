@@ -27,43 +27,6 @@
         <a href="#" class="ut-social-link"><i class='bx bxl-telegram'></i></a>
         <a href="#" class="ut-social-link"><i class='bx bxl-instagram'></i></a>
       </div>
-
-      <!-- Selectors -->
-      <div class="ut-selectors">
-        
-        <!-- Language Selector -->
-        <div class="ut-custom-select" [class.active]="langOpen">
-          <div class="ut-select-head" (click)="toggleLang($event)">
-            {{ selectedLanguage }}
-            <i class='bx bx-chevron-down'></i>
-          </div>
-          <div class="ut-select-list">
-            <div *ngFor="let lang of languages" 
-                 class="ut-select-opt" 
-                 [class.selected]="lang === selectedLanguage"
-                 (click)="selectLang(lang)">
-              {{ lang }}
-            </div>
-          </div>
-        </div>
-
-        <!-- Currency Selector -->
-        <div class="ut-custom-select" [class.active]="currOpen">
-          <div class="ut-select-head" (click)="toggleCurr($event)">
-            {{ selectedCurrency }}
-            <i class='bx bx-chevron-down'></i>
-          </div>
-          <div class="ut-select-list">
-            <div *ngFor="let curr of currencies" 
-                 class="ut-select-opt" 
-                 [class.selected]="curr === selectedCurrency"
-                 (click)="selectCurr(curr)">
-              {{ curr }}
-            </div>
-          </div>
-        </div>
-
-      </div>
     </div>
 
   </div>
