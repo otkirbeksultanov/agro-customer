@@ -282,9 +282,17 @@
                                 {{ (cart?.totalPrice || 0) + totalDeliveryPrice | number }} ₸
                             </div>
                         </div>
-                        <button class="btn_place_order mt-4" (click)="submitOrder()" [disabled]="hasPerishableWarnings">
-                            Подтвердить заказ
-                            <i class='bx bx-check-double'></i>
+                        <button class="btn_place_order mt-4" (click)="submitOrder()"
+                            [disabled]="hasPerishableWarnings || isSubmitting">
+                            <ng-container *ngIf="!isSubmitting">
+                                Подтвердить заказ
+                                <i class='bx bx-check-double'></i>
+                            </ng-container>
+                            <ng-container *ngIf="isSubmitting">
+                                <span class="spinner-border spinner-border-sm me-2" role="status"
+                                    aria-hidden="true"></span>
+                                Обработка...
+                            </ng-container>
                         </button>
                     </div>
 

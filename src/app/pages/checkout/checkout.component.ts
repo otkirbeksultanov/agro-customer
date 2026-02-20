@@ -72,6 +72,7 @@ export class CheckoutComponent implements OnInit {
   selectedDeliveryByFarmer: { [farmerId: number]: string } = {};
   loadingDelivery = false;
   totalDeliveryPrice = 0;
+  isSubmitting = false;
 
   constructor(
     private cartService: CartService,
@@ -303,10 +304,12 @@ export class CheckoutComponent implements OnInit {
       deliverySelections: this.selectedDeliveryByFarmer
     };
 
+    this.isSubmitting = true;
     console.log('Sending payload:', payload);
 
     this.orderService.createOrder(payload).subscribe({
       next: (res) => {
+        this.isSubmitting = false;
         console.log('Заказ создан', res);
 
         // Use modal with confirm action to navigate after closing
@@ -324,6 +327,7 @@ export class CheckoutComponent implements OnInit {
         this.cartService.refreshCart();
       },
       error: (err) => {
+        this.isSubmitting = false;
         console.error(err);
         this.modalService.showError('Не удалось создать заказ. Попробуйте позже.', 'Ошибка');
       }
