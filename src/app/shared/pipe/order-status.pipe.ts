@@ -24,6 +24,8 @@ export class OrderStatusPipe implements PipeTransform {
         return { text: 'Отменён', class: 'cancel' };
       case 'WAITING_FOR_HARVEST':
         return { text: 'Ожидает урожая', class: 'active' };
+      case 'READY_FOR_PICKUP':
+        return { text: 'Готов к выдаче', class: 'active' };
       default:
         return { text: status, class: '' };
     }
